@@ -96,7 +96,9 @@ WSGI_APPLICATION = "kanon.wsgi.application"
 def _database():
     # Боевой сервер: KANON_DATABASE_URL=postgres://пользователь:пароль@хост:5432/база
     # Vercel + Neon: база подключается кнопкой, адрес приходит в DATABASE_URL (с ?sslmode=require).
-    url = os.environ.get("KANON_DATABASE_URL") or os.environ.get("DATABASE_URL")
+    from kanon.dburl import find
+
+    url = find(os.environ)
     if not url:
         return {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}
     from urllib.parse import parse_qsl

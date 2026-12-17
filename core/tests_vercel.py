@@ -66,3 +66,16 @@ class DemoSiteTests(TestCase):
     @override_settings(KANON_DEMO_SITE=True)
     def test_demo_banner_on_every_page(self):
         self.assertContains(self.client.get("/login/"), "Демо-версия «Канона».")
+
+
+class DatabaseUrlNamesTests(TestCase):
+    """Vercel может назвать адрес базы по-разному (в том числе с приставкой) — программа находит любой."""
+
+    def test_names(self):
+        from kanon.dburl import find, similar_names
+
+        self.assertEqual(find({"POSTGRES_URL": "postgres://a"}), "postgres://a")
+        self.assertEqual(find({"STORAGE_DATABASE_URL": "postgresql://b", "PGHOST": "x"}), "postgresql://b")
+        self.assertEqual(find({"KANON_DATABASE_URL": "postgres://own", "DATABASE_URL": "postgres://neon"}), "postgres://own")
+        self.assertEqual(find({"SOME_DATABASE_URL": "not-a-url"}), "")
+        self.assertEqual(similar_names({"PGHOST": "x", "HOME": "/"}), ["PGHOST"])

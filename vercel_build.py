@@ -15,10 +15,15 @@ def run(*args):
 
 
 def main():
-    if not (os.environ.get("DATABASE_URL") or os.environ.get("KANON_DATABASE_URL")):
-        sys.exit("Нет базы данных: подключите в Vercel базу Neon (Storage → Neon) — появится DATABASE_URL. См. docs/VERCEL.md.")
+    from kanon.dburl import find, similar_names
+
+    if not find(os.environ):
+        seen = ", ".join(similar_names(os.environ)) or "нет"
+        sys.exit("Нет базы данных: подключите в Vercel базу Neon (Storage → Create Database → Neon → Connect) "
+                 f"и нажмите Redeploy. Похожие переменные, которые видит сборка: {seen}. См. docs/VERCEL.md.")
     if not os.environ.get("KANON_SECRET_KEY"):
         sys.exit("Нет KANON_SECRET_KEY: задайте его в Vercel → Settings → Environment Variables. См. docs/VERCEL.md.")
+    print("База данных найдена.", flush=True)
     run("migrate", "--noinput")
     run("load_initial_data")
     if os.environ.get("KANON_DEMO_SITE") == "1":
