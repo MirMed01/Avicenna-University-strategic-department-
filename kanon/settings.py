@@ -7,14 +7,36 @@ from urllib.parse import urlparse
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 DEBUG = os.environ.get("KANON_DEBUG", "0") == "1"
+ON_VERCEL = os.environ.get("VERCEL") == "1"
+# Vercel: чего не хватает в настройках проекта. Сайт тогда показывает только страницу «Настройка не завершена»
+# со списком (core.middleware.setup_required) — владелец и помощник видят причину по адресу сайта, без журналов.
+SETUP_MISSING = []
+SETUP_DB_SIMILAR = []
+if ON_VERCEL:
+    from kanon.dburl import find as _find_db
+
+    if not _find_db(os.environ):
+        from kanon.dburl import similar_names as _similar
+
+        SETUP_MISSING.append("database")
+        SETUP_DB_SIMILAR = _similar(os.environ)  # только имена переменных, без значений
+    if not os.environ.get("KANON_SECRET_KEY"):
+        SETUP_MISSING.append("KANON_SECRET_KEY")
+    if os.environ.get("KANON_DEMO_SITE") != "1":
+        SETUP_MISSING.append("KANON_DEMO_SITE")
+    elif len(os.environ.get("KANON_DEMO_PASSWORD", "")) < 12:
+        SETUP_MISSING.append("KANON_DEMO_PASSWORD")
 SECRET_KEY = os.environ.get("KANON_SECRET_KEY") or ("dev-only-insecure-key" if DEBUG else None)
+if not SECRET_KEY and SETUP_MISSING:
+    import secrets as _secrets
+
+    SECRET_KEY = _secrets.token_urlsafe(50)  # временный: сайт всё равно показывает только «Настройка не завершена»
 if not SECRET_KEY:
     raise RuntimeError("Задайте KANON_SECRET_KEY (или KANON_DEBUG=1 для разработки).")
 
 ALLOWED_HOSTS = [h for h in os.environ.get("KANON_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h]
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("KANON_CSRF_ORIGINS", "").split(",") if o]
 # Vercel (демо-версия): Vercel сам задаёт VERCEL=1; адреса проекта — *.vercel.app.
-ON_VERCEL = os.environ.get("VERCEL") == "1"
 if ON_VERCEL:
     ALLOWED_HOSTS.append(".vercel.app")
     CSRF_TRUSTED_ORIGINS.append("https://*.vercel.app")
@@ -60,6 +82,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "core.middleware.setup_required",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:14+0500\n"
+"POT-Creation-Date: 2026-12-17 19:13+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4267,6 +4267,48 @@ msgstr ""
 "Нишонаҳои таҳлили тестҳо аз адабиёти таҳсилоти тиббӣ гирифта шудаанд ва дар "
 "ДДТТ ҳоло тасдиқ нашудаанд — онҳоро дар шӯрои методӣ тасдиқ кардан лозим "
 "аст."
+
+msgid "Настройка не завершена"
+msgstr "Танзим анҷом наёфтааст"
+
+msgid "«Канон»: настройка на Vercel не завершена"
+msgstr "«Қонун»: танзим дар Vercel анҷом наёфтааст"
+
+msgid ""
+"Сайт заработает, когда в проекте Vercel будет всё необходимое. Сейчас не "
+"хватает:"
+msgstr ""
+"Сайт вақте кор мекунад, ки дар лоиҳаи Vercel ҳама чизи зарурӣ бошад. Ҳоло "
+"намерасад:"
+
+msgid ""
+"Базы данных. Vercel → проект → Storage → Neon → Connect к ЭТОМУ проекту, "
+"отметить все окружения (Production, Preview, Development)."
+msgstr ""
+"Пойгоҳи додаҳо. Vercel → лоиҳа → Storage → Neon → Connect ба ҲАМИН лоиҳа, "
+"ҳамаи муҳитҳоро қайд кунед (Production, Preview, Development)."
+
+msgid "Похожие переменные, которые видит программа:"
+msgstr "Тағйирёбандаҳои монанд, ки барнома мебинад:"
+
+msgid "Переменной"
+msgstr "Тағйирёбандаи"
+
+msgid ""
+"любая длинная случайная строка, 50+ символов. Settings → Environment "
+"Variables, все окружения."
+msgstr ""
+"ҳар сатри дарози тасодуфӣ, 50+ аломат. Settings → Environment Variables, "
+"ҳамаи муҳитҳо."
+
+msgid "со значением"
+msgstr "бо қимати"
+
+msgid "пароль демо-входов, не короче 12 символов."
+msgstr "пароли воридшавиҳои намоишӣ, на кӯтоҳтар аз 12 аломат."
+
+msgid "После исправления: Deployments → у верхней сборки «⋯» → Redeploy."
+msgstr "Пас аз ислоҳ: Deployments → дар сохтани болоӣ «⋯» → Redeploy."
 
 #~ msgid ""
 #~ "Нормы → инструменты → проверка кафедры → выводы проверки → план исправления → повторная проверка.\n"

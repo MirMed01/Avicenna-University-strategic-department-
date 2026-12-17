@@ -1,0 +1,15 @@
+{% load i18n %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% translate "Настройка не завершена" %}</title>
+<link rel="stylesheet" href="/static/kanon.css"></head>
+<body class="public"><main class="content"><div class="card auth" style="max-width:640px"><h1>{% translate "«Канон»: настройка на Vercel не завершена" %}</h1>
+<p>{% translate "Сайт заработает, когда в проекте Vercel будет всё необходимое. Сейчас не хватает:" %}</p>
+<ul id="missing">
+{% for m in missing %}{% if m == "database" %}<li data-missing="database">{% translate "Базы данных. Vercel → проект → Storage → Neon → Connect к ЭТОМУ проекту, отметить все окружения (Production, Preview, Development)." %}
+<br><small>{% translate "Похожие переменные, которые видит программа:" %} {{ similar|join:", "|default:"—" }}</small></li>
+{% elif m == "KANON_SECRET_KEY" %}<li data-missing="KANON_SECRET_KEY">{% translate "Переменной" %} <code>KANON_SECRET_KEY</code> — {% translate "любая длинная случайная строка, 50+ символов. Settings → Environment Variables, все окружения." %}</li>
+{% elif m == "KANON_DEMO_SITE" %}<li data-missing="KANON_DEMO_SITE">{% translate "Переменной" %} <code>KANON_DEMO_SITE</code> {% translate "со значением" %} <code>1</code>.</li>
+{% elif m == "KANON_DEMO_PASSWORD" %}<li data-missing="KANON_DEMO_PASSWORD">{% translate "Переменной" %} <code>KANON_DEMO_PASSWORD</code> — {% translate "пароль демо-входов, не короче 12 символов." %}</li>{% endif %}
+{% endfor %}</ul>
+<p>{% translate "После исправления: Deployments → у верхней сборки «⋯» → Redeploy." %}</p>
+</div></main></body></html>

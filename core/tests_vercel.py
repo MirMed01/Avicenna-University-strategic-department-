@@ -79,3 +79,26 @@ class DatabaseUrlNamesTests(TestCase):
         self.assertEqual(find({"KANON_DATABASE_URL": "postgres://own", "DATABASE_URL": "postgres://neon"}), "postgres://own")
         self.assertEqual(find({"SOME_DATABASE_URL": "not-a-url"}), "")
         self.assertEqual(similar_names({"PGHOST": "x", "HOME": "/"}), ["PGHOST"])
+
+
+class SetupMissingPageTests(TestCase):
+    """Vercel: если в настройках проекта чего-то не хватает, сайт показывает список вместо ошибки сборки."""
+
+    @override_settings(SETUP_MISSING=["database", "KANON_SECRET_KEY"], SETUP_DB_SIMILAR=["PGHOST"])
+    def test_page_lists_what_is_missing(self):
+        r = self.client.get("/")
+        self.assertEqual(r.status_code, 503)
+        self.assertContains(r, 'data-missing="database"', status_code=503)
+        self.assertContains(r, 'data-missing="KANON_SECRET_KEY"', status_code=503)
+        self.assertContains(r, "PGHOST", status_code=503)
+        self.assertNotContains(r, 'data-missing="KANON_DEMO_PASSWORD"', status_code=503)
+
+    def test_nothing_missing_means_normal_site(self):
+        self.assertEqual(self.client.get("/login/").status_code, 200)
+
+    def test_build_does_not_fail_without_settings(self):
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("KANON_", "DATABASE_URL", "POSTGRES"))}
+        r = subprocess.run([sys.executable, "vercel_build.py"], env={**env, "VERCEL": "1"}, cwd=settings.BASE_DIR,
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-500:])
+        self.assertIn("Настройка не завершена", r.stdout)

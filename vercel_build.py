@@ -17,12 +17,17 @@ def run(*args):
 def main():
     from kanon.dburl import find, similar_names
 
+    missing = []
     if not find(os.environ):
-        seen = ", ".join(similar_names(os.environ)) or "нет"
-        sys.exit("Нет базы данных: подключите в Vercel базу Neon (Storage → Create Database → Neon → Connect) "
-                 f"и нажмите Redeploy. Похожие переменные, которые видит сборка: {seen}. См. docs/VERCEL.md.")
-    if not os.environ.get("KANON_SECRET_KEY"):
-        sys.exit("Нет KANON_SECRET_KEY: задайте его в Vercel → Settings → Environment Variables. См. docs/VERCEL.md.")
+        missing.append("база данных (похожие переменные: " + (", ".join(similar_names(os.environ)) or "нет") + ")")
+    for name in ("KANON_SECRET_KEY", "KANON_DEMO_SITE", "KANON_DEMO_PASSWORD"):
+        if not os.environ.get(name):
+            missing.append(name)
+    if missing:
+        # Сборку не обрываем: сайт покажет страницу «Настройка не завершена» со списком — так причину видно по адресу сайта.
+        print("Настройка не завершена, не хватает: " + "; ".join(missing) + ". См. docs/VERCEL.md.", flush=True)
+        run("collectstatic", "--noinput")
+        return
     print("База данных найдена.", flush=True)
     run("migrate", "--noinput")
     run("load_initial_data")
