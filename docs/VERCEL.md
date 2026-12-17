@@ -31,6 +31,8 @@ Vercel — для **показа** программы (постоянная сс
 5. Подключить базу: в проекте **Storage → Create Database → Neon (Postgres)** → регион **Frankfurt** (ближе к Душанбе) →
    **Connect** к проекту `kanon-tgmu`. Vercel сам добавит переменную `DATABASE_URL`.
 6. **Deployments** → у последней сборки «⋯» → **Redeploy**. Через 1–2 минуты сайт готов.
+   Подключение базы само новую сборку **не запускает** — Redeploy обязателен (или любое изменение в `main`).
+   Проверить, что база подключена: на главной странице проекта в блоке **Integrations** — «Neon · Connected».
 7. Войти: `director@demo.local` (директор Центра), `rector@demo.local`, `dean@demo.local`, `head@demo.local`,
    `teacher@demo.local` — пароль тот, что вы задали в `KANON_DEMO_PASSWORD`.
 
