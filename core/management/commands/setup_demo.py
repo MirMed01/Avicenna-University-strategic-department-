@@ -22,13 +22,17 @@ DEMO = [
 
 
 class Command(BaseCommand):
-    help = "Создать демо-учётные записи для показа (только при KANON_DEBUG=1)"
+    help = "Создать демо-учётные записи для показа (при KANON_DEBUG=1 или на демо-сайте KANON_DEMO_SITE=1)"
 
     def handle(self, *args, **opts):
-        if not settings.DEBUG:
-            raise CommandError("Демо-записи создаются только в режиме разработки (KANON_DEBUG=1).")
         import os
 
+        demo_site = getattr(settings, "KANON_DEMO_SITE", False)
+        if not (settings.DEBUG or demo_site):
+            raise CommandError("Демо-записи создаются только в режиме разработки (KANON_DEBUG=1) или на демо-сайте (KANON_DEMO_SITE=1).")
+        if demo_site and not settings.DEBUG and len(os.environ.get("KANON_DEMO_PASSWORD", "")) < 12:
+            # Демо-сайт открыт в интернете: пароль задаёт владелец в настройках Vercel, не короче 12 символов.
+            raise CommandError("На демо-сайте задайте переменную KANON_DEMO_PASSWORD (не короче 12 символов).")
         password = os.environ.get("KANON_DEMO_PASSWORD") or secrets.token_urlsafe(9)
         uni = OrgUnit.objects.filter(kind=OrgUnit.Kind.UNIVERSITY).first()
         if not uni:
@@ -46,7 +50,10 @@ class Command(BaseCommand):
             RoleAssignment.objects.get_or_create(user=u, role=role, org_unit=units[unit_key])
             lines.append(f"{Role(role).label:<22} {email}")
         text = "Демо-входы «Канона» (пароль у всех один):\n" + "\n".join(lines) + f"\nПароль: {password}\n"
-        (settings.BASE_DIR / ".demo-logins.txt").write_text(text, encoding="utf-8")
+        if settings.DEBUG:  # на демо-сайте пароль знает владелец (он его задал) — в файл и в журнал сборки не пишем
+            (settings.BASE_DIR / ".demo-logins.txt").write_text(text, encoding="utf-8")
+        else:
+            text = text.replace(f"Пароль: {password}", "Пароль: тот, что задан в KANON_DEMO_PASSWORD")
         self.demo_inspection(department)
         self.demo_campaign(department)
         self.stdout.write(text)

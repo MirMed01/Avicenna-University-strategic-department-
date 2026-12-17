@@ -1,0 +1,68 @@
+"""Демо-версия на Vercel: адреса *.vercel.app, база Neon через DATABASE_URL, демо-входы только с заданным паролем."""
+
+import json
+import os
+import subprocess
+import sys
+
+from django.conf import settings
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import TestCase, override_settings
+
+
+def settings_under(env):
+    """Значения настроек при заданных переменных окружения (как их увидит программа на Vercel)."""
+    code = ("import json, django.conf as c; from kanon import settings as s; "
+            "print(json.dumps({'hosts': s.ALLOWED_HOSTS, 'origins': s.CSRF_TRUSTED_ORIGINS, 'db': s.DATABASES['default'], "
+            "'media': str(s.MEDIA_ROOT), 'demo': s.KANON_DEMO_SITE, 'ssl': getattr(s, 'SECURE_SSL_REDIRECT', False)}, default=str))")
+    clean = {k: v for k, v in os.environ.items() if not k.startswith(("KANON_", "VERCEL", "DATABASE_URL", "CODESPACES"))}
+    out = subprocess.run([sys.executable, "-c", code], env={**clean, **env}, cwd=settings.BASE_DIR, capture_output=True,
+                         text=True, check=True)
+    return json.loads(out.stdout)
+
+
+class VercelSettingsTests(TestCase):
+    def test_vercel_hosts_neon_database_and_tmp_media(self):
+        s = settings_under({"VERCEL": "1", "KANON_SECRET_KEY": "x" * 50, "KANON_DEMO_SITE": "1",
+                            "DATABASE_URL": "postgres://u:p@ep-demo.neon.tech/neondb?sslmode=require&channel_binding=require"})
+        self.assertIn(".vercel.app", s["hosts"])
+        self.assertIn("https://*.vercel.app", s["origins"])
+        self.assertEqual((s["db"]["HOST"], s["db"]["NAME"]), ("ep-demo.neon.tech", "neondb"))
+        self.assertEqual(s["db"]["OPTIONS"], {"sslmode": "require", "channel_binding": "require"})
+        self.assertEqual(s["media"], "/tmp/kanon-media")  # диск Vercel только для чтения, кроме /tmp
+        self.assertTrue(s["demo"] and s["ssl"])
+
+    def test_university_server_unchanged(self):
+        s = settings_under({"KANON_SECRET_KEY": "x" * 50, "KANON_DATABASE_URL": "postgres://u:p@db/kanon"})
+        self.assertNotIn(".vercel.app", s["hosts"])
+        self.assertEqual(s["db"]["OPTIONS"], {})
+        self.assertFalse(s["demo"])
+
+
+class DemoSiteTests(TestCase):
+    def setUp(self):
+        call_command("load_initial_data", stdout=open(os.devnull, "w"))
+
+    @override_settings(DEBUG=False, KANON_DEMO_SITE=True)
+    def test_demo_site_requires_owner_password(self):
+        os.environ.pop("KANON_DEMO_PASSWORD", None)
+        with self.assertRaises(CommandError):
+            call_command("setup_demo", stdout=open(os.devnull, "w"))
+        os.environ["KANON_DEMO_PASSWORD"] = "Demo-Qanun-2026!"
+        self.addCleanup(os.environ.pop, "KANON_DEMO_PASSWORD", None)
+        from io import StringIO
+
+        out = StringIO()
+        call_command("setup_demo", stdout=out)
+        self.assertNotIn("Demo-Qanun-2026!", out.getvalue())  # пароль не попадает в журнал сборки Vercel
+        self.assertTrue(self.client.login(email="director@demo.local", password="Demo-Qanun-2026!"))
+
+    @override_settings(DEBUG=False, KANON_DEMO_SITE=False)
+    def test_real_server_never_creates_demo_users(self):
+        with self.assertRaises(CommandError):
+            call_command("setup_demo", stdout=open(os.devnull, "w"))
+
+    @override_settings(KANON_DEMO_SITE=True)
+    def test_demo_banner_on_every_page(self):
+        self.assertContains(self.client.get("/login/"), "Демо-версия «Канона».")

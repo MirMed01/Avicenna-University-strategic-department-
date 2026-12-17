@@ -13,6 +13,13 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = [h for h in os.environ.get("KANON_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h]
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("KANON_CSRF_ORIGINS", "").split(",") if o]
+# Vercel (демо-версия): Vercel сам задаёт VERCEL=1; адреса проекта — *.vercel.app.
+ON_VERCEL = os.environ.get("VERCEL") == "1"
+if ON_VERCEL:
+    ALLOWED_HOSTS.append(".vercel.app")
+    CSRF_TRUSTED_ORIGINS.append("https://*.vercel.app")
+# Демо-сайт: плашка «демо» на каждой странице и демо-входы (KANON_DEMO_PASSWORD) без режима отладки.
+KANON_DEMO_SITE = os.environ.get("KANON_DEMO_SITE", "0") == "1"
 # Адрес для ссылок и QR-кодов студентам, например https://qanun.tajmedun.tj (без «/» в конце).
 KANON_PUBLIC_URL = os.environ.get("KANON_PUBLIC_URL", "").rstrip("/")
 # За прокси (Codespaces, nginx) брать настоящий адрес из X-Forwarded-Host.
@@ -88,9 +95,12 @@ WSGI_APPLICATION = "kanon.wsgi.application"
 
 def _database():
     # Боевой сервер: KANON_DATABASE_URL=postgres://пользователь:пароль@хост:5432/база
-    url = os.environ.get("KANON_DATABASE_URL")
+    # Vercel + Neon: база подключается кнопкой, адрес приходит в DATABASE_URL (с ?sslmode=require).
+    url = os.environ.get("KANON_DATABASE_URL") or os.environ.get("DATABASE_URL")
     if not url:
         return {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}
+    from urllib.parse import parse_qsl
+
     u = urlparse(url)
     return {
         "ENGINE": "django.db.backends.postgresql",
@@ -99,6 +109,8 @@ def _database():
         "PASSWORD": u.password or "",
         "HOST": u.hostname or "",
         "PORT": str(u.port or 5432),
+        # Параметры из адреса (sslmode=require, channel_binding…) — как их даёт поставщик базы.
+        "OPTIONS": dict(parse_qsl(u.query)),
     }
 
 
@@ -136,7 +148,8 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
-MEDIA_ROOT = Path(os.environ.get("KANON_MEDIA_ROOT", BASE_DIR / "media"))
+# На Vercel диск только для чтения, кроме /tmp: файлы демо-версии живут там временно (это сказано на плашке «демо»).
+MEDIA_ROOT = Path(os.environ.get("KANON_MEDIA_ROOT") or ("/tmp/kanon-media" if ON_VERCEL else BASE_DIR / "media"))
 FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
 DATA_UPLOAD_MAX_MEMORY_SIZE = 12 * 1024 * 1024
 

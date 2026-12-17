@@ -44,6 +44,10 @@ export KANON_DEBUG=1                      # только для разработ
 `KANON_ALLOWED_HOSTS`, `KANON_CSRF_ORIGINS`, `KANON_MEDIA_ROOT`, `KANON_PUBLIC_URL` (адрес для QR-кодов студентам),
 `KANON_USE_X_FORWARDED_HOST=1` (если сервер стоит за прокси).
 
+## Демо-версия на Vercel
+
+Постоянная ссылка для показа — пошагово в [`docs/VERCEL.md`](docs/VERCEL.md). Только вымышленные данные.
+
 ## Установка на сервер
 
 Пошагово для IT-отдела — [`docs/УСТАНОВКА.md`](docs/УСТАНОВКА.md) (файлы в `deploy/`).

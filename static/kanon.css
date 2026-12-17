@@ -130,6 +130,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 /* Сообщения */
 .msg{padding:12px 16px;border-radius:14px;background:var(--accent-soft);color:var(--ink)}
+.msg.demo{background:var(--warn-bg)}
 .msg.success{background:var(--ok-bg)} .msg.error{background:var(--bad-bg)}
 
 /* Формы */

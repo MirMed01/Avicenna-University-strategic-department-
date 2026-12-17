@@ -32,6 +32,7 @@
 <header class="bar glass"><a class="brand" href="{% url 'home' %}">Канон<small>Қонун · QANUN</small></a>{% include "_lang.html" %}</header>
 {% endif %}
 <main class="content">
+  {% if demo_site %}<div class="msg demo" role="note"><b>{% translate "Демо-версия «Канона»." %}</b> {% translate "Данные вымышленные — не вводите настоящие сведения о сотрудниках и студентах. Загруженные файлы не сохраняются надолго." %}</div>{% endif %}
   {% for m in messages %}<div class="msg {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
   {% block content %}{% endblock %}
 </main>
