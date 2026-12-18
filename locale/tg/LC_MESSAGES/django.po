@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 09:57+0500\n"
+"POT-Creation-Date: 2026-12-18 10:35+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,111 +18,151 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: accounts/admin.py:21
 msgid "Сотрудник"
 msgstr "Корманд"
 
+#: accounts/admin.py:22
 msgid "Заявка"
 msgstr "Ариза"
 
+#: accounts/admin.py:23
 msgid "Доступ"
 msgstr "Дастрасӣ"
 
+#: accounts/forms.py:11 dashboard/reports.py:45 templates/accounts/users.html:8
+#: templates/capa/index.html:9 templates/inspections/index.html:9
+#: templates/org/tree.html:9
 msgid "Подразделение"
 msgstr "Зерсохтор"
 
+#: accounts/forms.py:21
 msgid "Неверный email или пароль."
 msgstr "Email ё рамз нодуруст аст."
 
+#: accounts/forms.py:22
 msgid "Доступ ещё не открыт. Дождитесь подтверждения администратора."
 msgstr "Дастрасӣ ҳанӯз кушода нашудааст. Тасдиқи маъмурро интизор шавед."
 
+#: accounts/forms.py:27
 msgid "Пароль"
 msgstr "Рамз"
 
+#: accounts/forms.py:28
 msgid "Пароль ещё раз"
 msgstr "Рамзро такроран ворид кунед"
 
+#: accounts/forms.py:29
 msgid "Кем вы работаете"
 msgstr "Вазифаи шумо"
 
+#: accounts/forms.py:30
 msgid "Ваше подразделение (кафедра, факультет или центр)"
 msgstr "Зерсохтори шумо (кафедра, факултет ё марказ)"
 
+#: accounts/forms.py:39
 msgid "Этот email уже зарегистрирован."
 msgstr "Ин email аллакай ба қайд гирифта шудааст."
 
+#: accounts/forms.py:46
 msgid "Пароли не совпадают."
 msgstr "Рамзҳо мувофиқат намекунанд."
 
+#: accounts/forms.py:64 templates/org/detail.html:31
 msgid "Роль"
 msgstr "Нақш"
 
+#: accounts/forms.py:71
 msgid "Для заведующего и преподавателя выберите кафедру."
 msgstr "Барои мудир ва омӯзгор кафедраро интихоб кунед."
 
+#: accounts/forms.py:73
 msgid "Для декана выберите факультет."
 msgstr "Барои декан факултетро интихоб кунед."
 
+#: accounts/models.py:23
 msgid "Администратор системы"
 msgstr "Маъмури низом"
 
+#: accounts/models.py:24
 msgid "Ректор / проректор"
 msgstr "Ректор / муовини ректор"
 
+#: accounts/models.py:25
 msgid "Директор Центра"
 msgstr "Директори Марказ"
 
+#: accounts/models.py:26 instruments/models.py:25
 msgid "Эксперт Центра"
 msgstr "Коршиноси Марказ"
 
+#: accounts/models.py:27 instruments/models.py:27
 msgid "Декан"
 msgstr "Декан"
 
+#: accounts/models.py:28 instruments/models.py:26
 msgid "Заведующий кафедрой"
 msgstr "Мудири кафедра"
 
+#: accounts/models.py:29 instruments/models.py:28
+#: templates/portfolio/queue.html:7
 msgid "Преподаватель"
 msgstr "Омӯзгор"
 
+#: accounts/models.py:30
 msgid "Внешний эксперт"
 msgstr "Коршиноси беруна"
 
+#: accounts/models.py:42
 msgid "email"
 msgstr "email"
 
+#: accounts/models.py:43 templates/accounts/users.html:8
+#: templates/accounts/users.html:14 templates/org/detail.html:31
 msgid "ФИО"
 msgstr "Ному насаб"
 
+#: accounts/models.py:44
 msgid "должность"
 msgstr "вазифа"
 
+#: accounts/models.py:45
 msgid "учёная степень"
 msgstr "дараҷаи илмӣ"
 
+#: accounts/models.py:46
 msgid "учёное звание"
 msgstr "унвони илмӣ"
 
+#: accounts/models.py:48
 msgid "подразделение (заявка)"
 msgstr "зерсохтор (ариза)"
 
+#: accounts/models.py:50
 msgid "роль (заявка)"
 msgstr "нақш (ариза)"
 
+#: accounts/models.py:58
 msgid "пользователь"
 msgstr "корбар"
 
+#: accounts/models.py:59
 msgid "пользователи"
 msgstr "корбарон"
 
+#: accounts/models.py:69 accounts/models.py:77
 msgid "роль"
 msgstr "нақш"
 
+#: accounts/models.py:71 inspections/models.py:23 org/models.py:40
 msgid "подразделение"
 msgstr "зерсохтор"
 
+#: accounts/models.py:78
 msgid "роли"
 msgstr "нақшҳо"
 
+#: accounts/urls.py:41
 #, python-format
 msgid ""
 "Слишком много неудачных попыток входа. Подождите %(m)s минут и попробуйте "
@@ -131,129 +171,171 @@ msgstr ""
 "Кӯшишҳои нобарори воридшавӣ хеле зиёданд. %(m)s дақиқа интизор шавед ва боз "
 "кӯшиш кунед."
 
+#: accounts/views.py:54
 #, python-format
 msgid "Доступ открыт: %(user)s"
 msgstr "Дастрасӣ кушода шуд: %(user)s"
 
+#: accounts/views.py:56
 msgid "Роль добавлена."
 msgstr "Нақш илова карда шуд."
 
+#: accounts/views.py:68
 msgid "Роль снята."
 msgstr "Нақш бардошта шуд."
 
+#: accounts/views.py:77
 msgid "Нельзя закрыть доступ самому себе."
 msgstr "Дастрасии худро бастан мумкин нест."
 
+#: accounts/views.py:82
 msgid "Заявка отклонена."
 msgstr "Ариза рад карда шуд."
 
+#: accounts/views.py:89
 msgid "Доступ открыт."
 msgstr "Дастрасӣ кушода шуд."
 
+#: accounts/views.py:89
 msgid "Доступ закрыт."
 msgstr "Дастрасӣ баста шуд."
 
+#: accounts/views.py:98 accreditation/views.py:123 norms/views.py:136
+#: org/views.py:82
 msgid "Сохранено."
 msgstr "Нигоҳ дошта шуд."
 
+#: accounts/views.py:100
 msgid "Мои данные"
 msgstr "Маълумоти ман"
 
+#: accreditation/forms.py:38
 msgid ""
-"Для этой оценки опишите меры по улучшению — так требует структура самоотчёта"
-" IAAR."
+"Для этой оценки опишите меры по улучшению — так требует структура самоотчёта "
+"IAAR."
 msgstr ""
-"Барои ин баҳо чораҳои беҳбудиро тавсиф кунед — сохтори ҳисоботи худбаҳодиҳии"
-" IAAR инро талаб мекунад."
+"Барои ин баҳо чораҳои беҳбудиро тавсиф кунед — сохтори ҳисоботи худбаҳодиҳии "
+"IAAR инро талаб мекунад."
 
+#: accreditation/forms.py:50
 msgid "Кто готовит весь стандарт"
 msgstr "Кӣ тамоми стандартро омода мекунад"
 
+#: accreditation/models.py:15
 msgid "Сильная"
 msgstr "Қавӣ"
 
+#: accreditation/models.py:16
 msgid "Удовлетворительная"
 msgstr "Қаноатбахш"
 
+#: accreditation/models.py:17
 msgid "Предполагает улучшение"
 msgstr "Беҳбудиро талаб мекунад"
 
+#: accreditation/models.py:18
 msgid "Неудовлетворительная"
 msgstr "Ғайриқаноатбахш"
 
+#: accreditation/models.py:22 capa/models.py:18 capa/models.py:48
+#: inspections/models.py:22 instruments/models.py:35 instruments/models.py:210
+#: management/models.py:14 norms/models.py:20 norms/models.py:69
+#: org/models.py:29 portfolio/models.py:54 processes/models.py:25
 msgid "название"
 msgstr "ном"
 
+#: accreditation/models.py:23
 msgid "стандарт"
 msgstr "стандарт"
 
+#: accreditation/models.py:24
 msgid "образовательная программа"
 msgstr "барномаи таълимӣ"
 
+#: accreditation/models.py:24
 msgid "Например: 1-790101 Лечебное дело"
 msgstr "Масалан: 1-790101 Корҳои табобатӣ"
 
+#: accreditation/models.py:25
 msgid "факультет"
 msgstr "факултет"
 
+#: accreditation/models.py:27
 msgid "визит экспертов / окончание действующей аккредитации"
 msgstr "ташрифи коршиносон / анҷоми мӯҳлати аккредитатсияи амалкунанда"
 
+#: accreditation/models.py:28
 msgid "ответственный за подготовку"
 msgstr "масъули омодасозӣ"
 
+#: accreditation/models.py:34 accreditation/models.py:35
 msgid "подготовка к аккредитации"
 msgstr "омодагӣ ба аккредитатсия"
 
+#: accreditation/models.py:60
 msgid "самооценка"
 msgstr "худбаҳодиҳӣ"
 
+#: accreditation/models.py:61
 msgid "кто готовит"
 msgstr "кӣ омода мекунад"
 
+#: accreditation/models.py:63
 msgid "доказательства"
 msgstr "далелҳо"
 
+#: accreditation/models.py:64
 msgid "Документы, приказы, протоколы, ссылки — что подтверждает соответствие."
 msgstr ""
-"Ҳуҷҷатҳо, фармонҳо, протоколҳо, истинодҳо — он чи мувофиқатро тасдиқ "
-"мекунад."
+"Ҳуҷҷатҳо, фармонҳо, протоколҳо, истинодҳо — он чи мувофиқатро тасдиқ мекунад."
 
+#: accreditation/models.py:65
 msgid "обоснование оценки"
 msgstr "асосноккунии баҳо"
 
+#: accreditation/models.py:66
 msgid "меры по улучшению"
 msgstr "чораҳои беҳбудӣ"
 
+#: accreditation/models.py:67
 msgid ""
 "Обязательно для оценок «предполагает улучшение» и «неудовлетворительная»."
 msgstr "Барои баҳоҳои «беҳбудиро талаб мекунад» ва «ғайриқаноатбахш» ҳатмист."
 
+#: accreditation/models.py:81
 msgid "название документа"
 msgstr "номи ҳуҷҷат"
 
+#: accreditation/models.py:82
 msgid "файл"
 msgstr "файл"
 
+#: accreditation/readiness.py:31
 msgid "отказ в аккредитации"
 msgstr "рад кардани аккредитатсия"
 
+#: accreditation/readiness.py:32
 msgid "аккредитация на 7 лет"
 msgstr "аккредитатсия ба мӯҳлати 7 сол"
 
+#: accreditation/readiness.py:32
 msgid "аккредитация на 5 лет"
 msgstr "аккредитатсия ба мӯҳлати 5 сол"
 
+#: accreditation/readiness.py:32
 msgid "аккредитация на 3 года"
 msgstr "аккредитатсия ба мӯҳлати 3 сол"
 
+#: accreditation/readiness.py:33
 msgid "аккредитация на 1 год"
 msgstr "аккредитатсия ба мӯҳлати 1 сол"
 
+#: accreditation/report.py:19
 #, python-format
 msgid "Отчёт по самооценке: %(p)s"
 msgstr "Ҳисобот оид ба худбаҳодиҳӣ: %(p)s"
 
+#: accreditation/report.py:20
 #, python-format
 msgid ""
 "Стандарт: %(s)s. Заготовка сформирована программой «Канон» %(d)s; текст "
@@ -261,38 +343,47 @@ msgid ""
 "аккредитации дописываются вручную."
 msgstr ""
 "Стандарт: %(s)s. Тарҳ аз ҷониби барномаи «Қонун» %(d)s таҳия шудааст; матни "
-"бахшҳои I ва III (муқаддима, таҳлили SWOT) ва иҷрои тавсияҳои аккредитатсияи"
-" гузашта дастӣ илова карда мешаванд."
+"бахшҳои I ва III (муқаддима, таҳлили SWOT) ва иҷрои тавсияҳои аккредитатсияи "
+"гузашта дастӣ илова карда мешаванд."
 
+#: accreditation/report.py:24
 msgid "II. Соответствие стандартам"
 msgstr "II. Мувофиқат ба стандартҳо"
 
+#: accreditation/report.py:33
 #, python-format
 msgid "Оценка: %(r)s"
 msgstr "Баҳо: %(r)s"
 
+#: accreditation/report.py:33 templates/accreditation/_rating.html:1
 msgid "не оценено"
 msgstr "баҳо дода нашудааст"
 
+#: accreditation/report.py:35
 #, python-format
 msgid "Доказательства: %(t)s"
 msgstr "Далелҳо: %(t)s"
 
+#: accreditation/report.py:37
 #, python-format
 msgid "Приложение: %(t)s"
 msgstr "Замима: %(t)s"
 
+#: accreditation/report.py:39
 #, python-format
 msgid "Обоснование: %(t)s"
 msgstr "Асоснокӣ: %(t)s"
 
+#: accreditation/report.py:41
 #, python-format
 msgid "Меры по улучшению: %(t)s"
 msgstr "Чораҳои беҳбудӣ: %(t)s"
 
+#: accreditation/report.py:43
 msgid "Итоги по стандартам"
 msgstr "Натиҷаҳо аз рӯи стандартҳо"
 
+#: accreditation/report.py:46
 #, python-format
 msgid ""
 "%(code)s. %(title)s: сильных — %(s)s, удовлетворительных — %(sat)s, "
@@ -302,15 +393,20 @@ msgstr ""
 "%(code)s. %(title)s: қавӣ — %(s)s, қаноатбахш — %(sat)s, беҳбудиро талаб "
 "мекунанд — %(i)s, ғайриқаноатбахш — %(u)s, баҳо дода нашудааст — %(n)s."
 
+#: accreditation/report.py:51
 msgid "IV. Заключение комиссии по самооценке"
 msgstr "IV. Хулосаи комиссия оид ба худбаҳодиҳӣ"
 
+#: accreditation/report.py:55
 msgid "№"
 msgstr "№"
 
+#: accreditation/report.py:55 norms/models.py:63
+#: templates/accreditation/assessment.html:5
 msgid "Критерий"
 msgstr "Критерия"
 
+#: accreditation/report.py:65
 #, python-format
 msgid ""
 "Оценено %(r)s из %(t)s критериев. Ориентир по правилам IAAR: %(l)s (решение "
@@ -319,117 +415,160 @@ msgstr ""
 "Ба %(r)s аз %(t)s критерия баҳо дода шуд. Самтнамо мувофиқи қоидаҳои IAAR: "
 "%(l)s (қарорро Шӯрои IAAR қабул мекунад)."
 
+#: accreditation/views.py:54
 msgid "Новая подготовка к аккредитации"
 msgstr "Омодагии нав ба аккредитатсия"
 
+#: accreditation/views.py:104
 msgid "Назначено."
 msgstr "Таъин карда шуд."
 
+#: capa/forms.py:60 templates/capa/_problem_table.html:1
 msgid "Тип причины"
 msgstr "Навъи сабаб"
 
+#: capa/models.py:17 capa/models.py:47 instruments/models.py:34
+#: instruments/models.py:157 instruments/models.py:209 norms/models.py:19
+#: norms/models.py:68 norms/models.py:90 processes/models.py:24
 msgid "код"
 msgstr "код"
 
+#: capa/models.py:19 instruments/models.py:132 instruments/models.py:170
+#: instruments/models.py:218 org/models.py:36 processes/models.py:51
 msgid "порядок"
 msgstr "тартиб"
 
+#: capa/models.py:20 capa/models.py:54
 msgid "используется"
 msgstr "истифода мешавад"
 
+#: capa/models.py:24
 msgid "группа проблем"
 msgstr "гурӯҳи мушкилот"
 
+#: capa/models.py:25
 msgid "группы проблем"
 msgstr "гурӯҳҳои мушкилот"
 
+#: capa/models.py:34
 msgid "Люди"
 msgstr "Одамон"
 
+#: capa/models.py:35
 msgid "Методы"
 msgstr "Усулҳо"
 
+#: capa/models.py:36 templates/processes/detail.html:18
 msgid "Ресурсы"
 msgstr "Захираҳо"
 
+#: capa/models.py:37
 msgid "Измерения"
 msgstr "Ченкунӣ"
 
+#: capa/models.py:38
 msgid "Среда"
 msgstr "Муҳит"
 
+#: capa/models.py:39
 msgid "Управление"
 msgstr "Идоракунӣ"
 
+#: capa/models.py:45 processes/models.py:30
 msgid "группа"
 msgstr "гурӯҳ"
 
+#: capa/models.py:49
 msgid "тип причины"
 msgstr "навъи сабаб"
 
+#: capa/models.py:50
 msgid "описание и признаки"
 msgstr "тавсиф ва аломатҳо"
 
+#: capa/models.py:51
 msgid "типовые мероприятия (по одному в строке)"
 msgstr "чорабиниҳои намунавӣ (дар ҳар сатр яктогӣ)"
 
+#: capa/models.py:52
 msgid "при отклонении каких показателей подсказывать"
 msgstr "ҳангоми инҳирофи кадом нишондиҳандаҳо пешниҳод кардан"
 
+#: capa/models.py:58 capa/models.py:85
 msgid "проблема качества"
 msgstr "мушкилоти сифат"
 
+#: capa/models.py:59
 msgid "проблемы качества"
 msgstr "мушкилоти сифат"
 
+#: capa/models.py:76 inspections/models.py:50 instruments/models.py:60
+#: norms/models.py:37 portfolio/models.py:47
 msgid "Черновик"
 msgstr "Сиёҳнавис"
 
+#: capa/models.py:77
 msgid "На утверждении"
 msgstr "Дар тасдиқ"
 
+#: capa/models.py:78 management/models.py:39
 msgid "Выполняется"
 msgstr "Иҷро мешавад"
 
+#: capa/models.py:79
 msgid "Проверка результативности"
 msgstr "Санҷиши натиҷабахшӣ"
 
+#: capa/models.py:80
 msgid "Закрыт: результативно"
 msgstr "Баста шуд: натиҷабахш"
 
+#: capa/models.py:81
 msgid "Отменён"
 msgstr "Бекор карда шуд"
 
+#: capa/models.py:83
 msgid "номер"
 msgstr "рақам"
 
+#: capa/models.py:84
 msgid "вывод проверки"
 msgstr "хулосаи санҷиш"
 
+#: capa/models.py:86
 msgid "план"
 msgstr "нақша"
 
+#: capa/models.py:87
 msgid "анализ причины"
 msgstr "таҳлили сабаб"
 
+#: capa/models.py:88
 msgid ""
 "Почему это произошло? Без анализа причины план не подать на утверждение."
 msgstr ""
 "Чаро ин рух дод? Бе таҳлили сабаб нақшаро ба тасдиқ пешниҳод кардан мумкин "
 "нест."
 
+#: capa/models.py:89
 msgid "ответственный за план"
 msgstr "масъули нақша"
 
+#: capa/models.py:91
 msgid "срок выполнения"
 msgstr "мӯҳлати иҷро"
 
+#: capa/models.py:92 capa/models.py:160 inspections/models.py:26
+#: instruments/models.py:66 management/models.py:24 management/models.py:48
+#: norms/models.py:44 portfolio/models.py:64
 msgid "статус"
 msgstr "вазъият"
 
+#: capa/models.py:94
 msgid "критерий результативности"
 msgstr "меъёри натиҷабахшӣ"
 
+#: capa/models.py:95
 msgid ""
 "Например: доля ППС со степенью на повторной проверке не ниже порога уровня "
 "кафедры."
@@ -437,61 +576,83 @@ msgstr ""
 "Масалан: ҳиссаи ҲПО бо дараҷаи илмӣ дар санҷиши такрорӣ аз ҳадди меъёри "
 "сатҳи кафедра паст нест."
 
+#: capa/models.py:96
 msgid "оценка результативности"
 msgstr "баҳодиҳии натиҷабахшӣ"
 
+#: capa/models.py:97
 msgid "повторная проверка"
 msgstr "санҷиши такрорӣ"
 
+#: capa/models.py:105
 msgid "план исправления"
 msgstr "нақшаи ислоҳ"
 
+#: capa/models.py:106
 msgid "планы исправления"
 msgstr "нақшаҳои ислоҳ"
 
+#: capa/models.py:144
 msgid "Срочная мера"
 msgstr "Чораи фаврӣ"
 
+#: capa/models.py:145
 msgid "Устранение причины"
 msgstr "Бартараф кардани сабаб"
 
+#: capa/models.py:146
 msgid "Предупреждение повторения"
 msgstr "Пешгирии такрор"
 
+#: capa/models.py:147 templates/accreditation/detail.html:20
 msgid "Улучшение"
 msgstr "Беҳбудӣ"
 
+#: capa/models.py:150
 msgid "Запланировано"
 msgstr "Ба нақша гирифта шуд"
 
+#: capa/models.py:151 management/models.py:40 templates/capa/detail.html:26
 msgid "Выполнено"
 msgstr "Иҷро шуд"
 
+#: capa/models.py:152 management/models.py:41
 msgid "Отменено"
 msgstr "Бекор карда шуд"
 
+#: capa/models.py:155 inspections/models.py:159 instruments/models.py:36
+#: norms/models.py:67 org/models.py:28 portfolio/models.py:53
 msgid "вид"
 msgstr "намуд"
 
+#: capa/models.py:156 capa/models.py:166
 msgid "мероприятие"
 msgstr "чорабинӣ"
 
+#: capa/models.py:157
 msgid "исполнитель"
 msgstr "иҷрокунанда"
 
+#: capa/models.py:159 management/models.py:47 templates/capa/detail.html:7
+#: templates/dashboard/index.html:37 templates/management/detail.html:32
+#: templates/management/index.html:8
 msgid "срок"
 msgstr "мӯҳлат"
 
+#: capa/models.py:161 management/models.py:49
 msgid "что сделано"
 msgstr "чӣ иҷро шуд"
 
+#: capa/models.py:167
 msgid "мероприятия"
 msgstr "чорабиниҳо"
 
+#: capa/views.py:49
 #, python-format
 msgid "Исправление: %(text)s"
 msgstr "Ислоҳ: %(text)s"
 
+#: capa/views.py:53
 #, python-format
 msgid ""
 "На повторной проверке «%(title)s» достигает порога уровня кафедры "
@@ -500,52 +661,67 @@ msgstr ""
 "Дар санҷиши такрорӣ «%(title)s» ба ҳадди меъёри сатҳи кафедра "
 "(%(threshold)s) мерасад."
 
+#: capa/views.py:65
 msgid ""
 "План создан. В него добавлены типовые мероприятия — проверьте и уточните их."
 msgstr ""
 "Нақша сохта шуд. Ба он чорабиниҳои намунавӣ илова карда шуданд — онҳоро "
 "санҷед ва дақиқ кунед."
 
+#: capa/views.py:99
 #, python-format
 msgid "%(ref)s: план"
 msgstr "%(ref)s: нақша"
 
+#: capa/views.py:115
 msgid "Мероприятие не добавлено: заполните название и срок."
 msgstr "Чорабинӣ илова нашуд: ном ва мӯҳлатро пур кунед."
 
+#: capa/views.py:137
 msgid "Опишите, что сделано (или почему мероприятие отменено)."
 msgstr "Тавсиф кунед, ки чӣ иҷро шуд (ё чаро чорабинӣ бекор карда шуд)."
 
+#: capa/views.py:148
 msgid "План подан на утверждение"
 msgstr "Нақша ба тасдиқ пешниҳод шуд"
 
+#: capa/views.py:149
 msgid "План утверждён, выполняется"
 msgstr "Нақша тасдиқ шуд, иҷро мешавад"
 
+#: capa/views.py:150
 msgid "План возвращён на доработку"
 msgstr "Нақша барои такмил баргардонида шуд"
 
+#: capa/views.py:151
 msgid "Мероприятия выполнены, ждёт оценки результативности"
 msgstr "Чорабиниҳо иҷро шуданд, баҳодиҳии натиҷабахширо интизор аст"
 
+#: capa/views.py:152
 msgid "Результативно — план закрыт"
 msgstr "Натиҷабахш — нақша баста шуд"
 
+#: capa/views.py:153
 msgid "Нерезультативно — план снова выполняется"
 msgstr "Бенатиҷа — нақша аз нав иҷро мешавад"
 
+#: capa/views.py:154
 msgid "План отменён"
 msgstr "Нақша бекор карда шуд"
 
+#: capa/views.py:171 inspections/views.py:102
 msgid "Это действие сейчас недоступно."
 msgstr "Ин амал ҳоло дастрас нест."
 
+#: capa/views.py:173
 msgid "Напишите комментарий: почему принято это решение."
 msgstr "Шарҳ нависед: чаро ин қарор қабул шуд."
 
+#: capa/views.py:175
 msgid "Чтобы подать план, нужны анализ причины и хотя бы одно мероприятие."
 msgstr "Барои пешниҳоди нақша таҳлили сабаб ва ақаллан як чорабинӣ лозим аст."
 
+#: capa/views.py:179
 msgid ""
 "Ещё есть невыполненные мероприятия: отметьте каждое как выполненное или "
 "отменённое."
@@ -553,21 +729,27 @@ msgstr ""
 "Ҳанӯз чорабиниҳои иҷронашуда ҳастанд: ҳар якро ҳамчун иҷрошуда ё бекоршуда "
 "қайд кунед."
 
+#: capa/views.py:181
 msgid "Ни одно мероприятие не выполнено."
 msgstr "Ягон чорабинӣ иҷро нашудааст."
 
+#: capa/views.py:217
 msgid "Повторная проверка назначена. Начните в ней сбор данных."
 msgstr "Санҷиши такрорӣ таъин шуд. Дар он ҷамъоварии маълумотро оғоз кунед."
 
+#: capa/views.py:237 dashboard/reports.py:45 templates/capa/detail.html:12
 msgid "Проблема качества"
 msgstr "Мушкилоти сифат"
 
+#: capa/views.py:248
 msgid "Группа проблем"
 msgstr "Гурӯҳи мушкилот"
 
+#: core/config.py:26
 msgid "Вход: после скольких неудачных попыток подряд закрывать вход"
 msgstr "Воридшавӣ: пас аз чанд кӯшиши нобарори пай дар пай воридшавиро бастан"
 
+#: core/config.py:27
 msgid ""
 "Защита от подбора пароля. Блокируется только этот email и только на время "
 "ниже."
@@ -575,15 +757,19 @@ msgstr ""
 "Ҳимоя аз интихоби парол. Танҳо ҳамин email ва танҳо ба муддати зерин баста "
 "мешавад."
 
+#: core/config.py:27 core/config.py:29
 msgid "Безопасность"
 msgstr "Амният"
 
+#: core/config.py:28
 msgid "Вход: на сколько минут закрывать после неудачных попыток"
 msgstr "Воридшавӣ: пас аз кӯшишҳои нобарор ба чанд дақиқа бастан"
 
+#: core/config.py:30
 msgid "Итоги опроса показывать не меньше чем при (ответов)"
 msgstr "Натиҷаҳои пурсишро на камтар аз (ҷавоб) нишон додан"
 
+#: core/config.py:31
 msgid ""
 "Значение по умолчанию для новых опросов. Не меньше 3 — иначе можно "
 "вычислить, кто что ответил."
@@ -591,334 +777,470 @@ msgstr ""
 "Қимати пешфарз барои пурсишҳои нав. На камтар аз 3 — вагарна муайян кардан "
 "мумкин аст, ки кӣ чӣ ҷавоб дод."
 
+#: core/config.py:32 core/config.py:34 core/nav.py:24 dashboard/reports.py:50
+#: templates/feedback/detail.html:13 templates/feedback/index.html:2
+#: templates/feedback/index.html:4
 msgid "Опросы студентов"
 msgstr "Пурсишҳои донишҷӯён"
 
+#: core/config.py:33
 msgid "Предупреждать, если ответило меньше (% выданных кодов)"
 msgstr "Огоҳ кардан, агар камтар аз (% рамзҳои додашуда) ҷавоб дода бошанд"
 
+#: core/config.py:34
 msgid "При малой доле ответивших итог может не отражать мнение группы."
 msgstr ""
 "Агар ҳиссаи ҷавобдиҳандагон кам бошад, натиҷа метавонад фикри гурӯҳро "
 "инъикос накунад."
 
+#: core/config.py:35
 msgid ""
-"Сколько незначительных несоответствий по одному разделу норм — повод считать"
-" значительным"
+"Сколько незначительных несоответствий по одному разделу норм — повод считать "
+"значительным"
 msgstr ""
 "Чанд номувофиқатии ночиз дар як бахши меъёрҳо — асос барои ҷиддӣ ҳисобидан"
 
+#: core/config.py:36
 msgid "Программа только предупреждает, решение — за экспертом."
 msgstr "Барнома танҳо огоҳ мекунад, қарорро коршинос қабул мекунад."
 
+#: core/config.py:36 core/config.py:38 core/config.py:40 core/nav.py:21
+#: templates/home.html:24 templates/inspections/detail.html:4
+#: templates/inspections/index.html:2 templates/inspections/practices.html:4
+#: templates/inspections/risk_plan.html:4 templates/management/detail.html:15
+#: templates/org/detail.html:24
 msgid "Проверки"
 msgstr "Санҷишҳо"
 
+#: core/config.py:37
 msgid "Искать повторяющиеся несоответствия в проверках за последние (лет)"
 msgstr ""
 "Номувофиқатиҳои такроршавандаро дар санҷишҳои (соли) охир ҷустуҷӯ кардан"
 
+#: core/config.py:39
 msgid "Предупреждать, если показатель снижается столько лет подряд"
 msgstr "Огоҳ кардан, агар нишондиҳанда ин қадар сол пай дар пай паст шавад"
 
+#: core/config.py:41
 msgid "План проверок: баллов за каждый показатель ниже минимального порога"
 msgstr "Нақшаи санҷишҳо: хол барои ҳар нишондиҳандаи пасттар аз ҳадди ақал"
 
+#: core/config.py:42
 msgid "По последней проверке и последнему опросу кафедры."
 msgstr "Аз рӯи санҷиш ва пурсиши охирини кафедра."
 
+#: core/config.py:42 core/config.py:44 core/config.py:46 core/config.py:48
+#: core/config.py:50 core/config.py:52 templates/inspections/index.html:6
+#: templates/inspections/risk_plan.html:2
+#: templates/inspections/risk_plan.html:5
 msgid "План проверок по риску"
 msgstr "Нақшаи санҷишҳо аз рӯи хатар"
 
+#: core/config.py:43
 msgid "План проверок: баллов за каждый показатель ниже требуемого уровня"
 msgstr ""
 "Нақшаи санҷишҳо: хол барои ҳар нишондиҳандаи пасттар аз сатҳи талабшаванда"
 
+#: core/config.py:45
 msgid "План проверок: баллов за каждое повторяющееся несоответствие"
 msgstr "Нақшаи санҷишҳо: хол барои ҳар номувофиқатии такроршаванда"
 
+#: core/config.py:47
 msgid "План проверок: баллов за каждый просроченный план исправления"
 msgstr "Нақшаи санҷишҳо: хол барои ҳар нақшаи ислоҳи мӯҳлаташ гузашта"
 
+#: core/config.py:49
 msgid "План проверок: баллов, если кафедра ещё не проверялась"
 msgstr "Нақшаи санҷишҳо: хол, агар кафедра ҳанӯз санҷида нашуда бошад"
 
+#: core/config.py:51
 msgid "План проверок: баллов за каждый год после последней проверки"
 msgstr "Нақшаи санҷишҳо: хол барои ҳар сол пас аз санҷиши охирин"
 
+#: core/config.py:53
 msgid "Риск высокий, если вероятность × последствия не меньше"
 msgstr "Хатар баланд аст, агар эҳтимолият × оқибатҳо на камтар аз"
 
+#: core/config.py:54
 msgid "Шкала от 1 до 25."
 msgstr "Миқёс аз 1 то 25."
 
+#: core/config.py:54 core/config.py:56 templates/management/detail.html:20
 msgid "Процессы и риски"
 msgstr "Равандҳо ва хатарҳо"
 
+#: core/config.py:55
 msgid "Риск средний, если вероятность × последствия не меньше"
 msgstr "Хатар миёна аст, агар эҳтимолият × оқибатҳо на камтар аз"
 
+#: core/config.py:56
 msgid "Ниже — низкий риск."
 msgstr "Пасттар — хатари паст."
 
+#: core/config.py:57
 msgid "Трудность задания: слишком трудное, если доля верных ниже"
 msgstr "Душвории супориш: хеле душвор, агар ҳиссаи ҷавобҳои дуруст пасттар аз"
 
+#: core/config.py:58 core/config.py:60 core/config.py:62 core/config.py:64
+#: core/config.py:66 core/config.py:68 core/config.py:70 core/nav.py:23
+#: templates/exams/detail.html:4 templates/exams/index.html:2
+#: templates/management/detail.html:21
 msgid "Анализ тестов"
 msgstr "Таҳлили тестҳо"
 
+#: core/config.py:59
 msgid "Трудность задания: слишком лёгкое, если доля верных выше"
 msgstr "Душвории супориш: хеле осон, агар ҳиссаи ҷавобҳои дуруст баландтар аз"
 
+#: core/config.py:61
 msgid "Различающая способность: слабая, если ниже"
 msgstr "Қобилияти фарқкунӣ: заиф, агар пасттар аз"
 
+#: core/config.py:62
 msgid "Отрицательная — задание, скорее всего, с ошибкой в ключе."
 msgstr "Манфӣ — эҳтимол дар калиди супориш хато ҳаст."
 
+#: core/config.py:63
 msgid "Надёжность итогового экзамена: не ниже"
 msgstr "Эътимоднокии имтиҳони ниҳоӣ: на пасттар аз"
 
+#: core/config.py:65
 msgid "Надёжность текущего и промежуточного контроля: не ниже"
 msgstr "Эътимоднокии назорати ҷорӣ ва фосилавӣ: на пасттар аз"
 
+#: core/config.py:67
 msgid "Предупреждать, если студентов в анализе меньше"
 msgstr "Огоҳ кардан, агар донишҷӯён дар таҳлил камтар аз"
 
+#: core/config.py:68
 msgid "На малых группах показатели заданий неустойчивы."
 msgstr "Дар гурӯҳҳои хурд нишондиҳандаҳои супоришҳо ноустуворанд."
 
+#: core/config.py:69
 msgid "Неверный вариант «не работает», если его выбрали меньше (%)"
 msgstr ""
 "Варианти нодуруст «кор намекунад», агар онро камтар аз (%) интихоб карда "
 "бошанд"
 
+#: core/nav.py:10
 msgid "Планы"
 msgstr "Нақшаҳо"
 
+#: core/nav.py:19
 msgid "Главное"
 msgstr "Асосӣ"
 
+#: core/nav.py:19 templates/home.html:3
 msgid "Главная"
 msgstr "Асосӣ"
 
+#: core/nav.py:20
 msgid "Панель"
 msgstr "Лавҳа"
 
+#: core/nav.py:21
 msgid "Работа Центра"
 msgstr "Кори Марказ"
 
+#: core/nav.py:22 dashboard/reports.py:44 templates/capa/detail.html:4
+#: templates/capa/index.html:2 templates/capa/index.html:4
+#: templates/capa/problems.html:4 templates/management/detail.html:17
 msgid "Планы исправления"
 msgstr "Нақшаҳои ислоҳ"
 
+#: core/nav.py:25
 msgid "Система качества"
 msgstr "Низоми сифат"
 
+#: core/nav.py:25
 msgid "Процессы"
 msgstr "Равандҳо"
 
+#: core/nav.py:26 templates/home.html:22 templates/norms/index.html:2
+#: templates/norms/version.html:4
 msgid "Нормы"
 msgstr "Меъёрҳо"
 
+#: core/nav.py:27 templates/home.html:23 templates/instruments/index.html:2
+#: templates/instruments/index.html:4 templates/instruments/version.html:4
 msgid "Инструменты"
 msgstr "Воситаҳо"
 
+#: core/nav.py:28 templates/accreditation/detail.html:4
+#: templates/accreditation/index.html:2
 msgid "Аккредитация"
 msgstr "Аккредитатсия"
 
+#: core/nav.py:29
 msgid "Руководство"
 msgstr "Роҳбарият"
 
+#: core/nav.py:30
 msgid "Люди и структура"
 msgstr "Одамон ва сохтор"
 
+#: core/nav.py:30 templates/org/tree.html:3
 msgid "Структура"
 msgstr "Сохтор"
 
+#: core/nav.py:31
 msgid "Моё портфолио"
 msgstr "Портфолиои ман"
 
+#: core/nav.py:32 templates/portfolio/queue.html:3
+#: templates/portfolio/queue.html:5
 msgid "Проверка портфолио"
 msgstr "Санҷиши портфолио"
 
+#: core/nav.py:33 templates/accounts/users.html:3
+#: templates/accounts/users.html:5
 msgid "Пользователи"
 msgstr "Корбарон"
 
+#: core/nav.py:34
 msgid "Администрирование"
 msgstr "Маъмурият"
 
+#: core/nav.py:34
 msgid "Журнал"
 msgstr "Дафтари тағйирот"
 
+#: core/nav.py:35 templates/settings.html:2 templates/settings.html:4
 msgid "Настройки"
 msgstr "Танзимот"
 
+#: core/views.py:114
 #, python-format
 msgid "Сохранено изменений: %(n)s."
 msgstr "Тағйироти нигоҳдошташуда: %(n)s."
 
+#: dashboard/data.py:83
 #, python-format
 msgid "по подтверждённым портфолио; преподавателей в системе: %(n)s"
 msgstr "аз рӯи портфолиоҳои тасдиқшуда; омӯзгорон дар низом: %(n)s"
 
+#: dashboard/data.py:87
 #, python-format
 msgid "подтверждённые статьи %(year)s г. в портфолио"
 msgstr "мақолаҳои тасдиқшудаи соли %(year)s дар портфолио"
 
+#: dashboard/data.py:100
 msgid "внесено Центром"
 msgstr "аз ҷониби Марказ ворид карда шуд"
 
+#: dashboard/models.py:9 norms/models.py:91 norms/models.py:103
+#: templates/norms/version.html:15
 msgid "показатель"
 msgstr "нишондиҳанда"
 
+#: dashboard/models.py:10
 msgid "год"
 msgstr "сол"
 
+#: dashboard/models.py:11
 msgid "значение"
 msgstr "қимат"
 
+#: dashboard/models.py:12
 msgid "источник / примечание"
 msgstr "манбаъ / эзоҳ"
 
+#: dashboard/models.py:18
 msgid "значение показателя за год"
 msgstr "қимати нишондиҳанда барои сол"
 
+#: dashboard/models.py:19
 msgid "значения показателей за год"
 msgstr "қиматҳои нишондиҳандаҳо барои сол"
 
+#: dashboard/reports.py:9 templates/capa/detail.html:39
+#: templates/feedback/detail.html:40 templates/inspections/detail.html:51
 msgid "в норме"
 msgstr "дар доираи меъёр"
 
+#: dashboard/reports.py:9 templates/capa/detail.html:39
+#: templates/dashboard/index.html:22 templates/feedback/detail.html:40
+#: templates/inspections/detail.html:51
 msgid "ниже требуемого уровня"
 msgstr "аз сатҳи талабшаванда паст"
 
+#: dashboard/reports.py:10 templates/capa/detail.html:39
+#: templates/dashboard/index.html:22 templates/feedback/detail.html:41
+#: templates/inspections/detail.html:52
 msgid "ниже минимального порога"
 msgstr "аз ҳадди ақалли меъёр паст"
 
+#: dashboard/reports.py:10
 msgid "порог не задан"
 msgstr "ҳадди меъёр муқаррар нашудааст"
 
+#: dashboard/reports.py:11 templates/dashboard/index.html:32
+#: templates/processes/detail.html:34
 msgid "нет данных"
 msgstr "маълумот нест"
 
+#: dashboard/reports.py:25
 msgid "Тепловая карта"
 msgstr "Харитаи гармӣ"
 
+#: dashboard/reports.py:27 dashboard/reports.py:51 org/models.py:15
+#: processes/models.py:22 templates/dashboard/index.html:18
+#: templates/exams/index.html:7 templates/feedback/index.html:6
+#: templates/inspections/risk_plan.html:8
 msgid "Кафедра"
 msgstr "Кафедра"
 
+#: dashboard/reports.py:27
 msgid "Отклонений"
 msgstr "Инҳирофҳо"
 
+#: dashboard/reports.py:34 templates/dashboard/index.html:24
 #, python-format
 msgid "Не проверялись: %(n)s кафедр"
 msgstr "Санҷида нашудаанд: %(n)s кафедра"
 
+#: dashboard/reports.py:36 templates/management/detail.html:19
 msgid "Стратегия 2030"
 msgstr "Стратегияи 2030"
 
+#: dashboard/reports.py:37 dashboard/reports.py:81
+#: templates/dashboard/history.html:7 templates/dashboard/index.html:29
+#: templates/inspections/detail.html:45 templates/instruments/try.html:10
+#: templates/processes/detail.html:30
 msgid "Показатель"
 msgstr "Нишондиҳанда"
 
+#: dashboard/reports.py:37 templates/norms/version.html:10
 msgid "Ед."
 msgstr "Воҳ."
 
+#: dashboard/reports.py:37 dashboard/reports.py:81
 msgid "Цель 2027"
 msgstr "Ҳадаф 2027"
 
+#: dashboard/reports.py:37 dashboard/reports.py:81
 msgid "Цель 2030"
 msgstr "Ҳадаф 2030"
 
+#: dashboard/reports.py:37
 #, python-format
 msgid "Значение %(year)s"
 msgstr "Қимати %(year)s"
 
+#: dashboard/reports.py:38 dashboard/reports.py:81
+#: templates/dashboard/index.html:29
 msgid "Состояние"
 msgstr "Ҳолат"
 
+#: dashboard/reports.py:38 templates/dashboard/strategy_value.html:8
 msgid "Источник"
 msgstr "Манбаъ"
 
+#: dashboard/reports.py:45 templates/capa/index.html:9
 msgid "План"
 msgstr "Нақша"
 
+#: dashboard/reports.py:45 templates/capa/detail.html:18
+#: templates/capa/index.html:9 templates/inspections/detail.html:17
+#: templates/inspections/index.html:9 templates/management/index.html:9
 msgid "Статус"
 msgstr "Вазъият"
 
+#: dashboard/reports.py:45 templates/capa/detail.html:18
+#: templates/capa/index.html:9 templates/inspections/index.html:9
 msgid "Срок"
 msgstr "Мӯҳлат"
 
+#: dashboard/reports.py:45
 msgid "Просрочен"
 msgstr "Мӯҳлат гузаштааст"
 
+#: dashboard/reports.py:45 templates/capa/index.html:9
 msgid "Ответственный"
 msgstr "Масъул"
 
+#: dashboard/reports.py:48 dashboard/reports.py:53 inspections/models.py:110
+#: templates/processes/detail.html:21
 msgid "да"
 msgstr "ҳа"
 
+#: dashboard/reports.py:51 templates/feedback/index.html:6
 msgid "Опрос"
 msgstr "Пурсиш"
 
+#: dashboard/reports.py:51
 msgid "Группа"
 msgstr "Гурӯҳ"
 
+#: dashboard/reports.py:51 templates/feedback/index.html:6
 msgid "Ответов"
 msgstr "Ҷавобҳо"
 
+#: dashboard/reports.py:51
 msgid "Итоги видны"
 msgstr "Натиҷаҳо намоёнанд"
 
+#: dashboard/reports.py:53
 msgid "нет (мало ответов)"
 msgstr "не (ҷавобҳо кам)"
 
+#: dashboard/reports.py:73
 #, python-format
 msgid "Годовой отчёт Центра стратегического развития за %(year)s год"
 msgstr "Ҳисоботи солонаи Маркази рушди стратегӣ барои соли %(year)s"
 
+#: dashboard/reports.py:74
 #, python-format
 msgid ""
-"ТГМУ им. Абуали ибни Сино. Сформировано программой «Канон» %(date)s. Цифры —"
-" по данным, внесённым в программу; текстовый анализ дописывается Центром."
+"ТГМУ им. Абуали ибни Сино. Сформировано программой «Канон» %(date)s. Цифры — "
+"по данным, внесённым в программу; текстовый анализ дописывается Центром."
 msgstr ""
 "ДДТТ ба номи Абӯалӣ ибни Сино. Аз ҷониби барномаи «Қонун» %(date)s таҳия "
 "шудааст. Рақамҳо — аз рӯи маълумоти ба барнома воридшуда; таҳлили матнӣ аз "
 "ҷониби Марказ илова карда мешавад."
 
+#: dashboard/reports.py:78
 msgid "1. Выполнение Стратегии развития до 2030 года"
 msgstr "1. Иҷрои Стратегияи рушд то соли 2030"
 
+#: dashboard/reports.py:90
 #, python-format
 msgid ""
 "Значения есть по %(filled)s из %(total)s показателей. Показатели 2.2, 2.3 и "
-"3.1 считаются по подтверждённым портфолио преподавателей, зарегистрированных"
-" в программе."
+"3.1 считаются по подтверждённым портфолио преподавателей, зарегистрированных "
+"в программе."
 msgstr ""
 "Қиматҳо барои %(filled)s аз %(total)s нишондиҳанда мавҷуданд. "
 "Нишондиҳандаҳои 2.2, 2.3 ва 3.1 аз рӯи портфолиоҳои тасдиқшудаи омӯзгорони "
 "дар барнома бақайдгирифта ҳисоб карда мешаванд."
 
+#: dashboard/reports.py:94
 msgid "2. Проверки кафедр"
 msgstr "2. Санҷишҳои кафедраҳо"
 
+#: dashboard/reports.py:96
 #, python-format
 msgid ""
-"За %(year)s год назначено проверок: %(planned)s, закрыто: %(closed)s. Кафедр"
-" с результатами: %(rows)s, не проверялись: %(unchecked)s."
+"За %(year)s год назначено проверок: %(planned)s, закрыто: %(closed)s. Кафедр "
+"с результатами: %(rows)s, не проверялись: %(unchecked)s."
 msgstr ""
 "Дар соли %(year)s санҷишҳо таъин шуданд: %(planned)s, баста шуданд: "
 "%(closed)s. Кафедраҳо бо натиҷа: %(rows)s, санҷида нашудаанд: %(unchecked)s."
 
+#: dashboard/reports.py:103
 #, python-format
 msgid "отклонения — %(list)s"
 msgstr "инҳирофҳо — %(list)s"
 
+#: dashboard/reports.py:103
 msgid "отклонений нет"
 msgstr "инҳироф нест"
 
+#: dashboard/reports.py:105
 msgid "3. Проблемы качества и планы исправления"
 msgstr "3. Мушкилоти сифат ва нақшаҳои ислоҳ"
 
+#: dashboard/reports.py:107
 #, python-format
 msgid ""
 "Всего планов: %(total)s, открыто: %(open)s, закрыто результативно: "
@@ -927,9 +1249,11 @@ msgstr ""
 "Ҳамагӣ нақшаҳо: %(total)s, кушода: %(open)s, натиҷабахш баста шуданд: "
 "%(closed)s, мӯҳлаташ гузаштааст: %(overdue)s."
 
+#: dashboard/reports.py:113
 msgid "4. Обратная связь студентов"
 msgstr "4. Алоқаи баръакси донишҷӯён"
 
+#: dashboard/reports.py:115
 #, python-format
 msgid ""
 "Опросов: %(camps)s, ответов: %(responses)s. Итоги учитываются только там, "
@@ -938,68 +1262,87 @@ msgstr ""
 "Пурсишҳо: %(camps)s, ҷавобҳо: %(responses)s. Натиҷаҳо танҳо дар ҳолате ба "
 "назар гирифта мешаванд, ки шумораи ҷавобҳо аз ҳадди беномӣ кам набошад."
 
+#: dashboard/reports.py:118
 msgid "5. Выводы и предложения"
 msgstr "5. Хулосаҳо ва пешниҳодҳо"
 
+#: dashboard/reports.py:119
 msgid "________________________________________________ (заполняет Центр)"
 msgstr "________________________________________________ (Марказ пур мекунад)"
 
+#: dashboard/views.py:24
 msgid "весь университет"
 msgstr "тамоми донишгоҳ"
 
+#: dashboard/views.py:63
 msgid "Введите число."
 msgstr "Рақам ворид кунед."
 
+#: exams/forms.py:8
 msgid "Файл Excel (.xlsx) с ответами"
 msgstr "Файли Excel (.xlsx) бо ҷавобҳо"
 
+#: exams/forms.py:9
 msgid ""
 "Первая строка — номера заданий; вторая (по желанию) — «Ключ» с верными "
 "ответами; дальше — по строке на студента. Первый столбец (номер студента) "
-"программа пропускает и не сохраняет. Без строки «Ключ» в ячейках — 1 (верно)"
-" или 0 (неверно)."
+"программа пропускает и не сохраняет. Без строки «Ключ» в ячейках — 1 (верно) "
+"или 0 (неверно)."
 msgstr ""
 "Сатри аввал — рақамҳои супоришҳо; дуюм (ихтиёрӣ) — «Калид» бо ҷавобҳои "
 "дуруст; баъд — барои ҳар донишҷӯ як сатр. Сутуни аввалро (рақами донишҷӯ) "
 "барнома мегузарад ва нигоҳ намедорад. Бе сатри «Калид» дар ҳуҷайраҳо — 1 "
 "(дуруст) ё 0 (нодуруст)."
 
+#: exams/forms.py:26
 msgid "Нужен файл Excel в формате .xlsx."
 msgstr "Файли Excel дар формати .xlsx лозим аст."
 
+#: exams/forms.py:28
 msgid "Файл больше 5 МБ."
 msgstr "Файл аз 5 МБ калонтар аст."
 
+#: exams/models.py:10
 msgid "Итоговый (экзамен, аттестация)"
 msgstr "Ниҳоӣ (имтиҳон, аттестатсия)"
 
+#: exams/models.py:11
 msgid "Промежуточный (рубежный контроль)"
 msgstr "Фосилавӣ (назорати марҳилавӣ)"
 
+#: exams/models.py:12
 msgid "Текущий контроль"
 msgstr "Назорати ҷорӣ"
 
+#: exams/models.py:14
 msgid "название (дисциплина, курс)"
 msgstr "ном (фан, курс)"
 
+#: exams/models.py:15 feedback/models.py:30
 msgid "кафедра"
 msgstr "кафедра"
 
+#: exams/models.py:16
 msgid "вид контроля"
 msgstr "навъи назорат"
 
+#: exams/models.py:17
 msgid "дата экзамена"
 msgstr "санаи имтиҳон"
 
+#: exams/models.py:19 norms/models.py:98
 msgid "примечание"
 msgstr "эзоҳ"
 
+#: exams/models.py:25
 msgid "анализ теста"
 msgstr "таҳлили тест"
 
+#: exams/models.py:26
 msgid "анализ тестов"
 msgstr "таҳлили тестҳо"
 
+#: exams/views.py:60
 msgid ""
 "Не удалось прочитать файл. Сохраните его в Excel как .xlsx и попробуйте "
 "снова."
@@ -1007,28 +1350,36 @@ msgstr ""
 "Файлро хондан натавонистем. Онро дар Excel ҳамчун .xlsx нигоҳ доред ва бори "
 "дигар кӯшиш кунед."
 
+#: exams/views.py:67
 msgid "Анализ теста"
 msgstr "Таҳлили тест"
 
+#: exams/views.py:68
 msgid "Скачайте образец файла на странице «Анализ тестов»."
 msgstr "Намунаи файлро дар саҳифаи «Таҳлили тестҳо» боргирӣ кунед."
 
+#: exams/views.py:109
 msgid "Студент"
 msgstr "Донишҷӯ"
 
+#: exams/views.py:110
 msgid "Ключ"
 msgstr "Калид"
 
+#: feedback/forms.py:11
 msgid "Сколько кодов напечатать (по числу студентов в группе)"
 msgstr "Чанд код чоп карда шавад (мувофиқи шумораи донишҷӯёни гурӯҳ)"
 
+#: feedback/forms.py:25 inspections/forms.py:43
 #, python-format
 msgid "%(title)s (в.%(number)s)"
 msgstr "%(title)s (н.%(number)s)"
 
+#: feedback/forms.py:29
 msgid "Кафедра или факультет"
 msgstr "Кафедра ё факултет"
 
+#: feedback/forms.py:34
 msgid ""
 "Не меньше 3. Пока ответов меньше, итоги не видны никому — так нельзя "
 "вычислить, кто что ответил."
@@ -1036,238 +1387,316 @@ msgstr ""
 "На камтар аз 3. То даме ки ҷавобҳо камтаранд, натиҷаҳо ба ҳеҷ кас намоён "
 "нестанд — ҳамин тавр муайян кардан ғайриимкон аст, ки кӣ чӣ ҷавоб дод."
 
+#: feedback/models.py:28
 msgid "название опроса"
 msgstr "номи пурсиш"
 
+#: feedback/models.py:29
 msgid "анкета"
 msgstr "пурсишнома"
 
+#: feedback/models.py:31
 msgid "группа, курс, дисциплина"
 msgstr "гурӯҳ, курс, фан"
 
+#: feedback/models.py:32
 msgid "принимать ответы до (включительно)"
 msgstr "қабули ҷавобҳо то (бо назардошти)"
 
+#: feedback/models.py:33
 msgid "показывать итоги не меньше чем при"
 msgstr "натиҷаҳоро на камтар аз ин миқдор нишон додан"
 
+#: feedback/models.py:35
 msgid "приём ответов открыт"
 msgstr "қабули ҷавобҳо кушода аст"
 
+#: feedback/models.py:42
 msgid "опрос студентов"
 msgstr "пурсиши донишҷӯён"
 
+#: feedback/models.py:43
 msgid "опросы студентов"
 msgstr "пурсишҳои донишҷӯён"
 
+#: feedback/models.py:86
 msgid "Не просмотрен"
 msgstr "Дида нашудааст"
 
+#: feedback/models.py:87
 msgid "Показан кафедре"
 msgstr "Ба кафедра нишон дода шуд"
 
+#: feedback/models.py:88
 msgid "Скрыт"
 msgstr "Пинҳон"
 
+#: feedback/models.py:104
 msgid "что сказали студенты"
 msgstr "донишҷӯён чӣ гуфтанд"
 
+#: feedback/models.py:105
 msgid "что сделано или будет сделано"
 msgstr "чӣ кор карда шуд ё карда мешавад"
 
+#: feedback/models.py:106
 msgid "показывать студентам"
 msgstr "ба донишҷӯён нишон додан"
 
+#: feedback/models.py:112
 msgid "изменение по итогам опроса"
 msgstr "тағйирот аз рӯи натиҷаҳои пурсиш"
 
+#: feedback/models.py:113
 msgid "вы сказали — мы сделали"
 msgstr "шумо гуфтед — мо кардем"
 
+#: feedback/views.py:59
 msgid ""
-"Нет опубликованной анкеты для студентов. Создайте её в разделе «Инструменты»"
-" (кто заполняет — студент)."
+"Нет опубликованной анкеты для студентов. Создайте её в разделе "
+"«Инструменты» (кто заполняет — студент)."
 msgstr ""
 "Пурсишномаи нашршуда барои донишҷӯён нест. Онро дар бахши «Воситаҳо» эҷод "
 "кунед (кӣ пур мекунад — донишҷӯ)."
 
+#: feedback/views.py:60
 msgid "Новый опрос студентов"
 msgstr "Пурсиши нави донишҷӯён"
 
+#: feedback/views.py:147
 msgid "Записано. Студенты увидят это на странице опросов."
 msgstr "Сабт шуд. Донишҷӯён инро дар саҳифаи пурсишҳо мебинанд."
 
+#: feedback/views.py:149
 msgid "Заполните оба поля."
 msgstr "Ҳарду майдонро пур кунед."
 
+#: feedback/views.py:183 feedback/views.py:191
 msgid "Не получилось"
 msgstr "Нашуд"
 
+#: feedback/views.py:193
 msgid "Спасибо!"
 msgstr "Ташаккур!"
 
+#: feedback/views.py:193
 msgid "Ответ записан анонимно. Код больше не действует."
 msgstr "Ҷавоб беному қайд шуд. Код дигар амал намекунад."
 
+#: feedback/voting.py:24
 msgid "Код не найден. Проверьте, что он введён без ошибок."
 msgstr "Код ёфт нашуд. Санҷед, ки он бе хато ворид шудааст."
 
+#: feedback/voting.py:26
 msgid "По этому коду уже ответили. Каждый код действует один раз."
 msgstr ""
 "Бо ин код аллакай ҷавоб дода шудааст. Ҳар код як маротиба амал мекунад."
 
+#: feedback/voting.py:28
 msgid "Приём ответов в этом опросе закрыт."
 msgstr "Қабули ҷавобҳо дар ин пурсиш баста шудааст."
 
+#: feedback/voting.py:44
 msgid "Ответьте, пожалуйста"
 msgstr "Лутфан, ҷавоб диҳед"
 
+#: feedback/voting.py:46 inspections/views.py:169
 msgid "Выберите вариант из списка"
 msgstr "Аз рӯйхат вариантро интихоб кунед"
 
+#: feedback/voting.py:58
 msgid "По этому коду уже ответили или опрос закрыт."
 msgstr "Бо ин код аллакай ҷавоб дода шудааст ё пурсиш баста шудааст."
 
+#: inspections/forms.py:14
 msgid "Инструменты (по одному заполнению; добавить ещё можно позже)"
 msgstr ""
 "Воситаҳо (як пуркунӣ барои ҳар яке; баъдтар боз илова кардан мумкин аст)"
 
+#: inspections/forms.py:32
 #, python-format
 msgid "%(title)s (в.%(number)s) — заполняет: %(who)s"
 msgstr "%(title)s (н.%(number)s) — пур мекунад: %(who)s"
 
+#: inspections/forms.py:38 templates/inspections/detail.html:17
+#: templates/instruments/index.html:8
 msgid "Инструмент"
 msgstr "Восита"
 
+#: inspections/forms.py:39
 msgid "Уточнение"
 msgstr "Дақиқсозӣ"
 
+#: inspections/forms.py:39
 msgid "Например: «занятие доц. Н., 3 курс»."
 msgstr "Масалан: «дарси дотсент Н., курси 3»."
 
+#: inspections/models.py:16
 msgid "Назначена"
 msgstr "Таъин шуд"
 
+#: inspections/models.py:17
 msgid "Сбор данных"
 msgstr "Ҷамъоварии маълумот"
 
+#: inspections/models.py:18
 msgid "Разбор экспертом"
 msgstr "Баррасии коршинос"
 
+#: inspections/models.py:19
 msgid "Закрыта"
 msgstr "Баста шуд"
 
+#: inspections/models.py:20
 msgid "Отменена"
 msgstr "Бекор карда шуд"
 
+#: inspections/models.py:24
 msgid "ведущий эксперт"
 msgstr "коршиноси пешбар"
 
+#: inspections/models.py:27
 msgid "срок сбора данных"
 msgstr "мӯҳлати ҷамъоварии маълумот"
 
+#: inspections/models.py:28
 msgid "повторная к проверке"
 msgstr "такрории санҷиш"
 
+#: inspections/models.py:30
 msgid "цель и примечание"
 msgstr "мақсад ва эзоҳ"
 
+#: inspections/models.py:31
 msgid "заключение эксперта"
 msgstr "хулосаи коршинос"
 
+#: inspections/models.py:38 templates/inspections/practices.html:8
 msgid "проверка"
 msgstr "санҷиш"
 
+#: inspections/models.py:39
 msgid "проверки"
 msgstr "санҷишҳо"
 
+#: inspections/models.py:49
 msgid "Не заполнено"
 msgstr "Пур карда нашудааст"
 
+#: inspections/models.py:51
 msgid "Сдано"
 msgstr "Супорида шуд"
 
+#: inspections/models.py:54 instruments/models.py:45
 msgid "инструмент"
 msgstr "восита"
 
+#: inspections/models.py:55
 msgid "уточнение"
 msgstr "дақиқсозӣ"
 
+#: inspections/models.py:55
 msgid "Например: «занятие доц. N, 3 курс»."
 msgstr "Масалан: «дарси дотсент N, курси 3»."
 
+#: inspections/models.py:112 templates/norms/index.html:10
+#: templates/processes/detail.html:21 templates/processes/index.html:26
 msgid "нет"
 msgstr "не"
 
+#: inspections/models.py:125
 msgid "сколько заполнений учтено"
 msgstr "чанд пуркунӣ ба назар гирифта шуд"
 
+#: inspections/models.py:151
 msgid "Незначительное несоответствие"
 msgstr "Номувофиқатии ночиз"
 
+#: inspections/models.py:152
 msgid "Значительное несоответствие"
 msgstr "Номувофиқатии ҷиддӣ"
 
+#: inspections/models.py:153
 msgid "Замечание"
 msgstr "Эрод"
 
+#: inspections/models.py:154
 msgid "Возможность для улучшения"
 msgstr "Имконияти беҳтаркунӣ"
 
+#: inspections/models.py:155
 msgid "Сильная сторона"
 msgstr "Ҷиҳати қавӣ"
 
+#: inspections/models.py:160 instruments/models.py:38 norms/models.py:21
 msgid "описание"
 msgstr "тавсиф"
 
+#: inspections/views.py:39
 #, python-format
 msgid "Проверка процесса «%(title)s»"
 msgstr "Санҷиши раванди «%(title)s»"
 
+#: inspections/views.py:42
 msgid "Комплексная проверка по карте процессов"
 msgstr "Санҷиши комплексӣ аз рӯи харитаи равандҳо"
 
+#: inspections/views.py:56 templates/inspections/index.html:7
+#: templates/org/detail.html:26
 msgid "Назначить проверку"
 msgstr "Санҷиш таъин кардан"
 
+#: inspections/views.py:87
 msgid "Начат сбор данных"
 msgstr "Ҷамъоварии маълумот оғоз шуд"
 
+#: inspections/views.py:88
 msgid "Сбор закрыт, показатели посчитаны"
 msgstr "Ҷамъоварӣ баста шуд, нишондиҳандаҳо ҳисоб карда шуданд"
 
+#: inspections/views.py:89
 msgid "Возвращено на сбор данных"
 msgstr "Ба ҷамъоварии маълумот баргардонида шуд"
 
+#: inspections/views.py:90
 msgid "Проверка закрыта"
 msgstr "Санҷиш баста шуд"
 
+#: inspections/views.py:91
 msgid "Проверка отменена"
 msgstr "Санҷиш бекор карда шуд"
 
+#: inspections/views.py:105
 msgid "Ни одно заполнение не сдано — считать нечего."
 msgstr "Ягон пуркунӣ супорида нашудааст — ҳисоб кардан чизе нест."
 
+#: inspections/views.py:108
 msgid "Напишите, что нужно дособрать."
 msgstr "Нависед, ки чиро бояд илова ҷамъ овард."
 
+#: inspections/views.py:130
 msgid "Пересчитано (например, после изменения порогов)."
 msgstr "Аз нав ҳисоб карда шуд (масалан, пас аз тағйири ҳадди меъёрҳо)."
 
+#: inspections/views.py:167
 msgid "Обязательный пункт"
 msgstr "Банди ҳатмӣ"
 
+#: inspections/views.py:184
 msgid "Сдано. Спасибо!"
 msgstr "Супорида шуд. Ташаккур!"
 
+#: inspections/views.py:187
 msgid "Сохранено как черновик. Исправьте пункты, отмеченные красным."
 msgstr ""
 "Ҳамчун сиёҳнавис нигоҳ дошта шуд. Бандҳои бо ранги сурх қайдшударо ислоҳ "
 "кунед."
 
+#: inspections/views.py:189
 msgid "Черновик сохранён."
 msgstr "Сиёҳнавис нигоҳ дошта шуд."
 
+#: inspections/views.py:192
 msgid ""
 "Не сдано: исправьте пункты, отмеченные красным. Остальное можно сохранить "
 "черновиком."
@@ -1275,277 +1704,365 @@ msgstr ""
 "Супорида нашуд: бандҳои бо ранги сурх қайдшударо ислоҳ кунед. Боқимондаро "
 "ҳамчун сиёҳнавис нигоҳ доштан мумкин аст."
 
+#: inspections/views.py:244
 msgid "По этому выводу уже есть план исправления — его нельзя удалить."
 msgstr ""
 "Барои ин хулоса аллакай нақшаи ислоҳ мавҷуд аст — онро нест кардан мумкин "
 "нест."
 
+#: instruments/models.py:18
 msgid "Форма сбора данных (отчёт)"
 msgstr "Шакли ҷамъоварии маълумот (ҳисобот)"
 
+#: instruments/models.py:19
 msgid "Чек-лист проверки"
 msgstr "Чек-листи санҷиш"
 
+#: instruments/models.py:20
 msgid "Протокол посещения занятия"
 msgstr "Протоколи ташрифи дарс"
 
+#: instruments/models.py:21
 msgid "Оценочный лист станции ОСКЭ"
 msgstr "Варақаи баҳодиҳии истгоҳи ИОСК"
 
+#: instruments/models.py:22
 msgid "Анкета"
 msgstr "Пурсишнома"
 
+#: instruments/models.py:29
 msgid "Экзаменатор"
 msgstr "Имтиҳонгир"
 
+#: instruments/models.py:30
 msgid "Студент (анонимно)"
 msgstr "Донишҷӯ (беному)"
 
+#: instruments/models.py:31
 msgid "Выпускник (анонимно)"
 msgstr "Хатмкунанда (беном)"
 
+#: instruments/models.py:32
 msgid "Внешний эксперт, работодатель"
 msgstr "Коршиноси беруна, корфармо"
 
+#: instruments/models.py:37
 msgid "кто заполняет"
 msgstr "кӣ пур мекунад"
 
+#: instruments/models.py:39
 msgid "основание (документ)"
 msgstr "асос (ҳуҷҷат)"
 
+#: instruments/models.py:40 norms/models.py:45
 msgid "ссылка на документ"
 msgstr "истинод ба ҳуҷҷат"
 
+#: instruments/models.py:46
 msgid "инструменты"
 msgstr "воситаҳо"
 
+#: instruments/models.py:61
 msgid "Опубликована"
 msgstr "Нашр шудааст"
 
+#: instruments/models.py:62
 msgid "В архиве"
 msgstr "Дар бойгонӣ"
 
+#: instruments/models.py:65
 msgid "версия"
 msgstr "версия"
 
+#: instruments/models.py:67
 msgid "что изменено"
 msgstr "чӣ тағйир дода шуд"
 
+#: instruments/models.py:74
 msgid "версия инструмента"
 msgstr "версияи восита"
 
+#: instruments/models.py:75
 msgid "версии инструментов"
 msgstr "версияҳои воситаҳо"
 
+#: instruments/models.py:90
 msgid "Опубликовать можно только черновик."
 msgstr "Танҳо сиёҳнависро нашр кардан мумкин аст."
 
+#: instruments/models.py:92
 msgid "В инструменте нет ни одного пункта."
 msgstr "Дар восита ягон банд нест."
 
+#: instruments/models.py:102
 msgid "Черновик уже есть — правьте его."
 msgstr "Сиёҳнавис аллакай ҳаст — онро ислоҳ кунед."
 
+#: instruments/models.py:129 instruments/models.py:136 norms/models.py:89
+#: templates/norms/version.html:14
 msgid "раздел"
 msgstr "бахш"
 
+#: instruments/models.py:130
 msgid "раздел по-таджикски"
 msgstr "бахш ба забони тоҷикӣ"
 
+#: instruments/models.py:131
 msgid "пояснение"
 msgstr "шарҳ"
 
+#: instruments/models.py:137
 msgid "разделы"
 msgstr "бахшҳо"
 
+#: instruments/models.py:150
 msgid "Да / нет"
 msgstr "Ҳа / не"
 
+#: instruments/models.py:151
 msgid "Шкала 1–5"
 msgstr "Шкалаи 1–5"
 
+#: instruments/models.py:152
 msgid "Число"
 msgstr "Адад"
 
+#: instruments/models.py:153
 msgid "Выбор одного варианта"
 msgstr "Интихоби як вариант"
 
+#: instruments/models.py:154
 msgid "Текст"
 msgstr "Матн"
 
+#: instruments/models.py:158
 msgid "пункт (вопрос)"
 msgstr "банд (савол)"
 
+#: instruments/models.py:159
 msgid "подсказка"
 msgstr "ишора"
 
+#: instruments/models.py:161
 msgid "пункт по-таджикски"
 msgstr "банд ба забони тоҷикӣ"
 
+#: instruments/models.py:162
 msgid "подсказка по-таджикски"
 msgstr "ишора ба забони тоҷикӣ"
 
+#: instruments/models.py:163
 msgid "тип ответа"
 msgstr "навъи ҷавоб"
 
+#: instruments/models.py:164
 msgid "варианты (по одному в строке)"
 msgstr "вариантҳо (ҳар кадом дар сатри алоҳида)"
 
+#: instruments/models.py:165
 msgid "обязательный"
 msgstr "ҳатмӣ"
 
+#: instruments/models.py:166
 msgid "вес (баллы)"
 msgstr "вазн (хол)"
 
+#: instruments/models.py:168
 msgid "показатель, который измеряет пункт"
 msgstr "нишондиҳандае, ки банд чен мекунад"
 
+#: instruments/models.py:174 templates/instruments/version.html:23
 msgid "пункт"
 msgstr "банд"
 
+#: instruments/models.py:175
 msgid "пункты"
 msgstr "бандҳо"
 
+#: instruments/models.py:195
 msgid "Для выбора нужно хотя бы два варианта."
 msgstr "Барои интихоб ақаллан ду вариант лозим аст."
 
+#: instruments/models.py:197
 msgid "Такой код уже есть в этой версии."
 msgstr "Чунин код дар ин версия аллакай ҳаст."
 
+#: instruments/models.py:204
 msgid "Доля, %: пункт ÷ пункт × 100"
 msgstr "Ҳисса, %: банд ÷ банд × 100"
 
+#: instruments/models.py:205
 msgid "Доля пунктов «да», %"
 msgstr "Ҳиссаи бандҳои «ҳа», %"
 
+#: instruments/models.py:206
 msgid "Набранные баллы, % от максимума"
 msgstr "Холҳои гирифташуда, % аз ҳадди аксар"
 
+#: instruments/models.py:211
 msgid "как считать"
 msgstr "чӣ тавр ҳисоб кардан"
 
+#: instruments/models.py:212
 msgid "числитель"
 msgstr "сурат"
 
+#: instruments/models.py:213
 msgid "знаменатель"
 msgstr "махраҷ"
 
+#: instruments/models.py:214
 msgid "только раздел"
 msgstr "танҳо бахш"
 
+#: instruments/models.py:215
 msgid "Пусто — по всему инструменту."
 msgstr "Холӣ — аз рӯи тамоми восита."
 
+#: instruments/models.py:216
 msgid "показатель нормы"
 msgstr "нишондиҳандаи меъёр"
 
+#: instruments/models.py:222
 msgid "расчётный показатель"
 msgstr "нишондиҳандаи ҳисобӣ"
 
+#: instruments/models.py:223
 msgid "расчётные показатели"
 msgstr "нишондиҳандаҳои ҳисобӣ"
 
+#: instruments/models.py:233
 msgid "Для доли нужны числитель и знаменатель."
 msgstr "Барои ҳисса сурат ва махраҷ лозим аст."
 
+#: instruments/models.py:235
 msgid "Выберите пункт с числовым ответом."
 msgstr "Бандеро бо ҷавоби ададӣ интихоб кунед."
 
+#: instruments/views.py:39 templates/instruments/index.html:5
 msgid "Новый инструмент"
 msgstr "Воситаи нав"
 
+#: instruments/views.py:50
 #, python-format
 msgid "Инструмент: %(inst)s"
 msgstr "Восита: %(inst)s"
 
+#: instruments/views.py:55
 msgid "Опубликованную версию менять нельзя. Создайте новую версию."
 msgstr "Версияи нашршударо тағйир додан мумкин нест. Версияи нав эҷод кунед."
 
+#: instruments/views.py:67
 msgid "Версия опубликована. Теперь её можно использовать в проверках."
 msgstr "Версия нашр шуд. Акнун онро дар санҷишҳо истифода бурдан мумкин аст."
 
+#: instruments/views.py:97
 msgid "Раздел инструмента"
 msgstr "Бахши восита"
 
+#: instruments/views.py:112
 #, python-format
 msgid "Пункт в разделе «%(section)s»"
 msgstr "Банд дар бахши «%(section)s»"
 
+#: instruments/views.py:126
 msgid "Расчётный показатель"
 msgstr "Нишондиҳандаи ҳисобӣ"
 
+#: instruments/views.py:127
 msgid ""
-"Расчёт превращает ответы в число, которое программа сравнит с порогами "
-"нормы."
+"Расчёт превращает ответы в число, которое программа сравнит с порогами нормы."
 msgstr ""
 "Ҳисоб ҷавобҳоро ба адад табдил медиҳад, ки барнома онро бо ҳадди меъёр "
 "муқоиса мекунад."
 
+#: instruments/views.py:141
 #, python-format
 msgid "Удалить «%(obj)s»?"
 msgstr "«%(obj)s» нест карда шавад?"
 
+#: instruments/views.py:141
 msgid "Удаляется только из черновика."
 msgstr "Танҳо аз сиёҳнавис нест карда мешавад."
 
+#: management/forms.py:21
 msgid "Начало периода позже конца."
 msgstr "Оғози давра аз охири он дертар аст."
 
+#: management/models.py:11
 msgid "Подготовка"
 msgstr "Омодагӣ"
 
+#: management/models.py:12
 msgid "Проведён"
 msgstr "Гузаронида шуд"
 
+#: management/models.py:15
 msgid "дата заседания"
 msgstr "санаи ҷаласа"
 
+#: management/models.py:16
 msgid "период: с"
 msgstr "давра: аз"
 
+#: management/models.py:17
 msgid "период: по"
 msgstr "давра: то"
 
+#: management/models.py:18
 msgid "участники"
 msgstr "иштирокчиён"
 
+#: management/models.py:19
 msgid "изменения внешних и внутренних условий"
 msgstr "тағйироти шароити берунӣ ва дохилӣ"
 
+#: management/models.py:20
 msgid ""
 "Новые требования государства, аккредитации, стратегии; изменения в "
 "университете."
-msgstr ""
-"Талаботи нави давлат, аккредитатсия, стратегия; тағйирот дар донишгоҳ."
+msgstr "Талаботи нави давлат, аккредитатсия, стратегия; тағйирот дар донишгоҳ."
 
+#: management/models.py:21
 msgid "достаточность ресурсов"
 msgstr "кифоягии захираҳо"
 
+#: management/models.py:22
 msgid "выводы руководства"
 msgstr "хулосаҳои роҳбарият"
 
+#: management/models.py:30 management/models.py:31
 msgid "анализ со стороны руководства"
 msgstr "таҳлил аз ҷониби роҳбарият"
 
+#: management/models.py:44
 msgid "решение"
 msgstr "қарор"
 
+#: management/models.py:45 processes/models.py:87
+#: templates/accreditation/detail.html:6
 msgid "ответственный"
 msgstr "масъул"
 
+#: management/models.py:54
 msgid "решение руководства"
 msgstr "қарори роҳбарият"
 
+#: management/models.py:55
 msgid "решения руководства"
 msgstr "қарорҳои роҳбарият"
 
+#: management/views.py:31
 #, python-format
 msgid "Анализ со стороны руководства за %(year)s год"
 msgstr "Таҳлил аз ҷониби роҳбарият барои соли %(year)s"
 
+#: management/views.py:41 templates/management/detail.html:4
+#: templates/management/index.html:2 templates/management/index.html:4
 msgid "Анализ со стороны руководства"
 msgstr "Таҳлил аз ҷониби роҳбарият"
 
+#: management/views.py:42
 msgid ""
 "Программа сама соберёт сводку за период: проверки, несоответствия, планы "
 "исправления, опросы, Стратегию, процессы, риски, анализ тестов и выполнение "
@@ -1555,373 +2072,488 @@ msgstr ""
 "нақшаҳои ислоҳ, пурсишҳо, Стратегия, равандҳо, хатарҳо, таҳлили тестҳо ва "
 "иҷрои қарорҳои гузашта."
 
+#: management/views.py:79
 msgid "Сводка обновлена."
 msgstr "Хулоса нав карда шуд."
 
+#: management/views.py:104
 msgid "Заполните решение и срок."
 msgstr "Қарор ва мӯҳлатро пур кунед."
 
+#: norms/forms.py:8
 msgid "Редакция"
 msgstr "Таҳрир"
 
+#: norms/forms.py:9
 msgid "Действует с"
 msgstr "Амал мекунад аз"
 
+#: norms/forms.py:10
 msgid "Ссылка на документ"
 msgstr "Пайванд ба ҳуҷҷат"
 
+#: norms/models.py:8 templates/norms/version.html:10
 msgid "Слабый"
 msgstr "Паст"
 
+#: norms/models.py:9 templates/norms/version.html:10
 msgid "Средний"
 msgstr "Миёна"
 
+#: norms/models.py:10 templates/norms/version.html:10
 msgid "Высокий"
 msgstr "Баланд"
 
+#: norms/models.py:25
 msgid "документ-источник"
 msgstr "ҳуҷҷати манбаъ"
 
+#: norms/models.py:26
 msgid "документы-источники"
 msgstr "ҳуҷҷатҳои манбаъ"
 
+#: norms/models.py:38
 msgid "Действует"
 msgstr "Амал мекунад"
 
+#: norms/models.py:39
 msgid "Утратила силу"
 msgstr "Эътибор надорад"
 
+#: norms/models.py:42 norms/models.py:50
 msgid "редакция"
 msgstr "таҳрир"
 
+#: norms/models.py:43
 msgid "действует с"
 msgstr "амал мекунад аз"
 
+#: norms/models.py:51
 msgid "редакции"
 msgstr "таҳрирҳо"
 
+#: norms/models.py:61 templates/norms/version.html:7
 msgid "Область"
 msgstr "Соҳа"
 
+#: norms/models.py:62 templates/accreditation/detail.html:20
+#: templates/accreditation/index.html:7
 msgid "Стандарт"
 msgstr "Стандарт"
 
+#: norms/models.py:70
 msgid "краткое изложение"
 msgstr "баёни мухтасар"
 
+#: norms/models.py:75
 msgid "раздел норм"
 msgstr "бахши меъёрҳо"
 
+#: norms/models.py:76
 msgid "разделы норм"
 msgstr "бахшҳои меъёрҳо"
 
+#: norms/models.py:86
 msgid "Чем больше, тем лучше"
 msgstr "Ҳар қадар зиёд, ҳамон қадар беҳтар"
 
+#: norms/models.py:87
 msgid "Чем меньше, тем лучше"
 msgstr "Ҳар қадар кам, ҳамон қадар беҳтар"
 
+#: norms/models.py:92
 msgid "единица"
 msgstr "воҳид"
 
+#: norms/models.py:93
 msgid "направление"
 msgstr "самт"
 
+#: norms/models.py:94
 msgid "порог: слабый"
 msgstr "ҳадди меъёр: паст"
 
+#: norms/models.py:95
 msgid "порог: средний"
 msgstr "ҳадди меъёр: миёна"
 
+#: norms/models.py:96
 msgid "порог: высокий"
 msgstr "ҳадди меъёр: баланд"
 
+#: norms/models.py:97
 msgid "как измеряется"
 msgstr "чӣ тавр чен карда мешавад"
 
+#: norms/models.py:104 processes/models.py:48 processes/models.py:69
 msgid "показатели"
 msgstr "нишондиҳандаҳо"
 
+#: norms/models.py:145 processes/models.py:26
 msgid "уровень"
 msgstr "сатҳ"
 
+#: norms/models.py:149
 msgid "уровень строгости"
 msgstr "сатҳи сахтгирӣ"
 
+#: norms/models.py:150
 msgid "уровни строгости"
 msgstr "сатҳҳои сахтгирӣ"
 
+#: norms/views.py:60
 msgid "Новый документ-источник норм"
 msgstr "Ҳуҷҷати нави манбаи меъёрҳо"
 
+#: norms/views.py:74
 #, python-format
 msgid "Новый раздел в «%(parent)s»"
 msgstr "Бахши нав дар «%(parent)s»"
 
+#: norms/views.py:74
 #, python-format
 msgid "Новая область: %(version)s"
 msgstr "Соҳаи нав: %(version)s"
 
+#: norms/views.py:86
 #, python-format
 msgid "Раздел %(code)s"
 msgstr "Бахши %(code)s"
 
+#: norms/views.py:96
 msgid "Раздел удалён."
 msgstr "Бахш нест карда шуд."
 
+#: norms/views.py:100
 #, python-format
 msgid "Удалить раздел «%(node)s»?"
 msgstr "Бахши «%(node)s» нест карда шавад?"
 
+#: norms/views.py:101
 #, python-format
 msgid ""
 "Вместе с ним удалятся вложенные разделы и показатели (%(n)s). Отменить это "
 "нельзя."
 msgstr ""
-"Ҳамроҳи он бахшҳо ва нишондиҳандаҳои дохилӣ (%(n)s) низ нест карда мешаванд."
-" Инро бекор кардан мумкин нест."
+"Ҳамроҳи он бахшҳо ва нишондиҳандаҳои дохилӣ (%(n)s) низ нест карда мешаванд. "
+"Инро бекор кардан мумкин нест."
 
+#: norms/views.py:123
 #, python-format
 msgid "Новый показатель в «%(node)s»"
 msgstr "Нишондиҳандаи нав дар «%(node)s»"
 
+#: norms/views.py:150
 #, python-format
 msgid "Удалить показатель «%(ind)s»?"
 msgstr "Нишондиҳандаи «%(ind)s» нест карда шавад?"
 
+#: norms/views.py:150 portfolio/views.py:105
 msgid "Отменить это нельзя."
 msgstr "Инро бекор кардан мумкин нест."
 
+#: norms/views.py:164
 #, python-format
 msgid "Уровень строгости: %(framework)s"
 msgstr "Сатҳи сахтгирӣ: %(framework)s"
 
+#: norms/views.py:165
 msgid ""
 "Уровень действует на выбранное подразделение и всё, что в него входит. Если "
 "нигде не задан — средний."
 msgstr ""
-"Сатҳ ба зерсохтори интихобшуда ва ҳамаи қисмҳои он амал мекунад. Агар ҳеҷ ҷо"
-" муайян нашуда бошад — миёна."
+"Сатҳ ба зерсохтори интихобшуда ва ҳамаи қисмҳои он амал мекунад. Агар ҳеҷ ҷо "
+"муайян нашуда бошад — миёна."
 
+#: org/models.py:13 processes/models.py:20
 msgid "Университет"
 msgstr "Донишгоҳ"
 
+#: org/models.py:14
 msgid "Факультет"
 msgstr "Факултет"
 
+#: org/models.py:16
 msgid "Центр"
 msgstr "Марказ"
 
+#: org/models.py:17
 msgid "Отдел"
 msgstr "Шуъба"
 
+#: org/models.py:30
 msgid "краткое название"
 msgstr "номи мухтасар"
 
+#: org/models.py:32
 msgid "входит в"
 msgstr "дохил мешавад ба"
 
+#: org/models.py:35 processes/models.py:52
 msgid "действует"
 msgstr "амал мекунад"
 
+#: org/models.py:41
 msgid "подразделения"
 msgstr "зерсохторҳо"
 
+#: org/models.py:54
 msgid "Укажите, куда входит подразделение."
 msgstr "Нишон диҳед, ки зерсохтор ба куҷо дохил мешавад."
 
+#: org/models.py:58
 #, python-format
 msgid "«%(kind)s» не может входить в «%(parent)s»."
 msgstr "«%(kind)s» наметавонад ба «%(parent)s» дохил шавад."
 
+#: org/models.py:62
 msgid "Подразделение не может входить само в себя или в своё дочернее."
 msgstr "Зерсохтор наметавонад ба худаш ё ба зерсохтори тобеи худ дохил шавад."
 
+#: org/models.py:89
 #, python-format
 msgid "внутри есть подразделения (%(n)s)"
 msgstr "дар дохил зерсохторҳо ҳастанд (%(n)s)"
 
+#: org/models.py:92
 #, python-format
 msgid "к нему привязаны сотрудники (%(n)s)"
 msgstr "ба он кормандон вобаста шудаанд (%(n)s)"
 
+#: org/models.py:95
 #, python-format
 msgid "у него есть проверки (%(n)s)"
 msgstr "он санҷишҳо дорад (%(n)s)"
 
+#: org/views.py:69
 #, python-format
 msgid "Добавлено: %(name)s"
 msgstr "Илова карда шуд: %(name)s"
 
+#: org/views.py:71
 msgid "Новое подразделение"
 msgstr "Зерсохтори нав"
 
+#: org/views.py:84
 #, python-format
 msgid "Изменить: %(name)s"
 msgstr "Тағйир додан: %(name)s"
 
+#: org/views.py:96
 #, python-format
 msgid "Удалено: %(name)s"
 msgstr "Нест карда шуд: %(name)s"
 
+#: org/views.py:108
 msgid "Сначала восстановите вышестоящее подразделение."
 msgstr "Аввал зерсохтори болоиро барқарор кунед."
 
+#: org/views.py:114
 #, python-format
 msgid "Восстановлено: %(name)s"
 msgstr "Барқарор карда шуд: %(name)s"
 
+#: org/views.py:114
 #, python-format
 msgid "Закрыто: %(name)s"
 msgstr "Пӯшида шуд: %(name)s"
 
+#: portfolio/forms.py:21
 msgid "Комментарий"
 msgstr "Шарҳ"
 
+#: portfolio/models.py:14
 msgid "Допустимы файлы: PDF, JPG, PNG, DOC, DOCX."
 msgstr "Файлҳои иҷозатдодашуда: PDF, JPG, PNG, DOC, DOCX."
 
+#: portfolio/models.py:16
 #, python-format
 msgid "Файл больше %(mb)s МБ."
 msgstr "Файл аз %(mb)s МБ калонтар аст."
 
+#: portfolio/models.py:21
 msgid "Образование"
 msgstr "Таҳсилот"
 
+#: portfolio/models.py:22
 msgid "Учёная степень, звание"
 msgstr "Дараҷаи илмӣ, унвон"
 
+#: portfolio/models.py:23
 msgid "Повышение квалификации"
 msgstr "Такмили ихтисос"
 
+#: portfolio/models.py:24
 msgid "Сертифицированное обучение (медпедагогика, оценка компетенций и др.)"
 msgstr ""
 "Омӯзиши сертификатсияшуда (педагогикаи тиббӣ, арзёбии салоҳиятҳо ва ғ.)"
 
+#: portfolio/models.py:25
 msgid "Стажировка, академическая мобильность"
 msgstr "Таҷрибаомӯзӣ, мобилияти академӣ"
 
+#: portfolio/models.py:26
 msgid "Публикация"
 msgstr "Нашрия"
 
+#: portfolio/models.py:27
 msgid "Грант, международный проект"
 msgstr "Грант, лоиҳаи байналмилалӣ"
 
+#: portfolio/models.py:28
 msgid "Наставничество, менторинг"
 msgstr "Мураббигӣ, менторинг"
 
+#: portfolio/models.py:29
 msgid "Учебно-методическая работа"
 msgstr "Кори таълимию методӣ"
 
+#: portfolio/models.py:30
 msgid "Награда"
 msgstr "Мукофот"
 
+#: portfolio/models.py:31
 msgid "Другое"
 msgstr "Дигар"
 
+#: portfolio/models.py:38
 msgid "Scopus и Web of Science"
 msgstr "Scopus ва Web of Science"
 
+#: portfolio/models.py:39
 msgid "РИНЦ"
 msgstr "РИНЦ"
 
+#: portfolio/models.py:40
 msgid "Перечень ВАК / журналы РТ"
 msgstr "Феҳристи КОА / маҷаллаҳои ҶТ"
 
+#: portfolio/models.py:48
 msgid "На проверке"
 msgstr "Дар санҷиш"
 
+#: portfolio/models.py:49
 msgid "Подтверждено"
 msgstr "Тасдиқ шуд"
 
+#: portfolio/models.py:50
 msgid "Возвращено"
 msgstr "Баргардонида шуд"
 
+#: portfolio/models.py:55
 msgid "где / кем выдано"
 msgstr "дар куҷо / аз ҷониби кӣ дода шудааст"
 
+#: portfolio/models.py:56
 msgid "дата (начало)"
 msgstr "сана (оғоз)"
 
+#: portfolio/models.py:57
 msgid "дата окончания"
 msgstr "санаи анҷом"
 
+#: portfolio/models.py:58
 msgid "часы"
 msgstr "соатҳо"
 
+#: portfolio/models.py:59
 msgid "индексация"
 msgstr "индексатсия"
 
+#: portfolio/models.py:60
 msgid "DOI или ссылка"
 msgstr "DOI ё пайванд"
 
+#: portfolio/models.py:61
 msgid "подробности"
 msgstr "тафсилот"
 
+#: portfolio/models.py:62
 msgid "подтверждающий файл"
 msgstr "файли тасдиқкунанда"
 
+#: portfolio/models.py:69
 msgid "комментарий проверяющего"
 msgstr "шарҳи санҷишгар"
 
+#: portfolio/models.py:75
 msgid "запись портфолио"
 msgstr "сабти портфолио"
 
+#: portfolio/models.py:76
 msgid "портфолио"
 msgstr "портфолио"
 
+#: portfolio/models.py:83
 msgid "Окончание раньше начала."
 msgstr "Анҷом пеш аз оғоз аст."
 
+#: portfolio/models.py:85
 msgid "Индексация указывается только для публикаций."
 msgstr "Индексатсия танҳо барои нашрияҳо нишон дода мешавад."
 
+#: portfolio/views.py:72
 msgid "Запись добавлена и отправлена на проверку."
 msgstr "Сабт илова ва ба санҷиш фиристода шуд."
 
+#: portfolio/views.py:73
 msgid "Запись добавлена."
 msgstr "Сабт илова карда шуд."
 
+#: portfolio/views.py:75
 msgid "Новая запись портфолио"
 msgstr "Сабти нави портфолио"
 
+#: portfolio/views.py:86
 msgid "Запись изменена и снова отправлена на проверку."
 msgstr "Сабт тағйир дода шуд ва боз ба санҷиш фиристода шуд."
 
+#: portfolio/views.py:92
 msgid "Изменить запись"
 msgstr "Тағйир додани сабт"
 
+#: portfolio/views.py:102
 msgid "Запись удалена."
 msgstr "Сабт нест карда шуд."
 
+#: portfolio/views.py:104
 #, python-format
 msgid "Удалить запись «%(title)s»?"
 msgstr "Сабти «%(title)s» нест карда шавад?"
 
+#: portfolio/views.py:115
 msgid "Отправлено на проверку."
 msgstr "Ба санҷиш фиристода шуд."
 
+#: portfolio/views.py:127
 msgid "Чтобы вернуть запись, напишите, что исправить."
 msgstr "Барои баргардонидани сабт нависед, ки чиро ислоҳ кардан лозим аст."
 
+#: portfolio/views.py:133
 msgid "Подтверждено."
 msgstr "Тасдиқ шуд."
 
+#: portfolio/views.py:133
 msgid "Возвращено на исправление."
 msgstr "Барои ислоҳ баргардонида шуд."
 
+#: processes/models.py:15
 msgid "Процессы управления"
 msgstr "Равандҳои идоракунӣ"
 
+#: processes/models.py:16
 msgid "Основные процессы"
 msgstr "Равандҳои асосӣ"
 
+#: processes/models.py:17
 msgid "Поддерживающие процессы"
 msgstr "Равандҳои дастгирӣ"
 
+#: processes/models.py:21
 msgid "Факультет (деканат)"
 msgstr "Факултет (деканат)"
 
+#: processes/models.py:27
 msgid ""
 "Процессы факультета и кафедры — типовая карта: одинакова для всех "
 "факультетов или кафедр."
@@ -1929,56 +2561,72 @@ msgstr ""
 "Равандҳои факултет ва кафедра — харитаи намунавӣ: барои ҳамаи факултетҳо ё "
 "кафедраҳо якхела аст."
 
+#: processes/models.py:28
 msgid "входит в процесс"
 msgstr "ба раванд дохил мешавад"
 
+#: processes/models.py:31
 msgid "ключевой процесс"
 msgstr "раванди калидӣ"
 
+#: processes/models.py:32
 msgid "Ключевые процессы учитываются в показателях Стратегии 4.2 и 4.3."
 msgstr ""
 "Равандҳои калидӣ дар нишондиҳандаҳои Стратегия 4.2 ва 4.3 ба ҳисоб гирифта "
 "мешаванд."
 
+#: processes/models.py:33
 msgid "цель процесса"
 msgstr "ҳадафи раванд"
 
+#: processes/models.py:34
 msgid "владелец (должность)"
 msgstr "соҳиб (вазифа)"
 
+#: processes/models.py:35
 msgid "владелец (пользователь)"
 msgstr "соҳиб (корбар)"
 
+#: processes/models.py:37
 msgid "поставщики (кто даёт входы)"
 msgstr "таъминкунандагон (кӣ воридотро медиҳад)"
 
+#: processes/models.py:38
 msgid "входы"
 msgstr "воридот"
 
+#: processes/models.py:39
 msgid "выходы (результаты)"
 msgstr "содирот (натиҷаҳо)"
 
+#: processes/models.py:40
 msgid "потребители (кому нужен результат)"
 msgstr "истеъмолкунандагон (ба кӣ натиҷа лозим аст)"
 
+#: processes/models.py:41
 msgid "ресурсы"
 msgstr "захираҳо"
 
+#: processes/models.py:42
 msgid "документы (положения, регламенты)"
 msgstr "ҳуҷҷатҳо (низомномаҳо, регламентҳо)"
 
+#: processes/models.py:43 processes/models.py:75
 msgid "механизм улучшения"
 msgstr "механизми беҳтаркунӣ"
 
+#: processes/models.py:44
 msgid ""
 "Как процесс анализируется и улучшается: кто, как часто, по каким данным."
 msgstr ""
 "Раванд чӣ гуна таҳлил ва беҳтар карда мешавад: кӣ, чӣ қадар зуд, аз рӯи "
 "кадом маълумот."
 
+#: processes/models.py:45
 msgid "ведётся в цифровой системе"
 msgstr "дар низоми рақамӣ пеш бурда мешавад"
 
+#: processes/models.py:46
 msgid ""
 "Данные процесса ведутся в «Каноне» или другой единой цифровой системе "
 "(Стратегия 4.2)."
@@ -1986,111 +2634,142 @@ msgstr ""
 "Маълумоти раванд дар «Қонун» ё дигар низоми ягонаи рақамӣ пеш бурда мешавад "
 "(Стратегия 4.2)."
 
+#: processes/models.py:47
 msgid "пункты стандартов"
 msgstr "бандҳои стандартҳо"
 
+#: processes/models.py:49
 msgid "инструменты оценки"
 msgstr "воситаҳои арзёбӣ"
 
+#: processes/models.py:56
 msgid "процесс"
 msgstr "раванд"
 
+#: processes/models.py:57
 msgid "процессы"
 msgstr "равандҳо"
 
+#: processes/models.py:66
 msgid "владелец"
 msgstr "соҳиб"
 
+#: processes/models.py:71
 msgid "пороги показателей (мониторинг)"
 msgstr "ҳадди меъёри нишондиҳандаҳо (мониторинг)"
 
+#: processes/models.py:73 processes/models.py:94
 msgid "риски"
 msgstr "хатарҳо"
 
+#: processes/models.py:83 processes/models.py:93
 msgid "риск"
 msgstr "хатар"
 
+#: processes/models.py:84
 msgid "вероятность (1–5)"
 msgstr "эҳтимолият (1–5)"
 
+#: processes/models.py:85
 msgid "последствия (1–5)"
 msgstr "оқибатҳо (1–5)"
 
+#: processes/models.py:86
 msgid "меры"
 msgstr "чораҳо"
 
+#: processes/models.py:88
 msgid "пересмотреть до"
 msgstr "то ин сана аз нав дида баромадан"
 
+#: processes/models.py:89
 msgid "риск снят"
 msgstr "хатар бартараф шуд"
 
+#: processes/views.py:90 templates/processes/detail.html:10
 msgid "Паспорт процесса"
 msgstr "Шиносномаи раванд"
 
+#: processes/views.py:91
 msgid "Показатели выбираются из справочника норм — пороги задаются там же."
 msgstr ""
-"Нишондиҳандаҳо аз маълумотномаи меъёрҳо интихоб мешаванд — ҳадди меъёр ҳамон"
-" ҷо муқаррар карда мешавад."
+"Нишондиҳандаҳо аз маълумотномаи меъёрҳо интихоб мешаванд — ҳадди меъёр ҳамон "
+"ҷо муқаррар карда мешавад."
 
+#: processes/views.py:108
 #, python-format
 msgid "Риск процесса «%(p)s»"
 msgstr "Хатари раванди «%(p)s»"
 
+#: processes/views.py:109
 msgid "Вероятность и последствия — от 1 (очень низкие) до 5 (очень высокие)."
 msgstr "Эҳтимолият ва оқибатҳо — аз 1 (хеле паст) то 5 (хеле баланд)."
 
+#: processes/views.py:143
 #, python-format
 msgid "Значения записаны в мониторинг Стратегии за %(year)s год."
 msgstr "Қиматҳо ба мониторинги Стратегия барои соли %(year)s сабт шуданд."
 
+#: processes/views.py:145
 msgid ""
-"Нет ключевых процессов или показателей Стратегии 4.2/4.3 — записывать "
-"нечего."
+"Нет ключевых процессов или показателей Стратегии 4.2/4.3 — записывать нечего."
 msgstr ""
 "Равандҳои калидӣ ё нишондиҳандаҳои Стратегия 4.2/4.3 нестанд — чизе барои "
 "сабт нест."
 
+#: templates/accounts/login.html:3
 msgid "Вход"
 msgstr "Воридшавӣ"
 
+#: templates/accounts/login.html:6
 msgid "Вход в «Канон»"
 msgstr "Воридшавӣ ба «Қонун»"
 
+#: templates/accounts/login.html:7
 msgid "Система качества обучения ТГМУ им. Абуали ибни Сино"
 msgstr "Низоми сифати таълими ДДТТ ба номи Абӯалӣ ибни Сино"
 
+#: templates/accounts/login.html:9
 msgid "Войти"
 msgstr "Ворид шудан"
 
+#: templates/accounts/login.html:10
 msgid "Нет учётной записи?"
 msgstr "Ҳисоби корбарӣ надоред?"
 
+#: templates/accounts/login.html:10
 msgid "Зарегистрироваться"
 msgstr "Сабти ном шудан"
 
+#: templates/accounts/register.html:3
 msgid "Регистрация"
 msgstr "Сабти ном"
 
+#: templates/accounts/register.html:6
 msgid "Регистрация сотрудника"
 msgstr "Сабти номи корманд"
 
+#: templates/accounts/register.html:7
 msgid ""
 "После отправки заявки доступ откроет администратор: он проверит роль и "
 "подразделение."
 msgstr ""
-"Пас аз фиристодани дархост маъмур дастрасиро мекушояд: ӯ нақш ва зерсохторро"
-" месанҷад."
+"Пас аз фиристодани дархост маъмур дастрасиро мекушояд: ӯ нақш ва зерсохторро "
+"месанҷад."
 
+#: templates/accounts/register.html:9
 msgid "Отправить заявку"
 msgstr "Фиристодани дархост"
 
+#: templates/accounts/register.html:10
 msgid "Уже есть учётная запись — войти"
 msgstr "Ҳисоби корбарӣ дорам — ворид шудан"
 
+#: templates/accounts/registered.html:4
 msgid "Заявка отправлена"
 msgstr "Дархост фиристода шуд"
 
+#: templates/accounts/registered.html:5
 #, python-format
 msgid ""
 "%(name)s, доступ откроется после подтверждения администратором. Войти можно "
@@ -2099,15 +2778,19 @@ msgstr ""
 "%(name)s, дастрасӣ пас аз тасдиқи маъмур кушода мешавад. Бо суроғаи "
 "%(email)s ворид шудан мумкин мешавад."
 
+#: templates/accounts/registered.html:6
 msgid "На страницу входа"
 msgstr "Ба саҳифаи воридшавӣ"
 
+#: templates/accounts/user_detail.html:6
 msgid "доступ открыт"
 msgstr "дастрасӣ кушода"
 
+#: templates/accounts/user_detail.html:6
 msgid "доступ закрыт"
 msgstr "дастрасӣ баста"
 
+#: templates/accounts/user_detail.html:8
 #, python-format
 msgid ""
 "Заявка: роль «%(role)s», подразделение «%(unit)s». Проверьте и откройте "
@@ -2116,138 +2799,184 @@ msgstr ""
 "Дархост: нақши «%(role)s», зерсохтори «%(unit)s». Санҷед ва дар поён "
 "дастрасиро кушоед."
 
+#: templates/accounts/user_detail.html:9 templates/accounts/users.html:14
 msgid "Роли"
 msgstr "Нақшҳо"
 
+#: templates/accounts/user_detail.html:12
 msgid "Снять"
 msgstr "Гирифтан"
 
+#: templates/accounts/user_detail.html:13
 msgid "Ролей нет."
 msgstr "Нақш нест."
 
+#: templates/accounts/user_detail.html:16
 msgid "Добавить роль"
 msgstr "Илова кардани нақш"
 
+#: templates/accounts/user_detail.html:16
 msgid "Открыть доступ с этой ролью"
 msgstr "Бо ин нақш дастрасиро кушодан"
 
+#: templates/accounts/user_detail.html:19 templates/org/detail.html:33
 msgid "Портфолио"
 msgstr "Портфолио"
 
+#: templates/accounts/user_detail.html:21
 msgid "Закрыть доступ"
 msgstr "Бастани дастрасӣ"
 
+#: templates/accounts/user_detail.html:21
 msgid "Отклонить заявку"
 msgstr "Рад кардани дархост"
 
+#: templates/accounts/user_detail.html:21
 msgid "Открыть доступ"
 msgstr "Кушодани дастрасӣ"
 
+#: templates/accounts/users.html:7
 #, python-format
 msgid "Ждут подтверждения (%(n)s)"
 msgstr "Мунтазири тасдиқ (%(n)s)"
 
+#: templates/accounts/users.html:8 templates/accounts/users.html:14
 msgid "Email"
 msgstr "Email"
 
+#: templates/accounts/users.html:8
 msgid "Просит роль"
 msgstr "Нақши дархостшуда"
 
+#: templates/accounts/users.html:8 templates/capa/detail.html:18
+#: templates/capa/detail.html:44 templates/dashboard/index.html:29
+#: templates/inspections/detail.html:17 templates/inspections/risk_plan.html:8
+#: templates/norms/version.html:10 templates/org/detail.html:31
+#: templates/org/tree.html:9
 msgid "Действия"
 msgstr "Амалҳо"
 
+#: templates/accounts/users.html:10
 msgid "Рассмотреть"
 msgstr "Баррасӣ кардан"
 
+#: templates/accounts/users.html:13
 msgid "Поиск по ФИО или email"
 msgstr "Ҷустуҷӯ аз рӯи Н.Н.Ф. ё email"
 
+#: templates/accounts/users.html:13 templates/inspections/practices.html:7
 msgid "Найти"
 msgstr "Ёфтан"
 
+#: templates/accounts/users.html:16
 msgid "нет роли"
 msgstr "нақш нест"
 
+#: templates/accounts/users.html:17
 msgid "Никого не найдено."
 msgstr "Ҳеҷ кас ёфт нашуд."
 
+#: templates/accounts/users.html:19
 msgid "Доступ закрыт:"
 msgstr "Дастрасӣ баста аст:"
 
+#: templates/accreditation/assessment.html:7
 msgid ""
 "Это краткое изложение критерия. Точную формулировку сверяйте с документом "
 "IAAR."
 msgstr ""
-"Ин баёни мухтасари критерия аст. Матни дақиқро бо ҳуҷҷати IAAR муқоиса "
-"кунед."
+"Ин баёни мухтасари критерия аст. Матни дақиқро бо ҳуҷҷати IAAR муқоиса кунед."
 
+#: templates/accreditation/assessment.html:8 templates/norms/index.html:7
 msgid "Документ"
 msgstr "Ҳуҷҷат"
 
+#: templates/accreditation/assessment.html:9
 #, python-format
 msgid "Последнее изменение: %(who)s, %(when)s"
 msgstr "Тағйири охирин: %(who)s, %(when)s"
 
+#: templates/accreditation/assessment.html:12
+#: templates/dashboard/strategy_value.html:9 templates/form.html:9
+#: templates/norms/indicator_form.html:5 templates/settings.html:21
 msgid "Сохранить"
 msgstr "Нигоҳ доштан"
 
+#: templates/accreditation/assessment.html:12
 msgid "Сохранить и к следующему не оценённому"
 msgstr "Нигоҳ доштан ва ба критерияи навбатии баҳонадода"
 
+#: templates/accreditation/assessment.html:13 templates/csrf_failure.html:8
+#: templates/inspections/fill.html:28
 msgid "Назад"
 msgstr "Бозгашт"
 
+#: templates/accreditation/assessment.html:14
 msgid "Самооценка"
 msgstr "Худбаҳодиҳӣ"
 
+#: templates/accreditation/assessment.html:15
 msgid "Доказательства"
 msgstr "Далелҳо"
 
+#: templates/accreditation/assessment.html:16
 msgid "Обоснование"
 msgstr "Асоснокӣ"
 
+#: templates/accreditation/assessment.html:17
 msgid "Меры по улучшению"
 msgstr "Чораҳои беҳбуд"
 
+#: templates/accreditation/assessment.html:19
 msgid "Документы-доказательства"
 msgstr "Ҳуҷҷатҳои далелӣ"
 
+#: templates/accreditation/assessment.html:21
 msgid "Файлов нет."
 msgstr "Файл нест."
 
+#: templates/accreditation/assessment.html:23
 msgid "Загрузить"
 msgstr "Боргузорӣ кардан"
 
+#: templates/accreditation/assessment.html:24
 msgid ""
-"PDF, JPG, PNG, DOC, DOCX до 10 МБ. Файлы видят только участники подготовки и"
-" руководство."
+"PDF, JPG, PNG, DOC, DOCX до 10 МБ. Файлы видят только участники подготовки и "
+"руководство."
 msgstr ""
 "PDF, JPG, PNG, DOC, DOCX то 10 МБ. Файлҳоро танҳо иштирокчиёни тайёрӣ ва "
 "роҳбарият мебинанд."
 
+#: templates/accreditation/detail.html:7
 msgid "Заготовка самоотчёта (Word)"
 msgstr "Намунаи худгузориш (Word)"
 
+#: templates/accreditation/detail.html:8
 msgid "Изменить срок и ответственного"
 msgstr "Тағйир додани мӯҳлат ва масъул"
 
+#: templates/accreditation/detail.html:11
 #, python-format
 msgid "сдать самоотчёт (за 8 недель до визита); осталось дней: %(n)s"
-msgstr ""
-"супоридани худгузориш (8 ҳафта пеш аз ташриф); рӯзҳои боқимонда: %(n)s"
+msgstr "супоридани худгузориш (8 ҳафта пеш аз ташриф); рӯзҳои боқимонда: %(n)s"
 
+#: templates/accreditation/detail.html:12
 msgid "критериев оценено"
 msgstr "критерия баҳо дода шуд"
 
+#: templates/accreditation/detail.html:13
 msgid "«предполагает улучшение»"
 msgstr "«беҳбудро тақозо мекунад»"
 
+#: templates/accreditation/detail.html:14
 msgid "«сильных»"
 msgstr "«қавӣ»"
 
+#: templates/accreditation/detail.html:16
 msgid "Ориентир по правилам IAAR"
 msgstr "Самтгирӣ аз рӯи қоидаҳои IAAR"
 
+#: templates/accreditation/detail.html:17
 #, python-format
 msgid ""
 "По %(r)s оценённым из %(t)s критериев. Решение принимает Совет IAAR; это "
@@ -2256,71 +2985,94 @@ msgstr ""
 "Аз рӯи %(r)s критерияи баҳододашуда аз %(t)s. Қарорро Шӯрои IAAR қабул "
 "мекунад; ин худсанҷӣ аст, на пешгӯии агентӣ."
 
+#: templates/accreditation/detail.html:19
 msgid "По стандартам"
 msgstr "Аз рӯи стандартҳо"
 
+#: templates/accreditation/detail.html:20 templates/accreditation/index.html:7
 msgid "Оценено"
 msgstr "Баҳо дода шуд"
 
+#: templates/accreditation/detail.html:20
 msgid "Сильных"
 msgstr "Қавӣ"
 
+#: templates/accreditation/detail.html:20
 msgid "Удовл."
 msgstr "Қаноатб."
 
+#: templates/accreditation/detail.html:20
 msgid "Неудовл."
 msgstr "Ғайриқаноатб."
 
+#: templates/accreditation/detail.html:20
 msgid "Внимание"
 msgstr "Диққат"
 
+#: templates/accreditation/detail.html:20
 msgid "Поручить стандарт"
 msgstr "Супоридани стандарт"
 
+#: templates/accreditation/detail.html:23
 #, python-format
 msgid "без мер: %(n)s"
 msgstr "бе чораҳо: %(n)s"
 
+#: templates/accreditation/detail.html:23
 #, python-format
 msgid "без доказательств: %(n)s"
 msgstr "бе далелҳо: %(n)s"
 
+#: templates/accreditation/detail.html:25
+#: templates/inspections/risk_plan.html:12
 msgid "Назначить"
 msgstr "Таъин кардан"
 
+#: templates/accreditation/detail.html:28
 msgid "Критерии"
 msgstr "Критерияҳо"
 
+#: templates/accreditation/detail.html:29 templates/dashboard/index.html:5
 msgid "Показать"
 msgstr "Нишон додан"
 
+#: templates/accreditation/detail.html:29 templates/capa/index.html:8
 msgid "все"
 msgstr "ҳама"
 
+#: templates/accreditation/detail.html:30
 msgid "не оценённые"
 msgstr "баҳо дода нашуда"
 
+#: templates/accreditation/detail.html:31
 msgid "требуют улучшения"
 msgstr "беҳбудро талаб мекунанд"
 
+#: templates/accreditation/detail.html:32
 msgid "мои"
 msgstr "аз они ман"
 
+#: templates/accreditation/detail.html:37
 #, python-format
 msgid "%(n)s документ"
 msgid_plural "%(n)s документов"
 msgstr[0] "%(n)s ҳуҷҷат"
 msgstr[1] "%(n)s ҳуҷҷат"
 
+#: templates/accreditation/detail.html:40
+#: templates/inspections/practices.html:9
 msgid "Ничего не найдено."
 msgstr "Ҳеҷ чиз ёфт нашуд."
 
+#: templates/accreditation/index.html:4
 msgid "Подготовка к аккредитации"
 msgstr "Тайёрӣ ба аккредитатсия"
 
+#: templates/accreditation/index.html:5
 msgid "+ Новая подготовка"
 msgstr "+ Тайёрии нав"
 
+#: templates/accreditation/index.html:6
 msgid ""
 "Самооценка по каждому критерию стандарта, доказательства, ответственные, "
 "готовность и ориентировочный прогноз решения."
@@ -2328,214 +3080,276 @@ msgstr ""
 "Худбаҳодиҳӣ аз рӯи ҳар як критерияи стандарт, далелҳо, масъулон, омодагӣ ва "
 "пешгӯии тахминии қарор."
 
+#: templates/accreditation/index.html:7
 msgid "Программа"
 msgstr "Барнома"
 
+#: templates/accreditation/index.html:7
 msgid "Самоотчёт до"
 msgstr "Худгузориш то"
 
+#: templates/accreditation/index.html:7
 msgid "Ориентир"
 msgstr "Самтгирӣ"
 
+#: templates/accreditation/index.html:10
 #, python-format
 msgid "осталось дней: %(n)s"
 msgstr "рӯзҳои боқимонда: %(n)s"
 
+#: templates/accreditation/index.html:12
 msgid "Пока ничего не начато."
 msgstr "Ҳоло ҳеҷ чиз оғоз нашудааст."
 
+#: templates/base.html:7
 msgid "Канон"
 msgstr "Қонун"
 
+#: templates/base.html:7
 msgid "ТГМУ"
 msgstr "ДДТТ"
 
+#: templates/base.html:13 templates/base.html:25
 msgid "Меню"
 msgstr "Меню"
 
+#: templates/base.html:19 templates/base.html:28
 msgid "Выйти"
 msgstr "Баромадан"
 
+#: templates/base.html:23
 msgid "Главные разделы"
 msgstr "Бахшҳои асосӣ"
 
-msgid "Демо-версия «Канона»."
-msgstr "Версияи намоишии «Қонун»."
-
-msgid ""
-"Данные вымышленные — не вводите настоящие сведения о сотрудниках и "
-"студентах. Загруженные файлы не сохраняются надолго."
-msgstr ""
-"Маълумот сохта аст — маълумоти воқеии кормандон ва донишҷӯёнро ворид "
-"накунед. Файлҳои боршуда дер нигоҳ дошта намешаванд."
-
+#: templates/capa/_problem_table.html:1 templates/feedback/public_entry.html:6
+#: templates/processes/index.html:22
 msgid "Код"
 msgstr "Код"
 
+#: templates/capa/_problem_table.html:1
 msgid "Проблема и признаки"
 msgstr "Мушкилот ва нишонаҳо"
 
+#: templates/capa/_problem_table.html:1
 msgid "Типовые мероприятия"
 msgstr "Чорабиниҳои маъмул"
 
+#: templates/capa/_problem_table.html:1
 msgid "Подсказывается по"
 msgstr "Аз рӯи инҳо пешниҳод мешавад"
 
+#: templates/capa/_problem_table.html:7 templates/capa/detail.html:62
 msgid "Пусто."
 msgstr "Холӣ."
 
+#: templates/capa/_state.html:1
 msgid "просрочен"
 msgstr "мӯҳлаташ гузаштааст"
 
+#: templates/capa/create.html:2 templates/capa/create.html:5
+#: templates/home.html:26 templates/inspections/detail.html:65
 msgid "План исправления"
 msgstr "Нақшаи ислоҳ"
 
+#: templates/capa/create.html:7
 msgid "По этому показателю программа подсказывает:"
 msgstr "Аз рӯи ин нишондиҳанда барнома пешниҳод мекунад:"
 
+#: templates/capa/create.html:7
 #, python-format
 msgid "ниже нормы %(n)s связанных показателя"
 msgstr "%(n)s нишондиҳандаи алоқаманд аз меъёр паст"
 
+#: templates/capa/create.html:7
 msgid "Подсказки отмечены ★ — окончательно проблему выбирает эксперт."
 msgstr ""
 "Пешниҳодҳо бо ★ ишора шудаанд — мушкилотро ниҳоят коршинос интихоб мекунад."
 
+#: templates/capa/create.html:8
 msgid "Подсказки нет — выберите проблему из справочника вручную."
 msgstr "Пешниҳод нест — мушкилотро аз феҳрист дастӣ интихоб кунед."
 
+#: templates/capa/create.html:10
 msgid ""
 "Типовые мероприятия выбранной проблемы добавятся в план автоматически — их "
 "можно исправить или удалить."
 msgstr ""
-"Чорабиниҳои намунавии мушкилоти интихобшуда ба нақша худкор илова мешаванд —"
-" онҳоро ислоҳ ё нест кардан мумкин аст."
+"Чорабиниҳои намунавии мушкилоти интихобшуда ба нақша худкор илова мешаванд — "
+"онҳоро ислоҳ ё нест кардан мумкин аст."
 
+#: templates/capa/create.html:11
 msgid "Создать план"
 msgstr "Эҷод кардани нақша"
 
+#: templates/capa/create.html:11 templates/confirm.html:6
+#: templates/dashboard/strategy_value.html:9 templates/form.html:10
+#: templates/norms/indicator_form.html:5 templates/org/delete.html:11
+#: templates/org/delete.html:15 templates/portfolio/form.html:13
 msgid "Отмена"
 msgstr "Бекор кардан"
 
+#: templates/capa/detail.html:5
 #, python-format
 msgid "План исправления %(ref)s"
 msgstr "Нақшаи ислоҳ %(ref)s"
 
+#: templates/capa/detail.html:7
 msgid "ответственный:"
 msgstr "масъул:"
 
+#: templates/capa/detail.html:8
 msgid "Изменить план"
 msgstr "Тағйир додани нақша"
 
+#: templates/capa/detail.html:11
 msgid "Вывод проверки"
 msgstr "Хулосаи санҷиш"
 
+#: templates/capa/detail.html:14
 msgid "Анализ причины"
 msgstr "Таҳлили сабаб"
 
+#: templates/capa/detail.html:14
 msgid "Не написан. Без анализа причины план не подать."
 msgstr ""
 "Навишта нашудааст. Бе таҳлили сабаб нақшаро пешниҳод кардан мумкин нест."
 
+#: templates/capa/detail.html:15
 msgid "Критерий результативности:"
 msgstr "Меъёри натиҷабахшӣ:"
 
+#: templates/capa/detail.html:17
 msgid "Мероприятия"
 msgstr "Чорабиниҳо"
 
+#: templates/capa/detail.html:18
 msgid "Мероприятие"
 msgstr "Чорабинӣ"
 
+#: templates/capa/detail.html:18
 msgid "Исполнитель"
 msgstr "Иҷрокунанда"
 
+#: templates/capa/detail.html:22 templates/home.html:12
+#: templates/management/detail.html:32
 msgid "просрочено"
 msgstr "мӯҳлаташ гузаштааст"
 
+#: templates/capa/detail.html:25
 msgid "Что сделано / почему отменено"
 msgstr "Чӣ иҷро шуд / чаро бекор карда шуд"
 
+#: templates/capa/detail.html:26 templates/inspections/detail.html:12
 msgid "Отменить"
 msgstr "Бекор кардан"
 
+#: templates/capa/detail.html:27 templates/exams/detail.html:6
+#: templates/instruments/version.html:25 templates/norms/indicator_form.html:6
+#: templates/norms/version.html:17 templates/org/detail.html:14
+#: templates/portfolio/show.html:34
 msgid "Удалить"
 msgstr "Нест кардан"
 
+#: templates/capa/detail.html:28
 msgid "Мероприятий нет."
 msgstr "Чорабинӣ нест."
 
+#: templates/capa/detail.html:31
 msgid "+ Добавить мероприятие"
 msgstr "+ Илова кардани чорабинӣ"
 
+#: templates/capa/detail.html:33
 msgid "Добавить"
 msgstr "Илова кардан"
 
+#: templates/capa/detail.html:36 templates/home.html:27
 msgid "Повторная проверка"
 msgstr "Санҷиши такрорӣ"
 
+#: templates/capa/detail.html:38
 msgid "Тот же показатель сейчас:"
 msgstr "Ҳамон нишондиҳанда ҳоло:"
 
+#: templates/capa/detail.html:39 templates/dashboard/index.html:32
 msgid "проверить нельзя"
 msgstr "санҷидан ғайриимкон аст"
 
+#: templates/capa/detail.html:40
 #, python-format
 msgid "(было: %(was)s %%)"
 msgstr "(буд: %(was)s %%)"
 
+#: templates/capa/detail.html:41
 msgid "Результат появится, когда в повторной проверке закроют сбор данных."
 msgstr ""
 "Натиҷа пас аз он пайдо мешавад, ки дар санҷиши такрорӣ ҷамъоварии маълумот "
 "пӯшида шавад."
 
+#: templates/capa/detail.html:42
 msgid "Оценка результативности"
 msgstr "Арзёбии самаранокӣ"
 
+#: templates/capa/detail.html:45
 msgid "Подать на утверждение"
 msgstr "Барои тасдиқ пешниҳод кардан"
 
+#: templates/capa/detail.html:46
 msgid "Мероприятия выполнены"
 msgstr "Чорабиниҳо иҷро шуданд"
 
+#: templates/capa/detail.html:47
 msgid "Назначить повторную проверку"
 msgstr "Таъин кардани санҷиши такрорӣ"
 
+#: templates/capa/detail.html:50
 msgid "Утвердить план"
 msgstr "Тасдиқ кардани нақша"
 
+#: templates/capa/detail.html:51
 msgid "Что доработать"
 msgstr "Чиро бояд такмил дод"
 
+#: templates/capa/detail.html:51 templates/inspections/detail.html:24
 msgid "Вернуть на доработку"
 msgstr "Барои такмил баргардондан"
 
+#: templates/capa/detail.html:53
 msgid "Оценка результативности (обязательно)"
 msgstr "Арзёбии натиҷанокӣ (ҳатмӣ)"
 
+#: templates/capa/detail.html:53
 msgid "На чём основан вывод: повторная проверка, показатель, документы"
 msgstr "Хулоса ба чӣ асос ёфтааст: санҷиши такрорӣ, нишондиҳанда, ҳуҷҷатҳо"
 
+#: templates/capa/detail.html:54
 msgid "Результативно — закрыть план"
 msgstr "Натиҷабахш — нақшаро бастан"
 
+#: templates/capa/detail.html:55
 msgid "Нерезультативно — вернуть в работу"
 msgstr "Бенатиҷа — ба кор баргардонидан"
 
+#: templates/capa/detail.html:56
 msgid "Причина отмены"
 msgstr "Сабаби бекор кардан"
 
+#: templates/capa/detail.html:56
 msgid "Отменить план"
 msgstr "Бекор кардани нақша"
 
+#: templates/capa/detail.html:58 templates/inspections/fill.html:8
 msgid "Только просмотр."
 msgstr "Танҳо барои дидан."
 
+#: templates/capa/detail.html:61
 msgid "История"
 msgstr "Таърих"
 
+#: templates/capa/index.html:4 templates/capa/problems.html:5
 msgid "Справочник проблем качества"
 msgstr "Феҳристи мушкилоти сифат"
 
+#: templates/capa/index.html:5
 msgid ""
 "По выводу проверки определяется проблема качества и составляется план — "
 "мероприятия, исполнители, сроки, проверка результативности."
@@ -2543,27 +3357,35 @@ msgstr ""
 "Аз рӯи хулосаи санҷиш мушкилоти сифат муайян карда мешавад ва нақша тартиб "
 "дода мешавад — чорабиниҳо, иҷрокунандагон, мӯҳлатҳо, санҷиши натиҷабахшӣ."
 
+#: templates/capa/index.html:6
 msgid "Показать:"
 msgstr "Нишон додан:"
 
+#: templates/capa/index.html:6
 msgid "открытые"
 msgstr "кушода"
 
+#: templates/capa/index.html:7
 msgid "просроченные"
 msgstr "мӯҳлаташ гузашта"
 
+#: templates/capa/index.html:13
 msgid "Планов нет. План создаётся из вывода на странице проверки."
 msgstr "Нақша нест. Нақша аз хулоса дар саҳифаи санҷиш сохта мешавад."
 
+#: templates/capa/problems.html:2
 msgid "Проблемы качества"
 msgstr "Мушкилоти сифат"
 
+#: templates/capa/problems.html:5
 msgid "+ Группа"
 msgstr "+ Гурӯҳ"
 
+#: templates/capa/problems.html:5
 msgid "+ Проблема"
 msgstr "+ Мушкилот"
 
+#: templates/capa/problems.html:6
 msgid ""
 "Типовые проблемы качества, их признаки и типовые мероприятия. По отклонению "
 "показателя программа подсказывает проблему, а выбирает её эксперт."
@@ -2572,6 +3394,7 @@ msgstr ""
 "инҳирофи нишондиҳанда барнома мушкилотро пешниҳод мекунад, коршинос онро "
 "интихоб мекунад."
 
+#: templates/capa/problems.html:7
 msgid ""
 "Проблемы сгруппированы по областям (как стандарты IAAR и WFME); тип причины "
 "— люди, методы, ресурсы, измерения, среда, управление."
@@ -2579,40 +3402,53 @@ msgstr ""
 "Мушкилот аз рӯи соҳаҳо гурӯҳбандӣ шудаанд (мисли стандартҳои IAAR ва WFME); "
 "навъи сабаб — одамон, усулҳо, захираҳо, ченкунӣ, муҳит, идоракунӣ."
 
+#: templates/capa/problems.html:8
 msgid "изменить"
 msgstr "тағйир додан"
 
+#: templates/capa/problems.html:10
 msgid "Без группы"
 msgstr "Бе гурӯҳ"
 
+#: templates/confirm.html:5 templates/exams/detail.html:7
+#: templates/org/delete.html:14
 msgid "Да, удалить"
 msgstr "Бале, нест кардан"
 
+#: templates/csrf_failure.html:2 templates/csrf_failure.html:4
 msgid "Страница устарела"
 msgstr "Саҳифа кӯҳна шудааст"
 
+#: templates/csrf_failure.html:5
 msgid ""
 "Форма была открыта до нового входа в систему (или вход выполнен в другой "
 "вкладке), поэтому для защиты она не принята. Ничего не сохранилось."
 msgstr ""
-"Шакл пеш аз вуруди нав ба система кушода шуда буд (ё вуруд дар варақаи дигар"
-" анҷом ёфт), бинобар ин барои ҳифз қабул нашуд. Ҳеҷ чиз нигоҳ дошта нашуд."
+"Шакл пеш аз вуруди нав ба система кушода шуда буд (ё вуруд дар варақаи дигар "
+"анҷом ёфт), бинобар ин барои ҳифз қабул нашуд. Ҳеҷ чиз нигоҳ дошта нашуд."
 
+#: templates/csrf_failure.html:6
 msgid "Вернитесь назад, обновите страницу (F5) и отправьте форму ещё раз."
 msgstr "Ба қафо баргардед, саҳифаро нав кунед (F5) ва шаклро боз фиристед."
 
+#: templates/csrf_failure.html:7
 msgid "Техническая причина:"
 msgstr "Сабаби техникӣ:"
 
+#: templates/csrf_failure.html:8
 msgid "На главную"
 msgstr "Ба саҳифаи асосӣ"
 
+#: templates/dashboard/history.html:2
 msgid "История показателей"
 msgstr "Таърихи нишондиҳандаҳо"
 
+#: templates/dashboard/history.html:5 templates/dashboard/index.html:19
+#: templates/org/detail.html:25
 msgid "История показателей по годам"
 msgstr "Таърихи нишондиҳандаҳо аз рӯи солҳо"
 
+#: templates/dashboard/history.html:6
 #, python-format
 msgid ""
 "Значения по проверкам и опросам студентов за все годы: «было — стало». Цвет "
@@ -2621,115 +3457,145 @@ msgid ""
 msgstr ""
 "Қиматҳо аз рӯи санҷишҳо ва пурсишҳои донишҷӯён барои ҳамаи солҳо: «буд — "
 "шуд». Ранг — муқоиса бо сатҳи сахтгирии зерсохтор. Аломат гузошта мешавад, "
-"агар нишондиҳанда %(trend)s сол пай дар пай бад шавад (дар «Танзимот» тағйир"
-" дода мешавад)."
+"агар нишондиҳанда %(trend)s сол пай дар пай бад шавад (дар «Танзимот» тағйир "
+"дода мешавад)."
 
+#: templates/dashboard/history.html:7
 msgid "Было → стало"
 msgstr "Буд → шуд"
 
+#: templates/dashboard/history.html:8
 #, python-format
 msgid "ухудшается %(n)s г. подряд"
 msgstr "%(n)s сол пай дар пай бад мешавад"
 
+#: templates/dashboard/history.html:12
 msgid "Пока нет посчитанных проверок и опросов с итогами."
 msgstr "Ҳоло санҷишҳои ҳисобшуда ва пурсишҳо бо натиҷа нестанд."
 
+#: templates/dashboard/index.html:2
 msgid "Панель руководства"
 msgstr "Лавҳаи роҳбарият"
 
+#: templates/dashboard/index.html:4
 #, python-format
 msgid "Панель · %(scope_name)s"
 msgstr "Лавҳа · %(scope_name)s"
 
+#: templates/dashboard/index.html:4
 msgid "Состояние качества обучения"
 msgstr "Ҳолати сифати таълим"
 
+#: templates/dashboard/index.html:5
 msgid "Год"
 msgstr "Сол"
 
+#: templates/dashboard/index.html:6
 msgid "Годовой отчёт (Word)"
 msgstr "Ҳисоботи солона (Word)"
 
+#: templates/dashboard/index.html:7
 msgid "Таблицы (Excel)"
 msgstr "Ҷадвалҳо (Excel)"
 
+#: templates/dashboard/index.html:10 templates/home.html:15
 msgid "кафедр"
 msgstr "кафедра"
 
+#: templates/dashboard/index.html:11
 #, python-format
 msgid "проверок в %(year)s г., закрыто %(inspections_closed)s"
 msgstr "санҷиш дар соли %(year)s, баста шуд %(inspections_closed)s"
 
+#: templates/dashboard/index.html:12 templates/home.html:17
 msgid "открытых планов исправления"
 msgstr "нақшаи ислоҳи кушода"
 
+#: templates/dashboard/index.html:12
 #, python-format
 msgid "просрочено %(n)s"
 msgstr "мӯҳлаташ гузашта %(n)s"
 
+#: templates/dashboard/index.html:13
 #, python-format
 msgid "ответов студентов; опросов: %(n)s"
 msgstr "ҷавоби донишҷӯён; пурсишҳо: %(n)s"
 
+#: templates/dashboard/index.html:16
 msgid "Тепловая карта кафедр"
 msgstr "Харитаи гармии кафедраҳо"
 
+#: templates/dashboard/index.html:17
 msgid ""
 "По последней посчитанной проверке и последнему опросу студентов каждой "
-"кафедры. Цвет — сравнение с уровнем строгости этой кафедры. Сверху — кафедры"
-" с наибольшим числом отклонений."
+"кафедры. Цвет — сравнение с уровнем строгости этой кафедры. Сверху — кафедры "
+"с наибольшим числом отклонений."
 msgstr ""
 "Аз рӯи охирин санҷиши ҳисобшуда ва охирин пурсиши донишҷӯёни ҳар кафедра. "
 "Ранг — муқоиса бо сатҳи сахтгирии ҳамин кафедра. Дар боло — кафедраҳое, ки "
 "инҳирофашон бештар аст."
 
+#: templates/dashboard/index.html:19
 msgid "по годам"
 msgstr "аз рӯи солҳо"
 
+#: templates/dashboard/index.html:22
 msgid "норма"
 msgstr "меъёр"
 
+#: templates/dashboard/index.html:22
 msgid "без цвета — порог не задан"
 msgstr "бе ранг — ҳадди меъёр муқаррар нашудааст"
 
+#: templates/dashboard/index.html:22
 msgid "· — нет данных"
 msgstr "· — маълумот нест"
 
+#: templates/dashboard/index.html:23
 msgid "Посчитанных проверок пока нет."
 msgstr "Санҷишҳои ҳисобшуда ҳоло нестанд."
 
+#: templates/dashboard/index.html:27
 #, python-format
 msgid "Стратегия развития до 2030 года — %(year)s год"
 msgstr "Стратегияи рушд то соли 2030 — соли %(year)s"
 
+#: templates/dashboard/index.html:28
 msgid ""
 "Цель 2027 г. — «средний» уровень, цель 2030 г. — «высокий». Значения 2.2, "
 "2.3 и 3.1 программа считает сама по подтверждённым портфолио (только по "
 "преподавателям, которые есть в системе); остальные вносит Центр."
 msgstr ""
-"Ҳадафи соли 2027 — сатҳи «миёна», ҳадафи соли 2030 — «баланд». Қиматҳои 2.2,"
-" 2.3 ва 3.1-ро барнома худ аз рӯи портфолиоҳои тасдиқшуда ҳисоб мекунад "
+"Ҳадафи соли 2027 — сатҳи «миёна», ҳадафи соли 2030 — «баланд». Қиматҳои 2.2, "
+"2.3 ва 3.1-ро барнома худ аз рӯи портфолиоҳои тасдиқшуда ҳисоб мекунад "
 "(танҳо барои омӯзгороне, ки дар система ҳастанд); дигаронро Марказ ворид "
 "мекунад."
 
+#: templates/dashboard/index.html:32
 msgid "цель 2027 достигнута"
 msgstr "ҳадафи 2027 ноил шуд"
 
+#: templates/dashboard/index.html:32
 msgid "ниже цели 2027"
 msgstr "аз ҳадафи 2027 паст"
 
+#: templates/dashboard/index.html:33
 msgid "Внести вручную"
 msgstr "Дастӣ ворид кардан"
 
+#: templates/dashboard/index.html:33
 msgid "Внести"
 msgstr "Ворид кардан"
 
+#: templates/dashboard/index.html:36
 msgid "Просроченные планы исправления"
 msgstr "Нақшаҳои ислоҳи мӯҳлаташ гузашта"
 
+#: templates/dashboard/index.html:39
 msgid "Частые проблемы качества"
 msgstr "Мушкилоти сифати зуд-зуд вохӯранда"
 
+#: templates/dashboard/strategy_value.html:4
 #, python-format
 msgid ""
 "Значение по университету за %(year)s год. Цель 2027: %(medium)s, цель 2030: "
@@ -2738,44 +3604,55 @@ msgstr ""
 "Қимат барои донишгоҳ дар соли %(year)s. Ҳадафи 2027: %(medium)s, ҳадафи "
 "2030: %(high)s %(unit)s."
 
+#: templates/dashboard/strategy_value.html:6
 #, python-format
 msgid "Значение (%(unit)s)"
 msgstr "Қимат (%(unit)s)"
 
+#: templates/dashboard/strategy_value.html:7
 msgid "Оставьте пустым и сохраните, чтобы удалить значение."
 msgstr "Барои нест кардани қимат холӣ гузошта, нигоҳ доред."
 
+#: templates/dashboard/strategy_value.html:8
 msgid "Например: приказ, отчёт отдела кадров, база Scopus"
 msgstr "Масалан: фармон, ҳисоботи шуъбаи кадрҳо, пойгоҳи Scopus"
 
+#: templates/exams/detail.html:7
 msgid "Удалить анализ?"
 msgstr "Таҳлилро нест кунем?"
 
+#: templates/exams/detail.html:9
 msgid "студентов"
 msgstr "донишҷӯён"
 
+#: templates/exams/detail.html:10
 msgid "заданий"
 msgstr "супоришҳо"
 
+#: templates/exams/detail.html:11
 #, python-format
 msgid "средний результат (SD %(sd)s задания)"
 msgstr "натиҷаи миёна (SD %(sd)s супориш)"
 
+#: templates/exams/detail.html:12
 #, python-format
 msgid "надёжность (KR-20), нужно не ниже %(alpha_min)s"
 msgstr "эътимоднокӣ (KR-20), бояд на пасттар аз %(alpha_min)s бошад"
 
+#: templates/exams/detail.html:13
 msgid "стандартная ошибка измерения (в заданиях)"
 msgstr "хатои стандартии ченкунӣ (дар супоришҳо)"
 
+#: templates/exams/detail.html:15
 #, python-format
 msgid ""
-"В анализе %(n)s студентов — меньше %(m)s. Показатели заданий на малой группе"
-" неустойчивы: делайте выводы осторожно."
+"В анализе %(n)s студентов — меньше %(m)s. Показатели заданий на малой группе "
+"неустойчивы: делайте выводы осторожно."
 msgstr ""
 "Дар таҳлил %(n)s донишҷӯ — камтар аз %(m)s. Нишондиҳандаҳои супоришҳо дар "
 "гурӯҳи хурд ноустуворанд: хулосаҳоро эҳтиёткорона бароред."
 
+#: templates/exams/detail.html:16
 #, python-format
 msgid ""
 "Надёжность теста ниже %(alpha_min)s: по нему нельзя уверенно принимать "
@@ -2787,21 +3664,25 @@ msgstr ""
 "супоришҳо бо қобилияти фарқкунии манфӣ ва заиф ва илова кардани супоришҳо "
 "кӯмак мекунад."
 
+#: templates/exams/detail.html:17
 msgid "Итог"
 msgstr "Хулоса"
 
+#: templates/exams/detail.html:18
 #, python-format
 msgid "Заданий, которые стоит пересмотреть: %(n)s."
 msgstr "Супоришҳое, ки бояд аз нав дида шаванд: %(n)s."
 
+#: templates/exams/detail.html:20
 #, python-format
 msgid ""
 "С отрицательной различающей способностью — %(n)s: сильные студенты отвечают "
 "хуже слабых, скорее всего ошибка в ключе или в формулировке."
 msgstr ""
-"Бо қобилияти фарқкунии манфӣ — %(n)s: донишҷӯёни қавӣ аз заифон бадтар ҷавоб"
-" медиҳанд, эҳтимол дар калид ё таҳрир хато ҳаст."
+"Бо қобилияти фарқкунии манфӣ — %(n)s: донишҷӯёни қавӣ аз заифон бадтар ҷавоб "
+"медиҳанд, эҳтимол дар калид ё таҳрир хато ҳаст."
 
+#: templates/exams/detail.html:21
 #, python-format
 msgid ""
 "Со слабой различающей способностью — %(n)s: задание плохо отличает "
@@ -2810,26 +3691,31 @@ msgstr ""
 "Бо қобилияти фарқкунии заиф — %(n)s: супориш омодаҳоро аз омоданашудаҳо бад "
 "фарқ мекунад."
 
+#: templates/exams/detail.html:22
 #, python-format
 msgid "Слишком трудных — %(n)s."
 msgstr "Хеле душвор — %(n)s."
 
+#: templates/exams/detail.html:23
 #, python-format
 msgid "Слишком лёгких — %(n)s."
 msgstr "Хеле осон — %(n)s."
 
+#: templates/exams/detail.html:24
 #, python-format
 msgid "Без разброса (все ответили одинаково) — %(n)s."
 msgstr "Бе фарқият (ҳама якхела ҷавоб доданд) — %(n)s."
 
+#: templates/exams/detail.html:25
 #, python-format
 msgid ""
-"С неработающими неверными вариантами — %(n)s: их почти никто не выбирает, их"
-" стоит заменить."
+"С неработающими неверными вариантами — %(n)s: их почти никто не выбирает, их "
+"стоит заменить."
 msgstr ""
 "Бо вариантҳои нодурусти кор накунанда — %(n)s: онҳоро қариб касе интихоб "
 "намекунад, онҳоро иваз кардан лозим аст."
 
+#: templates/exams/detail.html:27
 #, python-format
 msgid ""
 "Пороги: трудность от %(pmin)s до %(pmax)s, различающая способность не ниже "
@@ -2838,60 +3724,77 @@ msgstr ""
 "Ҳадди меъёр: душворӣ аз %(pmin)s то %(pmax)s, қобилияти фарқкунӣ на пасттар "
 "аз %(dmin)s. Онҳоро дар «Танзимот» тағйир медиҳанд."
 
+#: templates/exams/detail.html:28
 msgid "Задание"
 msgstr "Супориш"
 
+#: templates/exams/detail.html:28
 msgid "Трудность (доля верных)"
 msgstr "Душворӣ (ҳиссаи ҷавобҳои дуруст)"
 
+#: templates/exams/detail.html:28
 msgid "Различающая способность"
 msgstr "Қобилияти фарқкунӣ"
 
+#: templates/exams/detail.html:28
 #, python-format
 msgid "Верхние − нижние 27 %%"
 msgstr "Болоӣ − поёнӣ 27 %%"
 
+#: templates/exams/detail.html:28
 #, python-format
 msgid "Варианты (%% выбравших)"
 msgstr "Вариантҳо (%% интихобкунандагон)"
 
+#: templates/exams/detail.html:28
 msgid "Замечания"
 msgstr "Эродҳо"
 
+#: templates/exams/detail.html:31
 msgid "проверьте ключ"
 msgstr "калидро санҷед"
 
+#: templates/exams/detail.html:31
 msgid "слабо различает"
 msgstr "заиф фарқ мекунад"
 
+#: templates/exams/detail.html:31
 msgid "слишком трудное"
 msgstr "хеле душвор"
 
+#: templates/exams/detail.html:31
 msgid "слишком лёгкое"
 msgstr "хеле осон"
 
+#: templates/exams/detail.html:31
 msgid "нет разброса"
 msgstr "фарқият нест"
 
+#: templates/exams/detail.html:31
 msgid "не работают:"
 msgstr "кор намекунанд:"
 
+#: templates/exams/detail.html:31
 msgid "в порядке"
 msgstr "дар тартиб"
 
+#: templates/exams/index.html:4
 msgid "Анализ экзаменационных тестов"
 msgstr "Таҳлили тестҳои имтиҳонӣ"
 
+#: templates/exams/index.html:5
 msgid "Образец файла"
 msgstr "Намунаи файл"
 
+#: templates/exams/index.html:5
 msgid "+ Загрузить тест"
 msgstr "+ Боркунии тест"
 
+#: templates/exams/index.html:6
 msgid ""
 "Загрузите таблицу ответов студентов — программа посчитает трудность каждого "
-"задания, его различающую способность, работу неверных вариантов и надёжность"
-" всего теста. Так видно, какие задания исправить или заменить. Данные о "
+"задания, его различающую способность, работу неверных вариантов и надёжность "
+"всего теста. Так видно, какие задания исправить или заменить. Данные о "
 "студентах не сохраняются."
 msgstr ""
 "Ҷадвали ҷавобҳои донишҷӯёнро бор кунед — барнома душвории ҳар супориш, "
@@ -2899,71 +3802,89 @@ msgstr ""
 "тестро ҳисоб мекунад. Ҳамин тавр маълум мешавад, ки кадом супоришҳоро ислоҳ "
 "ё иваз кардан лозим. Маълумот дар бораи донишҷӯён нигоҳ дошта намешавад."
 
+#: templates/exams/index.html:7
 msgid "Тест"
 msgstr "Тест"
 
+#: templates/exams/index.html:7 templates/management/index.html:9
 msgid "Дата"
 msgstr "Сана"
 
+#: templates/exams/index.html:7
 msgid "Студентов / заданий"
 msgstr "Донишҷӯён / супоришҳо"
 
+#: templates/exams/index.html:7
 msgid "Надёжность"
 msgstr "Эътимоднокӣ"
 
+#: templates/exams/index.html:7
 msgid "Заданий с замечаниями"
 msgstr "Супоришҳо бо эродҳо"
 
+#: templates/exams/index.html:12
 msgid "Пока ни одного анализа."
 msgstr "Ҳоло ягон таҳлил нест."
 
+#: templates/feedback/_changes.html:1 templates/feedback/detail.html:3
+#: templates/feedback/detail.html:59
 msgid "Вы сказали — мы сделали"
 msgstr "Шумо гуфтед — мо кардем"
 
+#: templates/feedback/_changes.html:2
 msgid "Что изменилось после прошлых опросов студентов."
 msgstr "Пас аз пурсишҳои гузаштаи донишҷӯён чӣ тағйир ёфт."
 
+#: templates/feedback/_changes.html:3
 msgid "студенты сказали:"
 msgstr "донишҷӯён гуфтанд:"
 
+#: templates/feedback/_changes.html:3 templates/management/detail.html:33
 msgid "Сделано:"
 msgstr "Карда шуд:"
 
+#: templates/feedback/codes.html:3
 #, python-format
 msgid "Коды — %(title)s"
 msgstr "Кодҳо — %(title)s"
 
+#: templates/feedback/codes.html:11
 #, python-format
 msgid "Листок с кодами: %(title)s"
 msgstr "Варақа бо кодҳо: %(title)s"
 
+#: templates/feedback/codes.html:12
 msgid ""
 "Распечатайте (Ctrl + P), разрежьте по пунктиру и раздайте студентам "
-"<b>вслепую</b> — не записывая, кому какой код. Каждый код действует один "
-"раз."
+"<b>вслепую</b> — не записывая, кому какой код. Каждый код действует один раз."
 msgstr ""
-"Чоп кунед (Ctrl + P), аз рӯи хати нуқтагӣ буред ва ба донишҷӯён <b>бе "
-"нишон</b> тақсим кунед — бе қайд кардани он ки код ба кӣ дода шуд. Ҳар код "
-"як маротиба амал мекунад."
+"Чоп кунед (Ctrl + P), аз рӯи хати нуқтагӣ буред ва ба донишҷӯён <b>бе нишон</"
+"b> тақсим кунед — бе қайд кардани он ки код ба кӣ дода шуд. Ҳар код як "
+"маротиба амал мекунад."
 
+#: templates/feedback/codes.html:13
 #, python-format
 msgid "Неиспользованных кодов: %(n)s."
 msgstr "Кодҳои истифоданашуда: %(n)s."
 
+#: templates/feedback/codes.html:13
 msgid "← к опросу"
 msgstr "← ба пурсиш"
 
+#: templates/feedback/codes.html:15
 #, python-format
 msgid ""
 "Наведите камеру телефона на QR или откройте<br>%(entry)s и введите код. "
 "Ответ анонимный."
 msgstr ""
-"Камераи телефонро ба QR равона кунед ё<br>%(entry)s-ро кушоед ва кодро ворид"
-" кунед. Ҷавоб беном аст."
+"Камераи телефонро ба QR равона кунед ё<br>%(entry)s-ро кушоед ва кодро ворид "
+"кунед. Ҷавоб беном аст."
 
+#: templates/feedback/codes.html:16
 msgid "Неиспользованных кодов нет — добавьте на странице опроса."
 msgstr "Кодҳои истифоданашуда нестанд — дар саҳифаи пурсиш илова кунед."
 
+#: templates/feedback/detail.html:4 templates/feedback/detail.html:60
 msgid ""
 "Что изменили по итогам этого опроса. Студенты видят эти записи на странице "
 "опросов — так они знают, что их ответы не пропадают, и охотнее отвечают в "
@@ -2973,79 +3894,101 @@ msgstr ""
 "саҳифаи пурсишҳо мебинанд — ҳамин тавр онҳо медонанд, ки ҷавобҳояшон гум "
 "намешаванд, ва дафъаи дигар бо майли бештар ҷавоб медиҳанд."
 
+#: templates/feedback/detail.html:5 templates/feedback/detail.html:61
 msgid "Студенты сказали:"
 msgstr "Донишҷӯён гуфтанд:"
 
+#: templates/feedback/detail.html:5 templates/feedback/detail.html:61
 msgid "Мы сделали:"
 msgstr "Мо кардем:"
 
+#: templates/feedback/detail.html:6 templates/feedback/detail.html:62
 msgid "не показывается студентам"
 msgstr "ба донишҷӯён нишон дода намешавад"
 
+#: templates/feedback/detail.html:8 templates/feedback/detail.html:64
 msgid "Пока ничего не записано."
 msgstr "Ҳоло чизе сабт нашудааст."
 
+#: templates/feedback/detail.html:9 templates/feedback/detail.html:65
 msgid "Записать"
 msgstr "Сабт кардан"
 
+#: templates/feedback/detail.html:14
 #, python-format
 msgid "Опрос студентов · %(instrument)s"
 msgstr "Пурсиши донишҷӯён · %(instrument)s"
 
+#: templates/feedback/detail.html:16
 #, python-format
 msgid "приём до %(d)s"
 msgstr "қабул то %(d)s"
 
+#: templates/feedback/detail.html:16
 msgid "приём закрыт"
 msgstr "қабул баста шуд"
 
+#: templates/feedback/detail.html:17
 msgid "Листок с кодами (QR)"
 msgstr "Варақа бо кодҳо (QR)"
 
+#: templates/feedback/detail.html:18
 msgid "Закрыть приём"
 msgstr "Бастани қабул"
 
+#: templates/feedback/detail.html:18
 msgid "Открыть приём"
 msgstr "Кушодани қабул"
 
+#: templates/feedback/detail.html:21
 msgid "ответов"
 msgstr "ҷавоб"
 
+#: templates/feedback/detail.html:22
 msgid "кодов использовано"
 msgstr "код истифода шуд"
 
+#: templates/feedback/detail.html:23
 msgid "минимум ответов для показа итогов"
 msgstr "ҳадди ақали ҷавобҳо барои нишон додани натиҷаҳо"
 
+#: templates/feedback/detail.html:24
 msgid "доля ответивших от выданных кодов"
 msgstr "ҳиссаи ҷавобдиҳандагон аз рамзҳои додашуда"
 
+#: templates/feedback/detail.html:26
 #, python-format
 msgid ""
-"Ответили %(rate)s %% — меньше %(min_rate)s %%. Итог может не отражать мнение"
-" всей группы: делайте выводы осторожно."
+"Ответили %(rate)s %% — меньше %(min_rate)s %%. Итог может не отражать мнение "
+"всей группы: делайте выводы осторожно."
 msgstr ""
-"%(rate)s %% ҷавоб доданд — камтар аз %(min_rate)s %%. Натиҷа метавонад фикри"
-" тамоми гурӯҳро инъикос накунад: хулосаҳоро эҳтиёткорона бароред."
+"%(rate)s %% ҷавоб доданд — камтар аз %(min_rate)s %%. Натиҷа метавонад фикри "
+"тамоми гурӯҳро инъикос накунад: хулосаҳоро эҳтиёткорона бароред."
 
+#: templates/feedback/detail.html:28
 msgid "Сколько кодов добавить"
 msgstr "Чанд рамз илова кардан"
 
+#: templates/feedback/detail.html:28
 msgid "+ Добавить коды"
 msgstr "+ Илова кардани кодҳо"
 
+#: templates/feedback/detail.html:31
 msgid "Итоги пока скрыты"
 msgstr "Натиҷаҳо ҳоло пинҳонанд"
 
+#: templates/feedback/detail.html:31
 #, python-format
 msgid "Ответили %(n)s, а итоги показываются начиная с %(min)s ответов."
 msgstr ""
 "%(n)s нафар ҷавоб доданд, вале натиҷаҳо аз %(min)s ҷавоб сар карда нишон "
 "дода мешаванд."
 
+#: templates/feedback/detail.html:32
 msgid "Так нельзя догадаться, кто что ответил."
 msgstr "Ҳамин тавр фаҳмидан ғайриимкон аст, ки кӣ чӣ ҷавоб дод."
 
+#: templates/feedback/detail.html:33
 msgid ""
 "Итоги откроются после закрытия приёма ответов — пока опрос идёт, они не "
 "показываются никому: иначе по изменению после одного ответа можно узнать "
@@ -3055,45 +3998,62 @@ msgstr ""
 "дорад, онҳо ба ҳеҷ кас нишон дода намешаванд: вагарна аз тағйирот пас аз як "
 "ҷавоб ҷавоби донишҷӯи мушаххасро фаҳмидан мумкин аст."
 
+#: templates/feedback/detail.html:35 templates/processes/detail.html:29
+#: templates/processes/index.html:22
 msgid "Показатели"
 msgstr "Нишондиҳандаҳо"
 
+#: templates/feedback/detail.html:38 templates/inspections/detail.html:48
+#: templates/instruments/try.html:13
 msgid "посчитать нельзя"
 msgstr "ҳисоб кардан ғайриимкон"
 
+#: templates/feedback/detail.html:38 templates/inspections/detail.html:49
+#: templates/instruments/try.html:14 templates/instruments/version.html:46
 msgid "не привязан к норме"
 msgstr "ба меъёр вобаста нест"
 
+#: templates/feedback/detail.html:39 templates/inspections/detail.html:50
+#: templates/instruments/try.html:15
 msgid "порог не задан — проверить нельзя"
 msgstr "ҳадди меъёр муқаррар нашудааст — санҷидан ғайриимкон"
 
+#: templates/feedback/detail.html:43
 msgid "Ответы по пунктам"
 msgstr "Ҷавобҳо аз рӯи бандҳо"
 
+#: templates/feedback/detail.html:44
 #, python-format
 msgid "ответов: %(n)s"
 msgstr "ҷавобҳо: %(n)s"
 
+#: templates/feedback/detail.html:45
 #, python-format
 msgid "Средняя оценка: <b>%(mean)s</b> из 5"
 msgstr "Баҳои миёна: <b>%(mean)s</b> аз 5"
 
+#: templates/feedback/detail.html:47
 #, python-format
 msgid "«Да»: <b>%(pct)s %%</b>"
 msgstr "«Бале»: <b>%(pct)s %%</b>"
 
+#: templates/feedback/detail.html:52
 msgid "Показать кафедре"
 msgstr "Ба кафедра нишон додан"
 
+#: templates/feedback/detail.html:52
 msgid "Скрыть"
 msgstr "Пинҳон кардан"
 
+#: templates/feedback/detail.html:53
 msgid "Комментариев нет."
 msgstr "Шарҳ нест."
 
+#: templates/feedback/detail.html:53
 msgid "Комментариев, одобренных Центром, пока нет."
 msgstr "Шарҳҳое, ки Марказ маъқул донистааст, ҳоло нестанд."
 
+#: templates/feedback/detail.html:55
 msgid ""
 "Комментарии студентов кафедра видит только после того, как Центр отметит "
 "«Показать кафедре» (например, скрываются оскорбления и имена)."
@@ -3102,9 +4062,11 @@ msgstr ""
 "нишон додан»-ро қайд кунад (масалан, таҳқирҳо ва номҳо пинҳон карда "
 "мешаванд)."
 
+#: templates/feedback/index.html:4
 msgid "+ Новый опрос"
 msgstr "+ Пурсиши нав"
 
+#: templates/feedback/index.html:5
 msgid ""
 "Анонимная обратная связь: студент отвечает по одноразовому коду с листка "
 "(QR). Ответ не связан с кодом и с человеком; итоги видны только при "
@@ -3114,35 +4076,45 @@ msgstr ""
 "Ҷавоб на ба код ва на ба шахс вобаста аст; натиҷаҳо танҳо ҳангоми шумораи "
 "кофии ҷавобҳо намоёнанд."
 
+#: templates/feedback/index.html:6
 msgid "Приём"
 msgstr "Қабул"
 
+#: templates/feedback/index.html:9
 #, python-format
 msgid "до %(d)s"
 msgstr "то %(d)s"
 
+#: templates/feedback/index.html:9
 msgid "закрыт"
 msgstr "баста"
 
+#: templates/feedback/index.html:10
 msgid "Опросов пока нет."
 msgstr "Пурсишҳо ҳоло нестанд."
 
+#: templates/feedback/public_entry.html:2
+#: templates/feedback/public_entry.html:4
 msgid "Анкета для студентов"
 msgstr "Пурсишнома барои донишҷӯён"
 
+#: templates/feedback/public_entry.html:5
 msgid ""
 "Введите код с листка, который вам выдали. Ответ анонимный: программа не "
 "знает, кто вы."
 msgstr ""
-"Кодро аз варақае, ки ба шумо дода шуд, ворид кунед. Ҷавоб беном аст: барнома"
-" намедонад, ки шумо кистед."
+"Кодро аз варақае, ки ба шумо дода шуд, ворид кунед. Ҷавоб беном аст: барнома "
+"намедонад, ки шумо кистед."
 
+#: templates/feedback/public_entry.html:7
 msgid "Продолжить"
 msgstr "Идома додан"
 
+#: templates/feedback/public_vote.html:4
 msgid "Анонимная анкета"
 msgstr "Пурсишномаи беном"
 
+#: templates/feedback/public_vote.html:6
 #, python-format
 msgid ""
 "Программа не сохраняет, кто и когда ответил. Ваш код после ответа просто "
@@ -3150,153 +4122,199 @@ msgid ""
 "человек."
 msgstr ""
 "Барнома нигоҳ намедорад, ки кӣ ва кай ҷавоб дод. Коди шумо пас аз ҷавоб "
-"танҳо хомӯш мешавад. Кафедра танҳо натиҷаҳои умумиро мебинад, агар на камтар"
-" аз %(n)s нафар ҷавоб диҳанд."
+"танҳо хомӯш мешавад. Кафедра танҳо натиҷаҳои умумиро мебинад, агар на камтар "
+"аз %(n)s нафар ҷавоб диҳанд."
 
+#: templates/feedback/public_vote.html:7
 msgid "Ответьте, пожалуйста, на отмеченные вопросы."
 msgstr "Лутфан, ба саволҳои қайдшуда ҷавоб диҳед."
 
+#: templates/feedback/public_vote.html:13 templates/inspections/fill.html:17
+#: templates/instruments/try.html:32
 msgid "Да"
 msgstr "Бале"
 
+#: templates/feedback/public_vote.html:13 templates/inspections/fill.html:17
+#: templates/instruments/try.html:32
 msgid "Нет"
 msgstr "Не"
 
+#: templates/feedback/public_vote.html:15
 msgid "1 — совсем нет, 5 — полностью да"
 msgstr "1 — тамоман не, 5 — пурра бале"
 
+#: templates/feedback/public_vote.html:17
 msgid "Не пишите имён — так ответ останется анонимным"
 msgstr "Номҳоро нанависед — ҳамин тавр ҷавоб беном мемонад"
 
+#: templates/feedback/public_vote.html:19
 msgid "Отправить анонимно"
 msgstr "Беном фиристодан"
 
+#: templates/home.html:5
 #, python-format
 msgid "Здравствуйте, %(name)s"
 msgstr "Ассалому алайкум, %(name)s"
 
+#: templates/home.html:6
 msgid "Роль ещё не назначена."
 msgstr "Нақш ҳоло таъин нашудааст."
 
+#: templates/home.html:7
 #, python-format
 msgid "Ждут подтверждения доступа: <b>%(pending_users)s</b>."
 msgstr "Тасдиқи дастрасиро интизоранд: <b>%(pending_users)s</b>."
 
+#: templates/home.html:7
 msgid "Открыть"
 msgstr "Кушодан"
 
+#: templates/home.html:8
 #, python-format
 msgid "Записей портфолио на проверке: <b>%(to_review)s</b>."
 msgstr "Сабтҳои портфолио дар санҷиш: <b>%(to_review)s</b>."
 
+#: templates/home.html:8
 msgid "Проверить"
 msgstr "Санҷидан"
 
+#: templates/home.html:9
 #, python-format
 msgid "У вас просроченные мероприятия (%(n)s):"
 msgstr "Шумо чорабиниҳои мӯҳлаташ гузашта доред (%(n)s):"
 
+#: templates/home.html:10
 #, python-format
 msgid "срок %(d)s"
 msgstr "мӯҳлат %(d)s"
 
+#: templates/home.html:11
 msgid "Решения руководства, порученные вам:"
 msgstr "Қарорҳои роҳбарият, ки ба шумо супорида шудаанд:"
 
+#: templates/home.html:12
 #, python-format
 msgid "срок %(dd)s"
 msgstr "мӯҳлат %(dd)s"
 
+#: templates/home.html:14
 msgid "факультетов"
 msgstr "факултет"
 
+#: templates/home.html:16
 #, python-format
 msgid "показателей в %(frameworks)s документах"
 msgstr "нишондиҳанда дар %(frameworks)s ҳуҷҷат"
 
+#: templates/home.html:17
 #, python-format
 msgid ", просрочено %(overdue_plans)s"
 msgstr ", мӯҳлаташ гузашта %(overdue_plans)s"
 
+#: templates/home.html:18
 msgid "записей в моём портфолио"
 msgstr "сабт дар портфолиои ман"
 
+#: templates/home.html:20
 msgid "Цикл качества"
 msgstr "Даври сифат"
 
+#: templates/home.html:25 templates/inspections/detail.html:60
 msgid "Выводы проверки"
 msgstr "Хулосаҳои санҷиш"
 
+#: templates/inspections/detail.html:5 templates/inspections/index.html:9
 msgid "Проверка"
 msgstr "Санҷиш"
 
+#: templates/inspections/detail.html:7
 #, python-format
 msgid "срок сбора %(date)s"
 msgstr "мӯҳлати ҷамъоварӣ %(date)s"
 
+#: templates/inspections/detail.html:7
 msgid "ведущий эксперт:"
 msgstr "коршиноси пешбар:"
 
+#: templates/inspections/detail.html:7
 msgid "не назначен"
 msgstr "таъин нашудааст"
 
+#: templates/inspections/detail.html:9
 msgid "Начать сбор данных"
 msgstr "Оғози ҷамъоварии маълумот"
 
+#: templates/inspections/detail.html:10
 msgid "Закрыть сбор и посчитать"
 msgstr "Бастани ҷамъоварӣ ва ҳисоб кардан"
 
+#: templates/inspections/detail.html:11
 msgid "Пересчитать"
 msgstr "Аз нав ҳисоб кардан"
 
+#: templates/inspections/detail.html:16
 #, python-format
 msgid "Заполнения (%(done)s из %(total)s сдано)"
 msgstr "Пуркуниҳо (%(done)s аз %(total)s супорида шуд)"
 
+#: templates/inspections/detail.html:17 templates/instruments/index.html:8
 msgid "Кто заполняет"
 msgstr "Кӣ пур мекунад"
 
+#: templates/inspections/detail.html:22
 msgid "Заполнить"
 msgstr "Пур кардан"
 
+#: templates/inspections/detail.html:23
 msgid "Посмотреть"
 msgstr "Дидан"
 
+#: templates/inspections/detail.html:26
 msgid ""
 "Заполнять можно после того, как ведущий эксперт нажмёт «Начать сбор данных»."
 msgstr ""
 "Пур кардан пас аз он имконпазир аст, ки коршиноси пешбар «Оғози ҷамъоварии "
 "маълумот»-ро пахш кунад."
 
+#: templates/inspections/detail.html:29
 msgid "Добавить заполнение"
 msgstr "Илова кардани пуркунӣ"
 
+#: templates/inspections/detail.html:30
 msgid "Например, ещё одно посещение занятия или ещё одна станция ОСКЭ."
 msgstr "Масалан, боз як иштирок дар дарс ё боз як истгоҳи ИОСК."
 
+#: templates/inspections/detail.html:30
 msgid "Несколько заполнений одного инструмента усредняются."
 msgstr "Якчанд пуркунии як восита миёна карда мешаванд."
 
+#: templates/inspections/detail.html:34
 msgid "Профиль показателей кафедры"
 msgstr "Профили нишондиҳандаҳои кафедра"
 
+#: templates/inspections/detail.html:36
 msgid "Лепестковая диаграмма показателей"
 msgstr "Диаграммаи гулбаргии нишондиҳандаҳо"
 
+#: templates/inspections/detail.html:45 templates/instruments/try.html:10
 msgid "Значение"
 msgstr "Қимат"
 
+#: templates/inspections/detail.html:45
 msgid "Норма для кафедры"
 msgstr "Меъёр барои кафедра"
 
+#: templates/inspections/detail.html:53
 #, python-format
 msgid "уровень «%(lvl)s»"
 msgstr "сатҳи «%(lvl)s»"
 
+#: templates/inspections/detail.html:53
 #, python-format
 msgid "порог %(thr)s"
 msgstr "ҳадди меъёр %(thr)s"
 
+#: templates/inspections/detail.html:55
 msgid ""
 "Синяя область — факт, красный пунктир — порог уровня строгости, заданного "
 "для этой кафедры."
@@ -3304,6 +4322,7 @@ msgstr ""
 "Майдони кабуд — воқеият, хати нуқтагии сурх — ҳадди меъёри сатҳи сахтгирие, "
 "ки барои ин кафедра муқаррар шудааст."
 
+#: templates/inspections/detail.html:55
 msgid ""
 "Точки: зелёная — норма, жёлтая — ниже требуемого уровня, красная — ниже "
 "минимального порога, серая — порога нет."
@@ -3311,6 +4330,7 @@ msgstr ""
 "Нуқтаҳо: сабз — меъёр, зард — аз сатҳи талабшаванда паст, сурх — аз ҳадди "
 "ақалли меъёр паст, хокистарӣ — ҳадди меъёр нест."
 
+#: templates/inspections/detail.html:61
 #, python-format
 msgid ""
 "В разделе «%(node)s» незначительных несоответствий: %(n)s. Несколько "
@@ -3321,9 +4341,11 @@ msgstr ""
 "ночиз аз рӯи як талабот — асос барои ҳамчун ҷиддӣ баррасӣ кардан (коршинос "
 "қарор медиҳад)."
 
+#: templates/inspections/detail.html:63
 msgid "найдено программой"
 msgstr "барнома ёфтааст"
 
+#: templates/inspections/detail.html:63
 #, python-format
 msgid ""
 "Этот показатель уже был ниже нормы на проверках за последние "
@@ -3332,30 +4354,39 @@ msgstr ""
 "Ин нишондиҳанда дар санҷишҳои %(repeat_years)s соли охир аллакай аз меъёр "
 "паст буд"
 
+#: templates/inspections/detail.html:63
 msgid "повторяется"
 msgstr "такрор мешавад"
 
+#: templates/inspections/detail.html:67
 msgid "Отклонений не найдено."
 msgstr "Инҳироф ёфт нашуд."
 
+#: templates/inspections/detail.html:70
 msgid "Добавить вывод эксперта"
 msgstr "Илова кардани хулосаи коршинос"
 
+#: templates/inspections/detail.html:75
 msgid "Завершение"
 msgstr "Анҷом"
 
+#: templates/inspections/detail.html:77
 msgid "Заключение эксперта"
 msgstr "Хулосаи коршинос"
 
+#: templates/inspections/detail.html:78
 msgid "Закрыть проверку"
 msgstr "Бастани санҷиш"
 
+#: templates/inspections/detail.html:80
 msgid "Или вернуть на сбор данных — что дособрать?"
 msgstr "Ё ба ҷамъоварии маълумот баргардонед — чиро бояд илова ҷамъ овард?"
 
+#: templates/inspections/detail.html:81
 msgid "Вернуть на сбор"
 msgstr "Ба ҷамъоварӣ баргардондан"
 
+#: templates/inspections/detail.html:82
 msgid ""
 "По каждому выводу можно определить проблему качества и составить план "
 "исправления — кнопка «План исправления»."
@@ -3363,37 +4394,48 @@ msgstr ""
 "Аз рӯи ҳар хулоса метавон мушкилоти сифатро муайян кард ва нақшаи ислоҳ "
 "тартиб дод — тугмаи «Нақшаи ислоҳ»."
 
+#: templates/inspections/detail.html:83
 msgid "Заключение"
 msgstr "Хулоса"
 
+#: templates/inspections/fill.html:6
 #, python-format
 msgid "версия %(num)s"
 msgstr "версияи %(num)s"
 
+#: templates/inspections/fill.html:7
 msgid "основание:"
 msgstr "асос:"
 
+#: templates/inspections/fill.html:8
 msgid "Заполнять можно, пока идёт сбор данных."
 msgstr "Пур кардан то давоми ҷамъоварии маълумот имконпазир аст."
 
+#: templates/inspections/fill.html:26
 msgid "Сдать"
 msgstr "Супоридан"
 
+#: templates/inspections/fill.html:27 templates/portfolio/form.html:12
 msgid "Сохранить черновик"
 msgstr "Нигоҳ доштани сиёҳнавис"
 
+#: templates/inspections/fill.html:29
 msgid "Пункты со звёздочкой обязательны для сдачи."
 msgstr "Бандҳои ситорачадор барои супоридан ҳатмӣ мебошанд."
 
+#: templates/inspections/fill.html:29
 msgid "Черновик можно сохранить в любой момент."
 msgstr "Сиёҳнависро дар ҳар вақт метавон нигоҳ дошт."
 
+#: templates/inspections/index.html:4
 msgid "Проверки кафедр"
 msgstr "Санҷиши кафедраҳо"
 
+#: templates/inspections/index.html:5 templates/inspections/practices.html:2
 msgid "Лучшие практики"
 msgstr "Таҷрибаҳои беҳтарин"
 
+#: templates/inspections/index.html:8
 msgid ""
 "Инструменты заполняются, показатели сравниваются с нормой, отклонения "
 "записываются в выводы проверки."
@@ -3401,15 +4443,19 @@ msgstr ""
 "Воситаҳо пур карда мешаванд, нишондиҳандаҳо бо меъёр муқоиса мешаванд, "
 "инҳирофҳо ба хулосаҳои санҷиш навишта мешаванд."
 
+#: templates/inspections/index.html:9
 msgid "Эксперт"
 msgstr "Коршинос"
 
+#: templates/inspections/index.html:13
 msgid "Проверок пока нет."
 msgstr "Санҷишҳо ҳоло нестанд."
 
+#: templates/inspections/practices.html:5
 msgid "Библиотека лучших практик"
 msgstr "Китобхонаи таҷрибаҳои беҳтарин"
 
+#: templates/inspections/practices.html:6
 msgid ""
 "Сильные стороны кафедр, отмеченные экспертами на проверках. Перенимайте "
 "опыт: свяжитесь с кафедрой и спросите, как у них это устроено."
@@ -3418,9 +4464,11 @@ msgstr ""
 "Таҷрибаро омӯзед: бо кафедра тамос гиред ва пурсед, ки ин дар онҳо чӣ гуна "
 "ташкил шудааст."
 
+#: templates/inspections/practices.html:7
 msgid "Поиск: ОСКЭ, симуляция, наставничество…"
 msgstr "Ҷустуҷӯ: ИОСК, симулятсия, мураббигӣ…"
 
+#: templates/inspections/practices.html:9
 msgid ""
 "Пока ни одной сильной стороны не отмечено. Эксперт добавляет их на странице "
 "проверки как вывод вида «Сильная сторона»."
@@ -3428,6 +4476,7 @@ msgstr ""
 "Ҳоло ягон ҷиҳати қавӣ қайд нашудааст. Коршинос онҳоро дар саҳифаи санҷиш "
 "ҳамчун хулосаи навъи «Ҷиҳати қавӣ» илова мекунад."
 
+#: templates/inspections/risk_plan.html:6
 msgid ""
 "Кафедры по убыванию баллов риска: сначала те, кому труднее. Баллы "
 "складываются из показателей ниже нормы (последняя проверка и последний "
@@ -3439,240 +4488,313 @@ msgstr ""
 "номувофиқатиҳои такроршаванда, нақшаҳои ислоҳи мӯҳлаташ гузашта ва куҳнагии "
 "санҷиши охирин ҷамъ мешаванд. Вазнҳо дар «Танзимот» тағйир дода мешаванд."
 
+#: templates/inspections/risk_plan.html:7
 #, python-format
 msgid ""
 "Сейчас: ниже минимального порога — %(a)s, ниже требуемого уровня — %(b)s, "
-"повтор — %(c)s, просроченный план — %(d)s, не проверялась — %(e)s, за каждый"
-" год после проверки — %(f)s."
+"повтор — %(c)s, просроченный план — %(d)s, не проверялась — %(e)s, за каждый "
+"год после проверки — %(f)s."
 msgstr ""
 "Ҳоло: пасттар аз ҳадди ақал — %(a)s, пасттар аз сатҳи талабшаванда — %(b)s, "
 "такрор — %(c)s, нақшаи мӯҳлаташ гузашта — %(d)s, санҷида нашудааст — %(e)s, "
 "барои ҳар сол пас аз санҷиш — %(f)s."
 
+#: templates/inspections/risk_plan.html:8
 msgid "Баллы"
 msgstr "Холҳо"
 
+#: templates/inspections/risk_plan.html:8
 msgid "Ниже порога / ниже уровня"
 msgstr "Пасттар аз ҳадди ақал / пасттар аз сатҳ"
 
+#: templates/inspections/risk_plan.html:8
 msgid "Повторы"
 msgstr "Такрорҳо"
 
+#: templates/inspections/risk_plan.html:8
 msgid "Просрочено планов"
 msgstr "Нақшаҳои мӯҳлаташ гузашта"
 
+#: templates/inspections/risk_plan.html:8
 msgid "Последняя проверка"
 msgstr "Санҷиши охирин"
 
+#: templates/inspections/risk_plan.html:11
 msgid "не проверялась"
 msgstr "санҷида нашудааст"
 
+#: templates/inspections/risk_plan.html:12
 msgid "уже назначена"
 msgstr "аллакай таъин шудааст"
 
+#: templates/inspections/risk_plan.html:13
 msgid "Кафедр нет."
 msgstr "Кафедра нест."
 
+#: templates/instruments/index.html:6
 msgid "Формы отчётов, чек-листы, протоколы посещения, станции ОСКЭ, анкеты."
 msgstr ""
-"Шаклҳои ҳисобот, чек-варақаҳо, протоколҳои иштирок дар дарс, истгоҳҳои ИОСК,"
-" пурсишномаҳо."
+"Шаклҳои ҳисобот, чек-варақаҳо, протоколҳои иштирок дар дарс, истгоҳҳои ИОСК, "
+"пурсишномаҳо."
 
+#: templates/instruments/index.html:7
 msgid "Каждый пункт и каждый расчёт привязан к показателю нормы."
 msgstr "Ҳар банд ва ҳар ҳисоб ба нишондиҳандаи меъёр вобаста аст."
 
+#: templates/instruments/index.html:8 templates/org/tree.html:9
 msgid "Вид"
 msgstr "Намуд"
 
+#: templates/instruments/index.html:8
 msgid "Оценивает процессы"
 msgstr "Равандҳоро арзёбӣ мекунад"
 
+#: templates/instruments/index.html:8
 msgid "Версия"
 msgstr "Версия"
 
+#: templates/instruments/index.html:10 templates/instruments/version.html:18
 msgid "Основание:"
 msgstr "Асос:"
 
+#: templates/instruments/index.html:13
 #, python-format
 msgid "действует: в.%(num)s"
 msgstr "амалкунанда: в.%(num)s"
 
+#: templates/instruments/index.html:14
 #, python-format
 msgid "черновик в.%(num)s"
 msgstr "сиёҳнависи в.%(num)s"
 
+#: templates/instruments/index.html:15
 msgid "Инструментов пока нет."
 msgstr "Воситаҳо ҳоло нестанд."
 
+#: templates/instruments/try.html:2 templates/instruments/try.html:5
+#: templates/instruments/version.html:11
 msgid "Пробное заполнение"
 msgstr "Пуркунии озмоишӣ"
 
+#: templates/instruments/try.html:6
 msgid "Заполните, чтобы увидеть, как программа посчитает показатели."
 msgstr ""
 "Пур кунед, то бинед, ки барнома нишондиҳандаҳоро чӣ гуна ҳисоб мекунад."
 
+#: templates/instruments/try.html:6
 msgid "Ничего не сохраняется."
 msgstr "Ҳеҷ чиз нигоҳ дошта намешавад."
 
+#: templates/instruments/try.html:9
 msgid "Результат расчёта"
 msgstr "Натиҷаи ҳисоб"
 
+#: templates/instruments/try.html:10
 msgid "Сравнение с нормой"
 msgstr "Муқоиса бо меъёр"
 
+#: templates/instruments/try.html:16
 msgid "ниже всех порогов"
 msgstr "аз ҳамаи ҳадди меъёрҳо паст"
 
+#: templates/instruments/try.html:17
 msgid "слабый уровень"
 msgstr "сатҳи паст"
 
+#: templates/instruments/try.html:18
 msgid "средний уровень"
 msgstr "сатҳи миёна"
 
+#: templates/instruments/try.html:19
 msgid "высокий уровень"
 msgstr "сатҳи баланд"
 
+#: templates/instruments/try.html:20
 #, python-format
 msgid "пороги %(t)s"
 msgstr "ҳадди меъёрҳо %(t)s"
 
+#: templates/instruments/try.html:21
 msgid "У инструмента нет расчётных показателей."
 msgstr "Восита нишондиҳандаҳои ҳисобӣ надорад."
 
+#: templates/instruments/try.html:41
 msgid "Посчитать"
 msgstr "Ҳисоб кардан"
 
+#: templates/instruments/version.html:5
 #, python-format
 msgid "заполняет: %(resp)s"
 msgstr "пур мекунад: %(resp)s"
 
+#: templates/instruments/version.html:7
 #, python-format
 msgid "Версия %(num)s"
 msgstr "Версияи %(num)s"
 
+#: templates/instruments/version.html:8
 #, python-format
 msgid "опубликована %(date)s"
 msgstr "%(date)s нашр шуд"
 
+#: templates/instruments/version.html:8
 msgid "черновик"
 msgstr "сиёҳнавис"
 
+#: templates/instruments/version.html:8
 msgid "в архиве"
 msgstr "дар бойгонӣ"
 
+#: templates/instruments/version.html:10
 #, python-format
 msgid "в.%(num)s"
 msgstr "в.%(num)s"
 
+#: templates/instruments/version.html:13
 msgid "Опубликовать"
 msgstr "Нашр кардан"
 
+#: templates/instruments/version.html:14
 msgid "Создать новую версию"
 msgstr "Сохтани версияи нав"
 
+#: templates/instruments/version.html:15
 msgid "Описание"
 msgstr "Тавсиф"
 
+#: templates/instruments/version.html:19
 msgid ""
 "Опубликованная версия не меняется, чтобы старые проверки остались понятными."
 msgstr ""
 "Версияи нашршуда тағйир дода намешавад, то санҷишҳои пешина фаҳмо боқӣ "
 "монанд."
 
+#: templates/instruments/version.html:19
 msgid "Для правок создайте новую версию."
 msgstr "Барои ислоҳ версияи нав созед."
 
+#: templates/instruments/version.html:24 templates/instruments/version.html:33
+#: templates/instruments/version.html:47 templates/management/detail.html:7
+#: templates/norms/version.html:16 templates/norms/version.html:24
+#: templates/org/detail.html:11 templates/org/tree.html:16
+#: templates/portfolio/show.html:33
 msgid "Изменить"
 msgstr "Тағйир додан"
 
+#: templates/instruments/version.html:29
 msgid "необязательный"
 msgstr "ихтиёрӣ"
 
+#: templates/instruments/version.html:31
 msgid "показатель:"
 msgstr "нишондиҳанда:"
 
+#: templates/instruments/version.html:32
 #, python-format
 msgid "вес %(w)s"
 msgstr "вазн %(w)s"
 
+#: templates/instruments/version.html:35
 msgid "Пунктов нет."
 msgstr "Бандҳо нестанд."
 
+#: templates/instruments/version.html:38
 msgid "Раздел"
 msgstr "Бахш"
 
+#: templates/instruments/version.html:40
 msgid "Расчётные показатели"
 msgstr "Нишондиҳандаҳои ҳисобӣ"
 
+#: templates/instruments/version.html:41
 msgid "расчёт"
 msgstr "ҳисоб"
 
-msgid ""
-"Как из ответов получается число, которое сравнивается с порогами нормы."
+#: templates/instruments/version.html:42
+msgid "Как из ответов получается число, которое сравнивается с порогами нормы."
 msgstr ""
 "Чӣ тавр аз ҷавобҳо рақаме ба даст меояд, ки бо ҳадди меъёрҳо муқоиса карда "
 "мешавад."
 
+#: templates/instruments/version.html:45
 #, python-format
 msgid "раздел «%(sec)s»"
 msgstr "бахши «%(sec)s»"
 
+#: templates/instruments/version.html:49
 msgid "Расчётов нет."
 msgstr "Ҳисобҳо нестанд."
 
+#: templates/journal.html:3 templates/journal.html:5
 msgid "Журнал изменений"
 msgstr "Дафтари тағйирот"
 
+#: templates/journal.html:5
 msgid "Последние 300 записей: кто, когда и что поменял."
 msgstr "300 сабти охирин: кӣ, кай ва чиро тағйир дод."
 
+#: templates/journal.html:6
 msgid "Когда"
 msgstr "Кай"
 
+#: templates/journal.html:6
 msgid "Кто"
 msgstr "Кӣ"
 
+#: templates/journal.html:6
 msgid "Что"
 msgstr "Чӣ"
 
+#: templates/journal.html:8
 msgid "Пока пусто."
 msgstr "Ҳоло холӣ аст."
 
+#: templates/management/detail.html:6
 #, python-format
 msgid "Период: %(a)s — %(b)s"
 msgstr "Давра: %(a)s — %(b)s"
 
+#: templates/management/detail.html:8
 msgid "Обновить сводку"
 msgstr "Навсозии хулоса"
 
+#: templates/management/detail.html:9
 msgid "Заседание проведено"
 msgstr "Ҷаласа гузаронида шуд"
 
+#: templates/management/detail.html:11
 msgid "Сводка за период"
 msgstr "Хулосаи давра"
 
+#: templates/management/detail.html:12
 #, python-format
 msgid "Собрана программой %(d)s."
 msgstr "Аз ҷониби барнома %(d)s ҷамъ карда шуд."
 
+#: templates/management/detail.html:12
 msgid "После отметки «Заседание проведено» сводка больше не меняется."
 msgstr "Пас аз қайди «Ҷаласа гузаронида шуд» хулоса дигар тағйир намеёбад."
 
+#: templates/management/detail.html:14
 msgid "Решения прошлых заседаний"
 msgstr "Қарорҳои ҷаласаҳои гузашта"
 
+#: templates/management/detail.html:14
 #, python-format
 msgid "всего %(t)s, выполнено %(d)s, выполняется %(o)s, просрочено %(v)s"
 msgstr ""
 "ҳамагӣ %(t)s, иҷро шуд %(d)s, иҷро мешавад %(o)s, мӯҳлаташ гузашт %(v)s"
 
+#: templates/management/detail.html:15
 #, python-format
 msgid "проведено %(n)s, подразделений %(u)s"
 msgstr "гузаронида шуд %(n)s, зерсохторҳо %(u)s"
 
+#: templates/management/detail.html:16
 msgid "Выводы проверок"
 msgstr "Хулосаҳои санҷишҳо"
 
+#: templates/management/detail.html:16
 #, python-format
 msgid ""
 "значительных несоответствий %(a)s, незначительных %(b)s, замечаний %(c)s, "
@@ -3681,28 +4803,33 @@ msgstr ""
 "номувофиқатиҳои ҷиддӣ %(a)s, ночиз %(b)s, эродҳо %(c)s, имкониятҳои "
 "беҳтаркунӣ %(d)s, ҷиҳатҳои қавӣ %(e)s"
 
+#: templates/management/detail.html:17
 #, python-format
 msgid ""
-"открыто за период %(a)s, закрыто результативно %(b)s; сейчас в работе %(c)s,"
-" просрочено %(d)s"
+"открыто за период %(a)s, закрыто результативно %(b)s; сейчас в работе %(c)s, "
+"просрочено %(d)s"
 msgstr ""
 "дар давра кушода шуд %(a)s, бо натиҷа баста шуд %(b)s; ҳоло дар кор %(c)s, "
 "мӯҳлаташ гузашт %(d)s"
 
+#: templates/management/detail.html:18
 msgid "Мнение студентов и сторон"
 msgstr "Фикри донишҷӯён ва тарафҳо"
 
+#: templates/management/detail.html:18
 #, python-format
 msgid "опросов %(a)s, ответов %(b)s, записей «мы сделали» %(c)s"
 msgstr "пурсишҳо %(a)s, ҷавобҳо %(b)s, сабтҳои «мо кардем» %(c)s"
 
+#: templates/management/detail.html:19
 #, python-format
 msgid ""
 "за %(y)s год внесено показателей %(a)s, из них достигли цели 2027 года %(b)s"
 msgstr ""
-"барои соли %(y)s нишондиҳандаҳо ворид шуд %(a)s, аз онҳо ба ҳадафи соли 2027"
-" расиданд %(b)s"
+"барои соли %(y)s нишондиҳандаҳо ворид шуд %(a)s, аз онҳо ба ҳадафи соли 2027 "
+"расиданд %(b)s"
 
+#: templates/management/detail.html:20
 #, python-format
 msgid ""
 "ключевых процессов %(k)s, с полным паспортом %(f)s %%, в цифровой системе "
@@ -3711,43 +4838,56 @@ msgstr ""
 "равандҳои калидӣ %(k)s, бо шиносномаи пурра %(f)s %%, дар низоми рақамӣ "
 "%(d)s %%, хатарҳои баланд %(h)s"
 
+#: templates/management/detail.html:21
 #, python-format
 msgid "проанализировано тестов %(a)s, с недостаточной надёжностью %(b)s"
 msgstr "тестҳои таҳлилшуда %(a)s, бо эътимоднокии нокифоя %(b)s"
 
+#: templates/management/detail.html:24
 msgid "Сведения заседания"
 msgstr "Маълумоти ҷаласа"
 
+#: templates/management/detail.html:25
 msgid "Участники:"
 msgstr "Иштирокчиён:"
 
+#: templates/management/detail.html:26
 msgid "Изменения условий:"
 msgstr "Тағйироти шароит:"
 
+#: templates/management/detail.html:27
 msgid "Достаточность ресурсов:"
 msgstr "Кифоягии захираҳо:"
 
+#: templates/management/detail.html:28
 msgid "Выводы руководства:"
 msgstr "Хулосаҳои роҳбарият:"
 
+#: templates/management/detail.html:30
 msgid "Решения"
 msgstr "Қарорҳо"
 
+#: templates/management/detail.html:36
 msgid "Что сделано"
 msgstr "Чӣ кор карда шуд"
 
+#: templates/management/detail.html:36
 msgid "Отметить"
 msgstr "Қайд кардан"
 
+#: templates/management/detail.html:37
 msgid "Решений пока нет."
 msgstr "Ҳоло қарор нест."
 
+#: templates/management/detail.html:38
 msgid "+ Решение"
 msgstr "+ Қарор"
 
+#: templates/management/index.html:4
 msgid "+ Новый анализ"
 msgstr "+ Таҳлили нав"
 
+#: templates/management/index.html:5
 msgid ""
 "Раз в год (или чаще) руководство рассматривает работу системы качества (ISO "
 "9001 и ISO 21001, п. 9.3). Программа сама собирает сводку за период, а "
@@ -3757,24 +4897,31 @@ msgstr ""
 "9001 ва ISO 21001, б. 9.3). Барнома худаш хулосаи давраро ҷамъ мекунад, "
 "қарорҳои роҳбарият бо масъулон ва мӯҳлатҳо то иҷро пайгирӣ мешаванд."
 
+#: templates/management/index.html:6
 msgid "Невыполненные решения"
 msgstr "Қарорҳои иҷронашуда"
 
+#: templates/management/index.html:9
 msgid "Заседание"
 msgstr "Ҷаласа"
 
+#: templates/management/index.html:9
 msgid "Период"
 msgstr "Давра"
 
+#: templates/management/index.html:11
 msgid "Пока ни одного заседания."
 msgstr "Ҳоло ягон ҷаласа нест."
 
+#: templates/norms/index.html:4
 msgid "Справочник норм"
 msgstr "Феҳристи меъёрҳо"
 
+#: templates/norms/index.html:5
 msgid "Новый документ-источник"
 msgstr "Ҳуҷҷати манбаи нав"
 
+#: templates/norms/index.html:6
 msgid ""
 "Документ → область → стандарт → критерий → показатель. У каждого показателя "
 "три порога: слабый, средний, высокий."
@@ -3782,119 +4929,153 @@ msgstr ""
 "Ҳуҷҷат → соҳа → стандарт → меҳвар → нишондиҳанда. Ҳар нишондиҳанда се ҳадди "
 "меъёр дорад: паст, миёна, баланд."
 
+#: templates/norms/index.html:7
 msgid "Действующая редакция"
 msgstr "Таҳрири амалкунанда"
 
+#: templates/norms/index.html:7
 msgid "Показателей"
 msgstr "Нишондиҳандаҳо"
 
+#: templates/norms/index.html:10
 #, python-format
 msgid "с %(date)s"
 msgstr "аз %(date)s"
 
+#: templates/norms/index.html:12
 msgid "Пусто. Загрузите начальные данные:"
 msgstr "Холӣ. Маълумоти ибтидоиро бор кунед:"
 
+#: templates/norms/indicator_form.html:3
 #, python-format
 msgid "Показатель %(code)s"
 msgstr "Нишондиҳандаи %(code)s"
 
+#: templates/norms/indicator_form.html:7
 msgid "История изменений"
 msgstr "Таърихи тағйирот"
 
+#: templates/norms/indicator_form.html:9
 msgid "Изменений не было."
 msgstr "Тағйирот набуд."
 
+#: templates/norms/version.html:6
 #, python-format
 msgid "Редакция %(ver)s"
 msgstr "Таҳрири %(ver)s"
 
+#: templates/norms/version.html:6
 msgid "документ"
 msgstr "ҳуҷҷат"
 
+#: templates/norms/version.html:10
 msgid "Раздел / показатель"
 msgstr "Бахш / нишондиҳанда"
 
+#: templates/norms/version.html:19
 msgid "чем меньше, тем лучше"
 msgstr "ҳар қадар камтар, ҳамон қадар беҳтар"
 
+#: templates/norms/version.html:21
 msgid "Измеряет:"
 msgstr "Чен мекунад:"
 
+#: templates/norms/version.html:26
 msgid "Разделов пока нет."
 msgstr "Бахшҳо ҳоло нестанд."
 
+#: templates/norms/version.html:29
 msgid ""
-"«—» — порог не задан: по этому уровню показатель проверить нельзя, программа"
-" так и напишет, а не будет угадывать."
+"«—» — порог не задан: по этому уровню показатель проверить нельзя, программа "
+"так и напишет, а не будет угадывать."
 msgstr ""
-"«—» — ҳадди меъёр муқаррар нашудааст: аз рӯи ин сатҳ нишондиҳандаро санҷидан"
-" ғайриимкон аст, барнома ҳамин тавр менависад, на тахмин мекунад."
+"«—» — ҳадди меъёр муқаррар нашудааст: аз рӯи ин сатҳ нишондиҳандаро санҷидан "
+"ғайриимкон аст, барнома ҳамин тавр менависад, на тахмин мекунад."
 
+#: templates/norms/version.html:31
 msgid "Уровень строгости по подразделениям"
 msgstr "Сатҳи сахтгирӣ аз рӯи зерсохторҳо"
 
+#: templates/norms/version.html:32
 msgid "Задать уровень"
 msgstr "Муқаррар кардани сатҳ"
 
+#: templates/norms/version.html:33
 msgid ""
-"Где не задано — действует настройка вышестоящего подразделения, а если нигде"
-" — средний уровень."
+"Где не задано — действует настройка вышестоящего подразделения, а если нигде "
+"— средний уровень."
 msgstr ""
 "Дар ҷое, ки муқаррар нашудааст, танзими зерсохтори болоӣ амал мекунад, агар "
 "дар ҳеҷ ҷо набошад — сатҳи миёна."
 
+#: templates/norms/version.html:35
 msgid "Убрать"
 msgstr "Бардоштан"
 
+#: templates/norms/version.html:38
 msgid "Последние изменения порогов"
 msgstr "Тағйироти охирини ҳадди меъёрҳо"
 
+#: templates/org/delete.html:5
 #, python-format
 msgid "Удалить «%(name)s»?"
 msgstr "«%(name)s» нест карда шавад?"
 
+#: templates/org/delete.html:7
 #, python-format
 msgid "Удалить нельзя: %(reasons)s."
 msgstr "Нест кардан ғайриимкон аст: %(reasons)s."
 
+#: templates/org/delete.html:8
 msgid ""
-"Чтобы не потерять историю, подразделение можно <b>закрыть</b>: оно исчезнет из списков, но данные и отчёты сохранятся.\n"
+"Чтобы не потерять историю, подразделение можно <b>закрыть</b>: оно исчезнет "
+"из списков, но данные и отчёты сохранятся.\n"
 "  Или сначала перенесите вложенные подразделения и сотрудников."
 msgstr ""
-"Барои аз даст надодани таърих зерсохторро метавон <b>баст</b>: он аз рӯйхатҳо нопадид мешавад, вале маълумот ва ҳисоботҳо нигоҳ дошта мешаванд.\n"
+"Барои аз даст надодани таърих зерсохторро метавон <b>баст</b>: он аз "
+"рӯйхатҳо нопадид мешавад, вале маълумот ва ҳисоботҳо нигоҳ дошта мешаванд.\n"
 "  Ё аввал зерсохторҳои дохилӣ ва кормандонро интиқол диҳед."
 
+#: templates/org/delete.html:10
 msgid "Закрыть подразделение"
 msgstr "Бастани зерсохтор"
 
+#: templates/org/delete.html:13
 msgid "Подразделение пустое, его можно удалить совсем. Отменить это нельзя."
 msgstr ""
 "Зерсохтор холӣ аст, онро пурра нест кардан мумкин аст. Инро бекор кардан "
 "ғайриимкон аст."
 
+#: templates/org/detail.html:8
 msgid "закрыто"
 msgstr "баста шуд"
 
+#: templates/org/detail.html:10
 msgid "Добавить внутрь"
 msgstr "Ба дохил илова кардан"
 
+#: templates/org/detail.html:13
 msgid "Закрыть"
 msgstr "Бастан"
 
+#: templates/org/detail.html:13
 msgid "Восстановить"
 msgstr "Барқарор кардан"
 
+#: templates/org/detail.html:19
 #, python-format
 msgid "Входят (%(n)s)"
 msgstr "Дохил мешаванд (%(n)s)"
 
+#: templates/org/detail.html:28
 msgid "Проверок не было."
 msgstr "Санҷиш набуд."
 
+#: templates/org/detail.html:30
 msgid "Сотрудники в системе"
 msgstr "Кормандон дар система"
 
+#: templates/org/detail.html:35
 msgid ""
 "Пока никто не привязан. Сотрудники регистрируются сами, доступ открывает "
 "администратор."
@@ -3902,25 +5083,32 @@ msgstr ""
 "Ҳоло касе вобаста нашудааст. Кормандон худашон сабти ном мешаванд, "
 "дастрасиро маъмур мекушояд."
 
+#: templates/org/tree.html:5 templates/settings.html:12
 msgid "Структура университета"
 msgstr "Сохтори донишгоҳ"
 
+#: templates/org/tree.html:6
 msgid "Добавить подразделение"
 msgstr "Илова кардани зерсохтор"
 
+#: templates/org/tree.html:7
 #, python-format
 msgid "Факультетов: %(f)s · кафедр: %(d)s · центров: %(c)s"
 msgstr "Факултетҳо: %(f)s · кафедраҳо: %(d)s · марказҳо: %(c)s"
 
+#: templates/org/tree.html:8
 msgid "скрыть закрытые"
 msgstr "пинҳон кардани басташудаҳо"
 
+#: templates/org/tree.html:8
 msgid "показать закрытые"
 msgstr "нишон додани басташудаҳо"
 
+#: templates/org/tree.html:15
 msgid "внутрь"
 msgstr "ба дохил"
 
+#: templates/org/tree.html:18
 msgid ""
 "Структура пуста. Загрузите начальные данные командой <code>python manage.py "
 "load_initial_data</code>."
@@ -3928,13 +5116,16 @@ msgstr ""
 "Сохтор холӣ аст. Маълумоти ибтидоиро бо фармони <code>python manage.py "
 "load_initial_data</code> бор кунед."
 
+#: templates/portfolio/form.html:6
 msgid "Запись уже подтверждена. После изменения она снова уйдёт на проверку."
 msgstr "Сабт аллакай тасдиқ шудааст. Пас аз тағйир он боз ба санҷиш меравад."
 
+#: templates/portfolio/form.html:7
 #, python-format
 msgid "Возвращено: %(c)s"
 msgstr "Баргардонида шуд: %(c)s"
 
+#: templates/portfolio/form.html:10
 msgid ""
 "Файл: PDF, JPG, PNG, DOC или DOCX, до 10 МБ. Файл видят только вы, "
 "руководители вашего подразделения и Центр."
@@ -3942,79 +5133,103 @@ msgstr ""
 "Файл: PDF, JPG, PNG, DOC ё DOCX, то 10 МБ. Файлро танҳо шумо, роҳбарони "
 "зерсохтори шумо ва Марказ мебинанд."
 
+#: templates/portfolio/form.html:11
 msgid "Сохранить и отправить на проверку"
 msgstr "Нигоҳ доштан ва ба санҷиш фиристодан"
 
+#: templates/portfolio/queue.html:6
 msgid "Записи преподавателей вашего подразделения, ожидающие подтверждения."
 msgstr "Сабтҳои омӯзгорони зерсохтори шумо, ки тасдиқро интизоранд."
 
+#: templates/portfolio/queue.html:7
 msgid "Запись"
 msgstr "Сабт"
 
+#: templates/portfolio/queue.html:7
 msgid "Решение"
 msgstr "Қарор"
 
+#: templates/portfolio/queue.html:12
 msgid "Файл"
 msgstr "Файл"
 
+#: templates/portfolio/queue.html:12
 msgid "без файла"
 msgstr "бе файл"
 
+#: templates/portfolio/queue.html:14 templates/portfolio/show.html:38
 msgid "Комментарий (обязателен при возврате)"
 msgstr "Шарҳ (ҳангоми баргардонидан ҳатмӣ)"
 
+#: templates/portfolio/queue.html:15 templates/portfolio/show.html:39
 msgid "Подтвердить"
 msgstr "Тасдиқ кардан"
 
+#: templates/portfolio/queue.html:16 templates/portfolio/show.html:40
 msgid "Вернуть"
 msgstr "Баргардондан"
 
+#: templates/portfolio/queue.html:17
 msgid "Нет записей на проверке."
 msgstr "Сабтҳо дар санҷиш нестанд."
 
+#: templates/portfolio/show.html:3
 #, python-format
 msgid "Портфолио — %(name)s"
 msgstr "Портфолио — %(name)s"
 
+#: templates/portfolio/show.html:5
 msgid "Портфолио преподавателя"
 msgstr "Портфолиои омӯзгор"
 
+#: templates/portfolio/show.html:8
 msgid "Добавить запись"
 msgstr "Илова кардани сабт"
 
+#: templates/portfolio/show.html:11
 #, python-format
 msgid "всего записей, подтверждено %(n)s"
 msgstr "ҳамагӣ сабт, тасдиқшуда %(n)s"
 
+#: templates/portfolio/show.html:12
 msgid "статей Scopus / WoS (показатель 3.1 Стратегии)"
 msgstr "мақолаҳои Scopus / WoS (нишондиҳандаи 3.1-и Стратегия)"
 
+#: templates/portfolio/show.html:13
 msgid "сертифицированное обучение (2.2)"
 msgstr "таълими сертификатсияшуда (2.2)"
 
+#: templates/portfolio/show.html:14
 msgid "стажировки и мобильность (2.3)"
 msgstr "таҷрибаомӯзӣ ва мобилнокӣ (2.3)"
 
+#: templates/portfolio/show.html:16
 msgid "В сводке учитываются только подтверждённые записи."
 msgstr "Дар ҷамъбаст танҳо сабтҳои тасдиқшуда ба ҳисоб гирифта мешаванд."
 
+#: templates/portfolio/show.html:24
 #, python-format
 msgid "%(h)s ч"
 msgstr "%(h)s соат"
 
+#: templates/portfolio/show.html:26
 msgid "Подтверждающий файл"
 msgstr "Файли тасдиқкунанда"
 
+#: templates/portfolio/show.html:27
 #, python-format
 msgid "Комментарий проверяющего: %(c)s"
 msgstr "Шарҳи санҷанда: %(c)s"
 
+#: templates/portfolio/show.html:32
 msgid "На проверку"
 msgstr "Ба санҷиш"
 
+#: templates/portfolio/show.html:44
 msgid "Записей пока нет."
 msgstr "Сабтҳо ҳоло нестанд."
 
+#: templates/portfolio/show.html:44
 msgid ""
 "Добавьте образование, повышение квалификации, публикации, стажировки — всё, "
 "что подтверждает вашу работу."
@@ -4022,132 +5237,173 @@ msgstr ""
 "Таҳсилот, такмили ихтисос, нашрияҳо, таҷрибаомӯзиҳо — ҳар чизе, ки кори "
 "шуморо тасдиқ мекунад, илова кунед."
 
+#: templates/processes/detail.html:4 templates/processes/index.html:2
+#: templates/processes/risks.html:4 templates/settings.html:9
 msgid "Процессы СМК"
 msgstr "Равандҳои НИС"
 
+#: templates/processes/detail.html:5
 msgid "ключевой"
 msgstr "калидӣ"
 
+#: templates/processes/detail.html:6
 msgid "Входит в процесс"
 msgstr "Ба раванд дохил мешавад"
 
+#: templates/processes/detail.html:7
 msgid "Назначить проверку процесса"
 msgstr "Таъин кардани санҷиши раванд"
 
+#: templates/processes/detail.html:8
 msgid "Изменить паспорт"
 msgstr "Тағйир додани шиноснома"
 
+#: templates/processes/detail.html:9
 msgid "В паспорте не хватает:"
 msgstr "Дар шиноснома намерасад:"
 
+#: templates/processes/detail.html:12
 msgid "Цель"
 msgstr "Ҳадаф"
 
+#: templates/processes/detail.html:13 templates/processes/index.html:22
 msgid "Владелец"
 msgstr "Соҳиб"
 
+#: templates/processes/detail.html:14
 msgid "Поставщики"
 msgstr "Таъминкунандагон"
 
+#: templates/processes/detail.html:15
 msgid "Входы"
 msgstr "Воридот"
 
+#: templates/processes/detail.html:16
 msgid "Выходы"
 msgstr "Содирот"
 
+#: templates/processes/detail.html:17
 msgid "Потребители"
 msgstr "Истеъмолкунандагон"
 
+#: templates/processes/detail.html:19
 msgid "Документы"
 msgstr "Ҳуҷҷатҳо"
 
+#: templates/processes/detail.html:20
 msgid "Механизм улучшения"
 msgstr "Механизми беҳтаркунӣ"
 
+#: templates/processes/detail.html:21
 msgid "Цифровая система"
 msgstr "Низоми рақамӣ"
 
+#: templates/processes/detail.html:24
 msgid "Подпроцессы"
 msgstr "Зерравандҳо"
 
+#: templates/processes/detail.html:25
 msgid "инструмента нет"
 msgstr "восита нест"
 
+#: templates/processes/detail.html:26 templates/processes/index.html:22
 msgid "Инструменты оценки"
 msgstr "Воситаҳои арзёбӣ"
 
+#: templates/processes/detail.html:27
 msgid "заполняет:"
 msgstr "пур мекунад:"
 
+#: templates/processes/detail.html:28
 msgid ""
-"Инструмент не выбран — выполнение процесса пока нечем измерить. Выберите его"
-" в паспорте."
+"Инструмент не выбран — выполнение процесса пока нечем измерить. Выберите его "
+"в паспорте."
 msgstr ""
 "Восита интихоб нашудааст — иҷрои равандро ҳоло чен кардан мумкин нест. Онро "
 "дар шиноснома интихоб кунед."
 
+#: templates/processes/detail.html:30
 msgid "Пороги (слабый / средний / высокий)"
 msgstr "Ҳадди меъёр (паст / миёна / баланд)"
 
+#: templates/processes/detail.html:30
 msgid "По университету"
 msgstr "Аз рӯи донишгоҳ"
 
+#: templates/processes/detail.html:30
 msgid "Кафедры по последним проверкам"
 msgstr "Кафедраҳо аз рӯи санҷишҳои охирин"
 
+#: templates/processes/detail.html:34
 #, python-format
 msgid "ниже нормы: %(b)s из %(u)s"
 msgstr "аз меъёр паст: %(b)s аз %(u)s"
 
+#: templates/processes/detail.html:35
 msgid "Показатели не выбраны. Их выбирают в паспорте из справочника норм."
 msgstr ""
 "Нишондиҳандаҳо интихоб нашудаанд. Онҳоро дар шиноснома аз маълумотномаи "
 "меъёрҳо интихоб мекунанд."
 
+#: templates/processes/detail.html:37
 msgid "Риски"
 msgstr "Хатарҳо"
 
+#: templates/processes/detail.html:37
 msgid "+ Риск"
 msgstr "+ Хатар"
 
+#: templates/processes/detail.html:38
 msgid "Риск"
 msgstr "Хатар"
 
+#: templates/processes/detail.html:38
 msgid "Вероятность × последствия"
 msgstr "Эҳтимолият × оқибатҳо"
 
+#: templates/processes/detail.html:38
 msgid "Меры"
 msgstr "Чораҳо"
 
+#: templates/processes/detail.html:38
 msgid "Ответственный, срок"
 msgstr "Масъул, мӯҳлат"
 
+#: templates/processes/detail.html:39
 msgid "снят"
 msgstr "бартараф шуд"
 
+#: templates/processes/detail.html:42
 msgid "Риски не записаны."
 msgstr "Хатарҳо сабт нашудаанд."
 
+#: templates/processes/detail.html:44
 msgid "Пункты стандартов"
 msgstr "Бандҳои стандартҳо"
 
+#: templates/processes/detail.html:45
 msgid "Не связано с пунктами стандартов."
 msgstr "Бо бандҳои стандартҳо алоқаманд нест."
 
+#: templates/processes/index.html:4
 msgid "Реестр процессов СМК"
 msgstr "Феҳристи равандҳои НИС"
 
+#: templates/processes/index.html:5 templates/processes/risks.html:2
+#: templates/processes/risks.html:5
 msgid "Карта рисков"
 msgstr "Харитаи хатарҳо"
 
+#: templates/processes/index.html:5
 msgid "+ Процесс"
 msgstr "+ Раванд"
 
+#: templates/processes/index.html:6
 msgid ""
 "Каждый процесс с паспортом: цель, владелец, входы и выходы, показатели, "
 "риски, механизм улучшения, пункты стандартов (ISO 9001, п. 4.4) и "
-"инструменты оценки. Карты факультета и кафедры — типовые: одинаковы для всех"
-" факультетов и кафедр. Центр и владелец процесса правят паспорт сами."
+"инструменты оценки. Карты факультета и кафедры — типовые: одинаковы для всех "
+"факультетов и кафедр. Центр и владелец процесса правят паспорт сами."
 msgstr ""
 "Ҳар раванд бо шиноснома: ҳадаф, соҳиб, воридот ва содирот, нишондиҳандаҳо, "
 "хатарҳо, механизми беҳтаркунӣ, бандҳои стандартҳо (ISO 9001, б. 4.4) ва "
@@ -4155,12 +5411,15 @@ msgstr ""
 "ҳамаи факултетҳо ва кафедраҳо якхела. Марказ ва соҳиби раванд шиносномаро "
 "худашон ислоҳ мекунанд."
 
+#: templates/processes/index.html:7
 msgid "Уровень"
 msgstr "Сатҳ"
 
+#: templates/processes/index.html:9
 msgid "ключевых процессов"
 msgstr "равандҳои калидӣ"
 
+#: templates/processes/index.html:10
 msgid ""
 "Стратегия 4.3: доля ключевых процессов с полным паспортом (владелец, "
 "показатели, риски, мониторинг, улучшение)"
@@ -4168,57 +5427,74 @@ msgstr ""
 "Стратегия 4.3: ҳиссаи равандҳои калидӣ бо шиносномаи пурра (соҳиб, "
 "нишондиҳандаҳо, хатарҳо, мониторинг, беҳтаркунӣ)"
 
+#: templates/processes/index.html:11
 msgid "Стратегия 4.2: доля ключевых процессов в цифровой системе"
 msgstr "Стратегия 4.2: ҳиссаи равандҳои калидӣ дар низоми рақамӣ"
 
+#: templates/processes/index.html:13
 msgid "Записать 4.2 и 4.3 в мониторинг Стратегии за этот год"
 msgstr "4.2 ва 4.3-ро ба мониторинги Стратегия барои ҳамин сол сабт кардан"
 
+#: templates/processes/index.html:15
 msgid "процессов"
 msgstr "равандҳо"
 
+#: templates/processes/index.html:16
 msgid "подпроцессов"
 msgstr "зерравандҳо"
 
+#: templates/processes/index.html:18
 msgid "Назначить комплексную проверку по этой карте"
 msgstr "Таъин кардани санҷиши комплексӣ аз рӯи ин харита"
 
+#: templates/processes/index.html:19
 msgid ""
 "— в назначении будут заранее отмечены инструменты всех процессов уровня."
 msgstr ""
 "— дар таъинот воситаҳои ҳамаи равандҳои сатҳ пешакӣ қайд карда мешаванд."
 
+#: templates/processes/index.html:20
 msgid "Процессы без инструмента оценки:"
 msgstr "Равандҳо бе воситаи арзёбӣ:"
 
+#: templates/processes/index.html:20
 msgid "Их выполнение пока нечем измерить."
 msgstr "Иҷрои онҳоро ҳоло чен кардан мумкин нест."
 
+#: templates/processes/index.html:22
 msgid "Процесс"
 msgstr "Раванд"
 
+#: templates/processes/index.html:22
 msgid "Открытые риски"
 msgstr "Хатарҳои кушода"
 
+#: templates/processes/index.html:22
 msgid "Паспорт"
 msgstr "Шиноснома"
 
+#: templates/processes/index.html:24
 msgid "не ключевой"
 msgstr "калидӣ нест"
 
+#: templates/processes/index.html:28
 #, python-format
 msgid "высоких: %(n)s"
 msgstr "баланд: %(n)s"
 
+#: templates/processes/index.html:29
 msgid "подпроцесс"
 msgstr "зерраванд"
 
+#: templates/processes/index.html:29
 msgid "не хватает:"
 msgstr "намерасад:"
 
+#: templates/processes/index.html:29
 msgid "полный"
 msgstr "пурра"
 
+#: templates/processes/risks.html:6
 #, python-format
 msgid ""
 "Открытые риски всех процессов: %(total)s. По вертикали — вероятность, по "
@@ -4229,15 +5505,19 @@ msgstr ""
 "оқибатҳо (1–5). Ҳудуди «миёна» ва «баланд» дар «Танзимот» муқаррар карда "
 "мешаванд."
 
+#: templates/processes/risks.html:7
 msgid "Вероятность"
 msgstr "Эҳтимолият"
 
+#: templates/processes/risks.html:10
 msgid "Самые серьёзные риски"
 msgstr "Ҷиддитарин хатарҳо"
 
+#: templates/processes/risks.html:11
 msgid "Рисков нет."
 msgstr "Хатар нест."
 
+#: templates/settings.html:5
 msgid ""
 "Здесь Центр сам меняет правила программы — без программиста. Каждое "
 "изменение записывается в журнал."
@@ -4245,35 +5525,43 @@ msgstr ""
 "Дар ин ҷо Марказ қоидаҳои барномаро худаш тағйир медиҳад — бе барномасоз. "
 "Ҳар тағйирот ба дафтар сабт мешавад."
 
+#: templates/settings.html:6
 msgid "Справочники"
 msgstr "Маълумотномаҳо"
 
+#: templates/settings.html:8
 msgid "Проблемы качества и группы"
 msgstr "Мушкилоти сифат ва гурӯҳҳо"
 
+#: templates/settings.html:10
 msgid "Нормы и пороги"
 msgstr "Меъёрҳо ва ҳадди меъёр"
 
+#: templates/settings.html:11
 msgid "Инструменты и анкеты"
 msgstr "Воситаҳо ва пурсишномаҳо"
 
+#: templates/settings.html:13
 msgid "Пользователи и роли"
 msgstr "Корбарон ва нақшҳо"
 
+#: templates/settings.html:20
 msgid ""
-"Ориентиры для анализа тестов взяты из литературы по медицинскому образованию"
-" и в ТГМУ пока не утверждены — их стоит утвердить на методическом совете."
+"Ориентиры для анализа тестов взяты из литературы по медицинскому образованию "
+"и в ТГМУ пока не утверждены — их стоит утвердить на методическом совете."
 msgstr ""
 "Нишонаҳои таҳлили тестҳо аз адабиёти таҳсилоти тиббӣ гирифта шудаанд ва дар "
-"ДДТТ ҳоло тасдиқ нашудаанд — онҳоро дар шӯрои методӣ тасдиқ кардан лозим "
-"аст."
+"ДДТТ ҳоло тасдиқ нашудаанд — онҳоро дар шӯрои методӣ тасдиқ кардан лозим аст."
 
+#: templates/setup_missing.html:3
 msgid "Настройка не завершена"
 msgstr "Танзим анҷом наёфтааст"
 
+#: templates/setup_missing.html:5
 msgid "«Канон»: настройка на Vercel не завершена"
 msgstr "«Қонун»: танзим дар Vercel анҷом наёфтааст"
 
+#: templates/setup_missing.html:6
 msgid ""
 "Сайт заработает, когда в проекте Vercel будет всё необходимое. Сейчас не "
 "хватает:"
@@ -4281,6 +5569,7 @@ msgstr ""
 "Сайт вақте кор мекунад, ки дар лоиҳаи Vercel ҳама чизи зарурӣ бошад. Ҳоло "
 "намерасад:"
 
+#: templates/setup_missing.html:8
 msgid ""
 "Базы данных. Vercel → проект → Storage → Neon → Connect к ЭТОМУ проекту, "
 "отметить все окружения (Production, Preview, Development)."
@@ -4288,12 +5577,16 @@ msgstr ""
 "Пойгоҳи додаҳо. Vercel → лоиҳа → Storage → Neon → Connect ба ҲАМИН лоиҳа, "
 "ҳамаи муҳитҳоро қайд кунед (Production, Preview, Development)."
 
+#: templates/setup_missing.html:9
 msgid "Похожие переменные, которые видит программа:"
 msgstr "Тағйирёбандаҳои монанд, ки барнома мебинад:"
 
+#: templates/setup_missing.html:10 templates/setup_missing.html:11
+#: templates/setup_missing.html:12
 msgid "Переменной"
 msgstr "Тағйирёбандаи"
 
+#: templates/setup_missing.html:10
 msgid ""
 "любая длинная случайная строка, 50+ символов. Settings → Environment "
 "Variables, все окружения."
@@ -4301,26 +5594,43 @@ msgstr ""
 "ҳар сатри дарози тасодуфӣ, 50+ аломат. Settings → Environment Variables, "
 "ҳамаи муҳитҳо."
 
+#: templates/setup_missing.html:11
 msgid "со значением"
 msgstr "бо қимати"
 
+#: templates/setup_missing.html:12
 msgid "пароль демо-входов, не короче 12 символов."
 msgstr "пароли воридшавиҳои намоишӣ, на кӯтоҳтар аз 12 аломат."
 
+#: templates/setup_missing.html:14
 msgid "После исправления: Deployments → у верхней сборки «⋯» → Redeploy."
 msgstr "Пас аз ислоҳ: Deployments → дар сохтани болоӣ «⋯» → Redeploy."
 
+#: templates/setup_missing.html:15
 msgid "Окружение Vercel:"
 msgstr "Муҳити Vercel:"
 
+#: templates/setup_missing.html:16
 msgid "Переменные с KANON в имени, которые видит сайт:"
 msgstr "Тағйирёбандаҳо бо KANON дар ном, ки сайт мебинад:"
 
+#~ msgid "Демо-версия «Канона»."
+#~ msgstr "Версияи намоишии «Қонун»."
+
 #~ msgid ""
-#~ "Нормы → инструменты → проверка кафедры → выводы проверки → план исправления → повторная проверка.\n"
+#~ "Данные вымышленные — не вводите настоящие сведения о сотрудниках и "
+#~ "студентах. Загруженные файлы не сохраняются надолго."
+#~ msgstr ""
+#~ "Маълумот сохта аст — маълумоти воқеии кормандон ва донишҷӯёнро ворид "
+#~ "накунед. Файлҳои боршуда дер нигоҳ дошта намешаванд."
+
+#~ msgid ""
+#~ "Нормы → инструменты → проверка кафедры → выводы проверки → план "
+#~ "исправления → повторная проверка.\n"
 #~ "Дальше появятся анонимное окно студентов и панели руководства."
 #~ msgstr ""
-#~ "Меъёрҳо → воситаҳо → санҷиши кафедра → хулосаҳои санҷиш → нақшаи ислоҳ → санҷиши такрорӣ.\n"
+#~ "Меъёрҳо → воситаҳо → санҷиши кафедра → хулосаҳои санҷиш → нақшаи ислоҳ → "
+#~ "санҷиши такрорӣ.\n"
 #~ "Минбаъд равзанаи беномии донишҷӯён ва лавҳаҳои роҳбарият пайдо мешаванд."
 
 #~ msgid "Проблема"

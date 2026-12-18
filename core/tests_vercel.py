@@ -64,8 +64,9 @@ class DemoSiteTests(TestCase):
             call_command("setup_demo", stdout=open(os.devnull, "w"))
 
     @override_settings(KANON_DEMO_SITE=True)
-    def test_demo_banner_on_every_page(self):
-        self.assertContains(self.client.get("/login/"), "Демо-версия «Канона».")
+    def test_no_demo_banner(self):
+        # Владелец попросил убрать плашку «Демо-версия» со страниц.
+        self.assertNotContains(self.client.get("/login/"), "Демо-версия «Канона».")
 
 
 class DatabaseUrlNamesTests(TestCase):
