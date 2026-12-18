@@ -105,3 +105,22 @@ class SetupMissingPageTests(TestCase):
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr[-500:])
         self.assertIn("Настройка не завершена", r.stdout)
+
+    def _build(self, **extra):
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("KANON_", "DATABASE_URL", "POSTGRES"))}
+        env.update(VERCEL="1", KANON_SECRET_KEY="k" * 60, KANON_DEMO_SITE="1",
+                   DATABASE_URL="postgresql://u:p@127.0.0.1:1/none?connect_timeout=3", **extra)
+        return subprocess.run([sys.executable, "vercel_build.py"], env=env, cwd=settings.BASE_DIR, capture_output=True, text=True)
+
+    def test_build_short_demo_password_is_listed_not_crash(self):
+        # Сборка на Vercel упала с кодом 1 после добавления переменных: короткий пароль ронял setup_demo в конце сборки.
+        r = self._build(KANON_DEMO_PASSWORD="short")
+        self.assertEqual(r.returncode, 0, r.stderr[-500:])
+        self.assertIn("KANON_DEMO_PASSWORD", r.stdout)
+        self.assertIn("12", r.stdout)
+
+    def test_build_failure_names_the_step(self):
+        # Когда сборка всё же падает, в журнале — понятная строка: на каком шаге и что сделать.
+        r = self._build(KANON_DEMO_PASSWORD="long-enough-password")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Сборка остановлена на шаге «migrate»", r.stdout)
