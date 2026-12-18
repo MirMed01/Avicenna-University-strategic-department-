@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n kanon %}
+{% block title %}{{ r.resident.full_name }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'residency:index' %}">{% translate "Ординатура (IMCA)" %}</a> › <a href="{% url 'residency:cycle' r.cycle.pk %}">{{ r.cycle.title }}</a> ›</p>
+<span class="kind">{% translate "Индивидуальный профиль компетентности (Ф-9)" %} · {% translate "экзаменационный билет" %}</span>
+<h1>{{ r.resident.full_name }}</h1>
+<p class="small muted">{{ r.resident.code }} · {{ r.resident.org_unit }} · {{ r.resident.specialty }} · {% blocktranslate with y=r.resident.year %}{{ y }}-й год{% endblocktranslate %} · {{ r.resident.get_direction_display }} · {% blocktranslate with t=r.data.ticket %}билет № {{ t }}{% endblocktranslate %} · {{ r.cycle.exam_date|date:"d.m.Y" }}</p>
+{% if not ev.b2 %}<div class="msg error">{% translate "Ключ этого билета не загружен — результат посчитать нельзя." %}</div>{% else %}
+{% if not set %}<div class="msg">{% translate "Уровень посчитан по предварительным ориентирам 50 / 70 / 85 %: стандарты для этого цикла ещё не установлены." %}</div>{% endif %}
+<div class="grid">
+  <div class="stat"><b>{{ ev.b2.total|num }} / {{ ev.b2.total_max|num }}</b><span>{% translate "баллов за билет" %}</span></div>
+  <div class="stat"><b>{{ ev.b2.primary|num }} %</b><span>{% translate "от максимума" %}{% if percentile is not None %} · {% blocktranslate %}выше, чем у {{ percentile }} % группы{% endblocktranslate %}{% endif %}</span></div>
+  <div class="stat"><b>{{ ev.final.level }}</b><span>{{ levels|get:ev.final.level }}{% if ev.b2.borderline %} · {% translate "пограничный" %}{% endif %}</span></div>
+</div>
+{% if ev.b2.capped %}<div class="msg error">{% translate "уровень ограничен уровнем 2 —" %} {% for c in ev.b2.capped %}{{ capped|get:c }}{% if not forloop.last %}; {% endif %}{% endfor %}.</div>{% endif %}
+<div class="card"><h2>{% translate "Безопасность пациента" %}</h2>
+<p>{% blocktranslate with v=ev.b2.safety|num %}Раздел V «Неотложные клинические состояния» — {{ v }} % (минимум {{ safety_min }} %).{% endblocktranslate %}
+{% translate "Критических ошибок" %}: {{ ev.b2.critical|num }} ({% blocktranslate %}допустимо не больше {{ max_critical }}{% endblocktranslate %}).</p>
+{% if r.data.topics %}<p class="small">{% translate "Темы критических ошибок" %}: {{ r.data.topics }}</p>{% endif %}
+<p class="small muted">{% translate "В билете нет отдельного субтеста безопасности, поэтому его роль выполняет раздел V — до решения Совета IMCA. Уровень 3–4 — только при разделе V не ниже минимума и допустимом числе критических ошибок (Положение п. 9.7)." %}</p></div>
+<div class="card"><h2>{% translate "Результаты по разделам билета" %}</h2><div class="tbl"><table><thead><tr><th>{% translate "Раздел" %}</th><th>{% translate "Баллы" %}</th><th>%</th></tr></thead><tbody>
+{% for k, label in parts.items %}{% with v=ev.b2.parts|get:k %}<tr><td>{{ label }}</td><td class="num">{{ ev.b2.points|get:k|num }} / {{ ev.b2.maxima|get:k|num }}</td><td class="num">{% if v < std.1 %}<span class="pill bad">{{ v|num }} · {% translate "ниже" %}</span>{% else %}{{ v|num }}{% endif %}</td></tr>{% endwith %}{% endfor %}
+</tbody></table></div></div>
+<div class="card"><h2>{% translate "Тестовые задания по разделам спецификации" %}</h2>
+<p class="small muted">{% blocktranslate with s=std.1|num %}Доля верных ответов SBA по разделу; «ниже» — ниже стандарта уровня 3 ({{ s }} %). В разделе билета всего 1–6 заданий: один ответ сильно меняет процент, поэтому это повод для разговора с куратором, а не вывод.{% endblocktranslate %}</p>
+<div class="tbl"><table><tbody>
+{% for k, label in sections.items %}{% with v=ev.sections|get:k %}<tr><td>{{ k }} — {{ label }}</td><td class="num">{% if v is None %}—{% else %}<meter min="0" max="100" value="{{ v }}"></meter> {% if v < std.1 %}<span class="pill bad">{{ v|num }} · {% translate "ниже" %}</span>{% else %}{{ v|num }}{% endif %}{% endif %}</td></tr>{% endwith %}{% endfor %}
+</tbody></table></div></div>
+<div class="card"><h2>{% translate "Выявленные дефициты" %}</h2>
+{% if ev.deficits %}<ol>{% for k, v in ev.deficits %}<li>{{ names|get:k }} — {{ v|num }} %</li>{% endfor %}</ol>
+{% else %}<p class="muted">{% translate "Ниже стандарта уровня 3 показателей нет (или они не загружены)." %}</p>{% endif %}</div>
+{% endif %}
+<div class="card"><div class="row between"><h2>{% translate "Рекомендации и план развития" %}</h2><a class="btn small ghost" href="{% url 'residency:plan' r.pk %}">{% translate "Изменить" %}</a></div>
+{% if r.plan %}<p>{{ r.plan|linebreaksbr }}</p>{% elif ev.final and ev.final.level <= 2 %}<div class="msg error">{% translate "Уровень 1–2: куратор составляет план развития (форма Ф-10) — конкретные темы, источники и срок повторной оценки." %}</div>{% else %}<p class="muted">{% translate "Не заполнено." %}</p>{% endif %}</div>
+{% if history %}<div class="card"><h2>{% translate "Другие циклы" %}</h2><ul>{% for h in history %}<li><a href="{% url 'residency:profile' h.pk %}">{{ h.cycle }}</a></li>{% endfor %}</ul></div>{% endif %}
+{% endblock %}

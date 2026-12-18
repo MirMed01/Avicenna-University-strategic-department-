@@ -103,3 +103,30 @@ def evaluate(data, std1, std2, sem1, sem2, s):
         deficits({**(data.get("stages") or {}), **(data.get("crit") or {})}, (std1[1] + std2[1]) / 2, limit=99)
     out["deficits"] = sorted(low, key=lambda kv: kv[1])[:5]
     return out
+
+
+TICKET_PARTS = ("sba", "cca", "kfq", "int", "urg")
+
+
+def ticket(data, items, maxima, standards, sem, s):
+    """Результат по экзаменационному билету (пилотная структура из пяти разделов). Итог — сумма баллов разделов
+    в % от максимума, как в ключах билетов; уровень — по стандартам цикла и правилу безопасности (Положение п. 9.7).
+    Субтест безопасности — раздел V «Неотложные клинические состояния» (до решения Совета IMCA).
+    items — [{"code", "key"}] по порядку заданий SBA; maxima — максимумы открытых разделов."""
+    answers = data.get("answers") or []
+    right = [1 if j < len(answers) and answers[j] == it["key"] else 0 for j, it in enumerate(items)]
+    got = {"sba": float(sum(right)), **{p: float(data["parts"][p]) for p in TICKET_PARTS[1:]}}
+    mx = {"sba": float(len(items)), **{p: float(maxima[p]) for p in TICKET_PARTS[1:]}}
+    total, total_max = sum(got.values()), sum(mx.values())
+    parts = {p: round(100 * got[p] / mx[p], 1) if mx[p] else None for p in TICKET_PARTS}
+    sections = {}
+    for code in dict.fromkeys(it["code"] for it in items):
+        idx = [j for j, it in enumerate(items) if it["code"] == code]
+        sections[code] = round(100 * sum(right[j] for j in idx) / len(idx), 1)
+    res = block(pct(total, total_max), standards, parts["urg"], float(s["imca_safety_min"]), data.get("critical"),
+                int(s["imca_max_critical"]), sem)
+    res.update({"parts": parts, "points": got, "maxima": mx, "total": total, "total_max": total_max,
+                "safety": parts["urg"], "critical": data.get("critical")})
+    low = deficits(sections, standards[1], limit=99) + deficits({p: v for p, v in parts.items()}, standards[1], limit=99)
+    return {"b1": None, "b2": res, "final": {"scaled": res["scaled"], "level": res["level"]},
+            "sections": sections, "deficits": sorted(low, key=lambda kv: kv[1])[:5]}

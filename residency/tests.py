@@ -70,7 +70,7 @@ from accounts.models import Role, RoleAssignment, User  # noqa: E402
 from core.models import AuditLog  # noqa: E402
 from org.models import OrgUnit  # noqa: E402
 from residency.importer import RESULT_COLUMNS  # noqa: E402
-from residency.models import Cycle, Resident, Result  # noqa: E402
+from residency.models import Cycle, Resident, Result, TicketKey  # noqa: E402
 
 
 def xlsx(rows):
@@ -180,7 +180,7 @@ class ResidencyViewTests(ResidencyBase):
         before = self.client.get(f"/residency/results/{res.pk}/").context["ev"]["b1"]
         self.assertEqual(before["level"], 2)  # 69,1 % < предварительного S2 = 70
         r = self.client.post(f"/residency/cycles/{self.cycle.pk}/edit/", {
-            "title": "Пилот", "exam_date": "2027-03-01", "b1_s1": "47", "b1_s2": "63", "b1_s3": "79",
+            "title": "Пилот", "kind": "platform", "exam_date": "2027-03-01", "b1_s1": "47", "b1_s2": "63", "b1_s3": "79",
             "b2_s1": "47", "b2_s2": "63", "b2_s3": "79", "sem1": "", "sem2": "", "note": ""})
         self.assertEqual(r.status_code, 302)
         after = self.client.get(f"/residency/results/{res.pk}/").context["ev"]["b1"]
@@ -258,3 +258,153 @@ class Block2SectionTests(ResidencyBase):
         self.assertEqual(len(therapy), 1)
         self.assertEqual(therapy[0]["sections"][0][1], 80.0)  # средний «Сердечно-сосудистые заболевания»
         self.assertContains(page, "Сердечно-сосудистые заболевания")
+
+
+def key_docx(title="Терапия (вымышленный пример) — билеты № 1–2", tickets=None, maxima=(30, 15, 15, 16), n=30):
+    """Вымышленный файл ключей той же структуры, что у комиссии: таблица разделов, спецификация, ключи SBA по билетам."""
+    import docx
+
+    tickets = tickets or {1: "A" * n, 2: "B" * n}
+    d = docx.Document()
+    for p in ("IMCA — Independent Medical Competence Assessment", "Ключи, эталонные ответы и критерии оценивания", title):
+        d.add_paragraph(p)
+    rows = [("Раздел", "Заданий", "За 1", "Макс."), ("SBA", str(n), "1", str(n)),
+            ("Клинические ситуационные задачи", "3", "10", str(maxima[0])), ("KFQ", "3", "5", str(maxima[1])),
+            ("Интерпретация диагностических данных", "3", "5", str(maxima[2])),
+            ("Неотложные клинические состояния", "2", "8", str(maxima[3]))]
+    t = d.add_table(rows=0, cols=4)
+    for r in rows:
+        cells = t.add_row().cells
+        for c, v in zip(cells, r):
+            c.text = v
+    t = d.add_table(rows=0, cols=2)
+    for r in (("Код", "Содержательное направление"), ("КАР", "Кардиология"), ("ДЫХ", "Органы дыхания")):
+        cells = t.add_row().cells
+        cells[0].text, cells[1].text = r
+    for num, letters in tickets.items():
+        d.add_paragraph(f"БИЛЕТ № {num}. Ключи и эталоны")
+        t = d.add_table(rows=1, cols=5)
+        for c, v in zip(t.rows[0].cells, ("№ билета", "№ банка", "Тема / сложность", "Ответ", "Текст")):
+            c.text = v
+        for i, a in enumerate(letters, start=1):
+            cells = t.add_row().cells
+            for c, v in zip(cells, (str(i), str(100 + i), ("КАР" if i <= n // 2 else "ДЫХ") + " / Б", a, "—")):
+                c.text = v
+    buf = BytesIO()
+    d.save(buf)
+    return SimpleUploadedFile("keys.docx", buf.getvalue())
+
+
+TICKET_HEAD = ["code", "ticket"] + [str(i) for i in range(1, 31)] + ["cca", "kfq", "int", "urg", "critical", "topics"]
+
+
+def answers(code, ticket=1, right=24, cca=24, kfq=12, intp=12, urg=12, critical=0):
+    letter = "A" if ticket == 1 else "B"
+    return [code, ticket] + [letter] * right + ["C"] * (30 - right) + [cca, kfq, intp, urg, critical, ""]
+
+
+class TicketCalculationTests(TestCase):
+    ITEMS = [{"code": "КАР" if i < 15 else "ДЫХ", "key": "A"} for i in range(30)]
+    MAXIMA = {"cca": 30, "kfq": 18, "int": 18, "urg": 16}
+
+    def test_example_from_keys_80_of_112(self):
+        # Ключи билетов, разд. 1: 80 баллов из 112 = 71,43 % → группа 3 (если безопасность в порядке).
+        data = {"answers": ["A"] * 24 + ["B"] * 6, "parts": {"cca": 22, "kfq": 12, "int": 10, "urg": 12}, "critical": 0}
+        ev = imca.ticket(data, self.ITEMS, self.MAXIMA, (50, 70, 85), None, S)
+        self.assertEqual(ev["b2"]["total"], 80)
+        self.assertAlmostEqual(ev["b2"]["primary"], 71.4, places=1)
+        self.assertEqual(ev["final"]["level"], 3)
+        self.assertEqual(ev["sections"], {"КАР": 100.0, "ДЫХ": 60.0})
+        self.assertIn(("ДЫХ", 60.0), ev["deficits"])
+
+    def test_safety_section_v_caps_level(self):
+        data = {"answers": ["A"] * 30, "parts": {"cca": 30, "kfq": 18, "int": 18, "urg": 8}, "critical": 0}
+        ev = imca.ticket(data, self.ITEMS, self.MAXIMA, (50, 70, 85), None, S)
+        self.assertEqual((ev["b2"]["safety"], ev["final"]["level"], ev["b2"]["capped"]), (50.0, 2, ["safety"]))
+        data["parts"]["urg"], data["critical"] = 16, 3
+        self.assertEqual(imca.ticket(data, self.ITEMS, self.MAXIMA, (50, 70, 85), None, S)["b2"]["capped"], ["critical"])
+        data["critical"] = None  # критические ошибки не внесены — проверить нельзя
+        self.assertEqual(imca.ticket(data, self.ITEMS, self.MAXIMA, (50, 70, 85), None, S)["b2"]["capped"], ["no_safety_data"])
+
+
+class TicketCycleTests(ResidencyBase):
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        cls.tc = Cycle.objects.create(title="Билеты", exam_date=date(2027, 4, 1), kind=Cycle.Kind.TICKET)
+
+    def post(self, path, f, user=None):
+        self.client.force_login(user or self.director)
+        return self.client.post(f"/residency/cycles/{self.tc.pk}/{path}/", {"file": f})
+
+    def load(self, rows):
+        self.assertEqual(self.post("keys", key_docx()).status_code, 302)
+        return self.post("upload", xlsx(rows))
+
+    def test_keys_parsed_and_logged(self):
+        r = self.post("keys", key_docx())
+        self.assertEqual(r.status_code, 302)
+        k = TicketKey.objects.get(cycle=self.tc, direction="therapy", number=1)
+        self.assertEqual((len(k.items), k.items[0], k.maxima), (30, {"bank": 101, "code": "КАР", "level": "Б", "key": "A"},
+                                                                {"cca": 30.0, "kfq": 15.0, "int": 15.0, "urg": 16.0}))
+        self.assertEqual(TicketKey.objects.filter(cycle=self.tc).count(), 2)
+        self.assertTrue(AuditLog.objects.filter(description__contains="ключи билетов (therapy, № 1, 2)").exists())
+
+    def test_bad_key_file_rejected(self):
+        r = self.post("keys", key_docx(title="Без направления"))
+        self.assertIn("направление", " ".join(r.context["form"].errors["file"]))
+        r = self.post("keys", key_docx(tickets={1: "A" * 29 + "Z"}))
+        self.assertIn("A–E", " ".join(r.context["form"].errors["file"]))
+        self.assertFalse(TicketKey.objects.exists())
+
+    def test_answers_profile_and_group_report(self):
+        rows = [TICKET_HEAD] + [answers(f"T{i}", ticket=1 + i % 2) for i in range(6)]
+        r = self.load(rows)
+        self.assertEqual(r.status_code, 302, getattr(r, "context", None) and r.context["form"].errors)
+        res = Result.objects.get(cycle=self.tc, resident__code="T0")
+        page = self.client.get(f"/residency/results/{res.pk}/")
+        ev = page.context["ev"]
+        # 24 + 24 + 12 + 12 + 12 = 84 из 30 + 30 + 15 + 15 + 16 = 106 → 79,2 %; раздел V 12/16 = 75 % → уровень 3.
+        self.assertEqual((ev["b2"]["total"], ev["b2"]["total_max"], ev["final"]["level"]), (84, 106, 3))
+        self.assertAlmostEqual(ev["b2"]["primary"], 79.2, places=1)
+        self.assertContains(page, "Кардиология")
+        cycle = self.client.get(f"/residency/cycles/{self.tc.pk}/")
+        self.assertEqual(cycle.context["total"]["levels"], [0, 0, 6, 0])
+        self.assertEqual(dict(cycle.context["by_dir"][0]["sections"]), {"Кардиология": 100.0, "Органы дыхания": 60.0})
+
+    def test_bad_answers_rejected_whole(self):
+        rows = [TICKET_HEAD, answers("T0"), answers("T1", ticket=7), answers("T2", urg=17),
+                answers("T3")[:2] + ["Q"] + answers("T3")[3:]]
+        r = self.load(rows)
+        errors = " ".join(r.context["form"].errors["file"])
+        for part in ("Строка 3", "ключ этого билета", "Строка 4", "urg", "Строка 5", "задание 1"):
+            self.assertIn(part, errors)
+        self.assertFalse(Result.objects.filter(cycle=self.tc).exists())
+
+    def test_items_analysis_for_centre_only(self):
+        rows = [TICKET_HEAD] + [answers(f"T{i}", ticket=1, right=10 + 3 * i) for i in range(6)]
+        self.load(rows)
+        page = self.client.get(f"/residency/cycles/{self.tc.pk}/items/")
+        t = page.context["tables"][0]
+        self.assertEqual((t["n"], len(t["items"]), t["items"][0]["bank"]), (6, 30, 101))
+        self.assertEqual(t["items"][0]["p"], 1.0)
+        self.assertIn("easy", t["items"][0]["flags"])
+        self.assertContains(page, "меньше 30")  # мало ответов — предупреждение
+        self.client.force_login(self.head1)
+        self.assertEqual(self.client.get(f"/residency/cycles/{self.tc.pk}/items/").status_code, 403)
+
+    def test_kind_locked_after_results(self):
+        self.load([TICKET_HEAD, answers("T0")])
+        self.client.force_login(self.director)
+        r = self.client.post(f"/residency/cycles/{self.tc.pk}/edit/", {"title": "Билеты", "kind": "platform",
+                                                                        "exam_date": "2027-04-01"})
+        self.assertIn("kind", r.context["form"].errors)
+
+    def test_answers_template(self):
+        self.post("keys", key_docx())
+        r = self.client.get(f"/residency/cycles/{self.tc.pk}/answers-template.xlsx")
+        from openpyxl import load_workbook
+
+        ws = load_workbook(BytesIO(r.content)).worksheets[0]
+        self.assertEqual([c.value for c in ws[1]][:3] + [c.value for c in ws[1]][-6:],
+                         ["code", "ticket", "1", "cca", "kfq", "int", "urg", "critical", "topics"])

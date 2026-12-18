@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n kanon %}
+{% block title %}{% translate "Анализ заданий" %} — {{ c.title }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'residency:index' %}">{% translate "Ординатура (IMCA)" %}</a> › <a href="{% url 'residency:cycle' c.pk %}">{{ c.title }}</a> ›</p>
+<span class="kind">{% translate "Только для Центра: на странице видны ключи" %}</span>
+<h1>{% translate "Анализ тестовых заданий по билетам" %}</h1>
+<p class="small muted">{% blocktranslate with pmin=s.exam_p_min pmax=s.exam_p_max dmin=s.exam_disc_min dist=s.exam_distractor_min %}Для каждого задания SBA: трудность (доля верных), различающая способность (связь с остальными заданиями билета), доли выбора вариантов. Пороги из «Настроек»: трудность от {{ pmin }} до {{ pmax }}, различающая способность не ниже {{ dmin }}, неверный вариант «не работает», если его выбрали меньше {{ dist }} %. Задания с замечаниями — кандидаты на исправление или замену в банке.{% endblocktranslate %}</p>
+{% for t in tables %}<div class="card"><h2>{{ t.key }}</h2>
+{% if not t.d %}<p class="muted">{% blocktranslate with n=t.n %}Ответов по этому билету: {{ n }}. Для анализа нужно хотя бы два.{% endblocktranslate %}</p>{% else %}
+<div class="grid">
+  <div class="stat"><b>{{ t.n }}</b><span>{% translate "ординаторов" %}</span></div>
+  <div class="stat"><b>{{ t.d.mean_pct }} %</b><span>{% translate "средний результат SBA" %}</span></div>
+  <div class="stat"><b>{% if t.d.alpha is None %}—{% else %}{{ t.d.alpha }}{% endif %}</b><span>{% blocktranslate %}надёжность SBA (KR-20), нужно не ниже {{ alpha_min }}{% endblocktranslate %}</span></div>
+  <div class="stat"><b>{{ t.review }}</b><span>{% translate "заданий с замечаниями" %}</span></div>
+</div>
+{% if t.n < s.exam_min_students %}<div class="msg">{% blocktranslate with n=t.n m=s.exam_min_students %}По билету {{ n }} ответов — меньше {{ m }}. Показатели заданий на малой группе неустойчивы: это сигнал для экспертов, а не приговор заданию.{% endblocktranslate %}</div>{% endif %}
+<div class="tbl"><table><thead><tr><th>№</th><th>{% translate "Банк, раздел" %}</th><th>{% translate "Трудность" %}</th><th>{% translate "Различающая способность" %}</th><th>{% translate "Варианты (% выбравших)" %}</th><th>{% translate "Замечания" %}</th></tr></thead><tbody>
+{% for it in t.items %}<tr><td class="num">{{ it.label }}</td><td class="small">{{ it.bank }} · {{ it.code }}{% if it.level %} / {{ it.level }}{% endif %}</td><td class="num">{{ it.p }}</td><td class="num">{% if it.r is None %}—{% else %}{{ it.r }}{% endif %}</td>
+<td class="small">{% for o, share in it.options %}{% if o == it.key %}<b>{{ o }}: {{ share }}</b>{% else %}{{ o }}: {{ share }}{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</td>
+<td>{% for f in it.flags %}{% if f == "negative" %}<span class="pill bad">{% translate "проверьте ключ" %}</span>{% elif f == "weak" %}<span class="pill warn">{% translate "слабо различает" %}</span>{% elif f == "hard" %}<span class="pill warn">{% translate "слишком трудное" %}</span>{% elif f == "easy" %}<span class="pill warn">{% translate "слишком лёгкое" %}</span>{% elif f == "no_variance" %}<span class="pill">{% translate "нет разброса" %}</span>{% elif f == "distractor" %}<span class="pill warn">{% translate "не работают:" %} {{ it.dead|join:", " }}</span>{% endif %} {% empty %}<span class="pill ok">{% translate "в порядке" %}</span>{% endfor %}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}</div>
+{% empty %}<div class="msg">{% translate "Ключи билетов ещё не загружены." %}</div>{% endfor %}
+{% endblock %}

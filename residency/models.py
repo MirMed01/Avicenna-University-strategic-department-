@@ -45,7 +45,14 @@ class Cycle(models.Model):
     """Цикл оценивания. Стандарты Ангоффа (S1–S3, % первичного балла) вносятся после работы панели;
     пока они пусты, действуют предварительные ориентиры из «Настроек» (Положение п. 9.1)."""
 
+    class Kind(models.TextChoices):
+        PLATFORM = "platform", _("Платформа тестирования: два блока, веса по Положению")
+        TICKET = "ticket", _("Экзаменационные билеты: пять разделов, сумма баллов")
+
     title = models.CharField(_("название цикла"), max_length=255)
+    kind = models.CharField(_("формат экзамена"), max_length=10, choices=Kind.choices, default=Kind.PLATFORM,
+                            help_text=_("Билеты: ключи загружаются из файла ключей (.docx), ответы ординаторов — из Excel. "
+                                        "Формат нельзя менять, когда результаты уже загружены."))
     exam_date = models.DateField(_("день экзамена (Д)"))
     b1_s1 = _std(_("Блок I: стандарт S1 (граница уровней 1–2), %"))
     b1_s2 = _std(_("Блок I: стандарт S2 (граница уровней 2–3), %"))
@@ -91,3 +98,26 @@ class Result(models.Model):
 
     def __str__(self):
         return f"{self.resident} — {self.cycle}"
+
+
+class TicketKey(models.Model):
+    """Ключ одного билета: только буквы верных ответов SBA, коды разделов и максимумы — без текста заданий.
+    Конфиденциально: видит только Центр (страница анализа заданий)."""
+
+    cycle = models.ForeignKey(Cycle, on_delete=models.CASCADE, related_name="keys")
+    direction = models.CharField(_("направление"), max_length=20, choices=Resident.Direction.choices)
+    number = models.PositiveSmallIntegerField(_("номер билета"))
+    items = models.JSONField(default=list)  # [{"bank": 47, "code": "НСТ", "level": "Б", "key": "D"}, …] — по порядку в билете
+    maxima = models.JSONField(default=dict)  # {"cca": 30, "kfq": 18, "int": 18, "urg": 16}
+    codes = models.JSONField(default=dict)  # {"НСТ": "Неотложные состояния", …} — спецификация (blueprint)
+    source = models.CharField(_("файл"), max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["direction", "number"]
+        unique_together = [("cycle", "direction", "number")]
+        verbose_name = _("ключ билета")
+        verbose_name_plural = _("ключи билетов")
+
+    def __str__(self):
+        return f"{self.get_direction_display()}, № {self.number}"

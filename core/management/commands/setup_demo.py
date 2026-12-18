@@ -104,6 +104,54 @@ class Command(BaseCommand):
                     res.data["sections"] = {k: round(min(100, max(0, srnd.gauss(skill * 100, 10))))
                                             for k in SECTIONS[r.direction]}
                     res.save(update_fields=["data"])
+        self.demo_tickets()
+
+    def demo_tickets(self):
+        """Цикл в формате экзаменационных билетов: вымышленные ключи (только буквы и коды разделов) и ответы,
+        чтобы были видны профиль по билету и анализ заданий. Настоящие ключи комиссии в демо не попадают."""
+        import random
+        from datetime import date
+
+        from residency.models import Cycle, Resident, Result, TicketKey
+
+        cycle, created = Cycle.objects.get_or_create(title="Билеты IMCA, пилот (демо)", defaults={
+            "kind": Cycle.Kind.TICKET, "exam_date": date(2027, 5, 20),
+            "note": "Демо: ключи и ответы вымышленные; разделы спецификации — условные."})
+        if not created:
+            return
+        specs = {"therapy": ({"КАР": "Сердечно-сосудистые заболевания", "ДЫХ": "Органы дыхания", "ГАС": "Органы пищеварения",
+                              "НЕФ": "Почки", "ЭНД": "Эндокринология", "НСТ": "Неотложные состояния"},
+                             {"cca": 30, "kfq": 18, "int": 18, "urg": 16}),
+                 "surgery": ({"ОЖ": "Острый живот", "ЖП": "Желчные пути и поджелудочная железа", "ТРА": "Травма",
+                              "ИНФ": "Хирургическая инфекция", "НСТ": "Неотложные состояния"},
+                             {"cca": 30, "kfq": 18, "int": 18, "urg": 16})}
+        rnd = random.Random(42)
+        keys = {}
+        for direction, (codes, maxima) in specs.items():
+            order = [c for c in codes for _ in range(6)][:30]
+            for number in (1,):  # один билет на направление: иначе на билет приходится 3–4 ответа
+                items = [{"bank": rnd.randint(1, 60), "code": order[j], "level": "СР" if j % 4 == 3 else "Б",
+                          "key": rnd.choice("ABCD")} for j in range(30)]
+                keys[(direction, number)] = TicketKey.objects.create(
+                    cycle=cycle, direction=direction, number=number, items=items, maxima=maxima, codes=codes,
+                    source="демо")
+        for i, r in enumerate(Resident.objects.filter(code__startswith="DEMO-R", direction__in=specs).order_by("code")):
+            k = keys[(r.direction, 1)]
+            skill = rnd.uniform(0.45, 0.92)
+            answers = []
+            for j, it in enumerate(k.items):
+                if j == 7:  # «ошибка в ключе»: сильные выбирают другой вариант — анализ должен это показать
+                    answers.append(it["key"] if skill < 0.6 else "ABCD"[("ABCD".index(it["key"]) + 1) % 4])
+                elif rnd.random() < skill * (0.8 if it["level"] == "СР" else 1.05):
+                    answers.append(it["key"])
+                else:
+                    wrong = [x for x in "ABCD" if x != it["key"]]
+                    answers.append(rnd.choices(wrong, weights=[6, 3, 1])[0])  # третий неверный вариант выбирают редко
+            parts = {p: round(min(m, max(0, rnd.gauss(skill * m, m * 0.1)))) for p, m in k.maxima.items()}
+            Result.objects.create(cycle=cycle, resident=r, data={
+                "ticket": k.number, "answers": answers, "parts": parts,
+                "critical": rnd.choice([0, 0, 1, 3]) if skill < 0.65 else 0,
+                "topics": "неотложные состояния" if skill < 0.6 else ""})
 
     # Демо-пороги: только для показа, только если порог ещё не задан, с явной пометкой.
     DEMO_THRESHOLDS = {"ГО-1": (40, 50, 60), "ГО-2": (90, 95, 100), "ГО-3": (85, 90, 95), "ГО-4": (40, 50, 60),

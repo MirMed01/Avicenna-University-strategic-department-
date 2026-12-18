@@ -8,6 +8,7 @@ from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy as _l
 
@@ -17,10 +18,12 @@ from accounts.permissions import VIEW_ALL, can_manage, has_role, unit_in_scope, 
 from core.models import log
 from org.models import OrgUnit
 
-from . import importer, report
-from .forms import CycleForm, PlanForm, ResidentForm, UploadForm
-from .labels import ALL, CAPPED, COMPONENTS, CRIT, DIRS, LEVELS, SECTIONS, STAGES
-from .models import Cycle, Resident, Result
+from core import config
+
+from . import importer, keys, report
+from .forms import CycleForm, KeyUploadForm, PlanForm, ResidentForm, UploadForm
+from .labels import ALL, CAPPED, COMPONENTS, CRIT, DIRS, LEVELS, SECTIONS, STAGES, TICKET_PARTS
+from .models import Cycle, Resident, Result, TicketKey
 
 HEAD = (Role.HEAD,)
 INDICATOR_GROUPS = [(_l("Блок I — направления"), DIRS), (_l("Этапы клинического процесса (оба блока)"), STAGES),
@@ -112,7 +115,8 @@ def _upload_page(request, title, hint, template_url, handle):
                     form.add_error("file", _("…и ещё ошибок: %(n)s.") % {"n": len(done) - 30})
             else:
                 return done
-    return render(request, "form.html", {"form": form, "title": title, "hint": hint, "template_url": template_url})
+    href = template_url if template_url.startswith("/") else reverse(template_url)
+    return render(request, "form.html", {"form": form, "title": title, "hint": hint, "template_url": href})
 
 
 @manager_required
@@ -169,9 +173,13 @@ def results_upload(request, pk):
     cycle = get_object_or_404(Cycle, pk=pk)
     known = dict(Resident.objects.values_list("code", "pk"))
     directions = dict(Resident.objects.values_list("code", "direction"))
+    ticket = cycle.kind == Cycle.Kind.TICKET
 
     def handle(ws):
-        rows, errors = importer.parse_results(ws, directions, SECTIONS)
+        if ticket:
+            rows, errors = importer.parse_answers(ws, directions, {(k.direction, k.number): k for k in cycle.keys.all()})
+        else:
+            rows, errors = importer.parse_results(ws, directions, SECTIONS)
         if errors:
             return errors
         with transaction.atomic():
@@ -180,10 +188,90 @@ def results_upload(request, pk):
             log(request.user, "update", cycle, f"Цикл IMCA «{cycle}»: загружены результаты ({len(rows)})")
         return redirect("residency:cycle", cycle.pk)
 
+    if ticket:
+        if not cycle.keys.exists():
+            return redirect("residency:keys_upload", cycle.pk)
+        return _upload_page(request, _("Загрузить ответы по билетам: %(c)s") % {"c": cycle},
+                            _("Строка 1 — коды столбцов: code, ticket (номер билета), 1…30 (буква ответа SBA, пусто — нет ответа), "
+                              "cca, kfq, int, urg (баллы открытых разделов по рубрикам), critical (число критических ошибок), topics. "
+                              "Дальше — по строке на ординатора. Повторная загрузка заменяет результаты."),
+                            reverse("residency:answers_template", args=[cycle.pk]), handle)
     return _upload_page(request, _("Загрузить результаты: %(c)s") % {"c": cycle},
                         _("Выгрузка с платформы тестирования: строка 1 — коды столбцов, строка 2 — «Максимум» (максимальные баллы "
                           "с учётом исключённых заданий), дальше — по строке на ординатора. Повторная загрузка заменяет результаты."),
                         "residency:results_template", handle)
+
+
+@manager_required
+def keys_upload(request, pk):
+    """Файл ключей билетов (.docx): сохраняются только буквы ответов SBA, коды разделов и максимумы."""
+    cycle = get_object_or_404(Cycle, pk=pk, kind=Cycle.Kind.TICKET)
+    form = KeyUploadForm(request.POST or None, request.FILES or None)
+    if form.is_valid():
+        f = form.cleaned_data["file"]
+        try:
+            parsed = keys.parse(f)
+        except keys.KeyFileError as e:
+            form.add_error("file", str(e))
+        else:
+            with transaction.atomic():
+                for number, items in sorted(parsed["tickets"].items()):
+                    TicketKey.objects.update_or_create(
+                        cycle=cycle, direction=parsed["direction"], number=number,
+                        defaults={"items": items, "maxima": parsed["maxima"], "codes": parsed["codes"], "source": f.name[:255]})
+                log(request.user, "update", cycle, f"Цикл IMCA «{cycle}»: ключи билетов ({parsed['direction']}, "
+                    f"№ {', '.join(str(n) for n in sorted(parsed['tickets']))}) из файла {f.name}")
+            return redirect("residency:cycle", cycle.pk)
+    return render(request, "form.html", {"form": form, "title": _("Загрузить ключи билетов: %(c)s") % {"c": cycle},
+                                         "back": reverse("residency:cycle", args=[cycle.pk]),
+                                         "hint": _("Файл «Ключи, эталонные ответы и критерии оценивания» по одному направлению. "
+                                                   "Программа берёт из него только буквы ответов SBA, коды разделов и максимумы; "
+                                                   "тексты заданий и эталоны не сохраняются. Повторная загрузка заменяет ключи тех же билетов.")})
+
+
+@manager_required
+def answers_template(request, pk):
+    cycle = get_object_or_404(Cycle, pk=pk, kind=Cycle.Kind.TICKET)
+    n = max([len(k.items) for k in cycle.keys.all()] or [30])
+    head = ["code", "ticket"] + [str(i) for i in range(1, n + 1)] + importer.TICKET_OPEN + ["critical", "topics"]
+    example = ["R-0001", 1] + list("ABCD" * n)[:n] + [8, 12, 14, 12, 0, ""]
+    meaning = [[_("Столбец"), _("Что в нём")], ["code", _("код ординатора (как в списке ординаторов)")],
+               ["ticket", _("номер билета")], ["1…%s" % n, _("буква ответа на задание SBA; пусто — нет ответа")]]
+    meaning += [[c, _("%(l)s — набранный балл по рубрикам") % {"l": TICKET_PARTS[c]}] for c in importer.TICKET_OPEN]
+    meaning += [["critical", _("число критических ошибок (после экспертной проверки)")],
+                ["topics", _("темы критических ошибок (без текста заданий)")]]
+    for k in cycle.keys.all():
+        meaning.append([str(k), ", ".join(f"{p}: {v:g}" for p, v in k.maxima.items())])
+    return _xlsx([head, example], "imca-ticket-answers.xlsx", sheets=[(_("Пояснения"), meaning)])
+
+
+@manager_required
+def items(request, pk):
+    """Анализ заданий SBA по каждому билету: трудность, различающая способность, неверные варианты, надёжность.
+    Только Центр: на странице видны ключи."""
+    from exams.analysis import analyse, flags
+
+    cycle = get_object_or_404(Cycle, pk=pk, kind=Cycle.Kind.TICKET)
+    s = config.get_many("exam_")
+    results = list(Result.objects.filter(cycle=cycle).select_related("resident"))
+    tables = []
+    for k in cycle.keys.all():
+        rows = [r.data.get("answers") or [] for r in results
+                if r.resident.direction == k.direction and r.data.get("ticket") == k.number]
+        entry = {"key": k, "n": len(rows), "d": None, "items": []}
+        if len(rows) >= 2:
+            key = [it["key"] for it in k.items]
+            choices = [(a + [""] * len(key))[:len(key)] for a in rows]
+            matrix = [[1 if c == key[j] else 0 for j, c in enumerate(row)] for row in choices]
+            labels = [str(j + 1) for j in range(len(key))]
+            d = analyse(labels, matrix, choices, key)
+            for it, src in zip(d["items"], k.items):
+                it.update({"bank": src["bank"], "code": src["code"], "level": src["level"]})
+                it["flags"] = flags(it, s)
+            entry.update(d=d, items=d["items"], review=sum(1 for it in d["items"] if it["flags"]))
+        tables.append(entry)
+    return render(request, "residency/items.html", {"c": cycle, "tables": tables, "s": s,
+                                                    "alpha_min": s["exam_alpha_final"]})
 
 
 @manager_required
@@ -219,16 +307,18 @@ def cycle(request, pk):
     results = Result.objects.filter(cycle=c, resident__in=scope).select_related("resident__org_unit")
     rows, (std1, set1, std2, set2) = report.evaluate(c, results, s)
     min_n = int(s["imca_min_group"])
-    by_unit, hidden_u = report.groups(rows, lambda r: r.resident.org_unit.name, min_n, _("Прочие кафедры (малые группы)"))
-    by_dir, hidden_d = report.groups(rows, lambda r: r.resident.get_direction_display(), min_n, _("Прочие направления"))
+    names = report.section_names(c)
+    by_unit, hidden_u = report.groups(rows, lambda r: r.resident.org_unit.name, min_n, _("Прочие кафедры (малые группы)"), names)
+    by_dir, hidden_d = report.groups(rows, lambda r: r.resident.get_direction_display(), min_n, _("Прочие направления"), names)
     personal = set(_people(request.user).values_list("pk", flat=True))
     weights = sum(int(s[f"imca_w_{k}"]) for k in COMPONENTS)
     return render(request, "residency/cycle.html", {
         "c": c, "rows": [(r, ev) for r, ev in rows if r.resident_id in personal], "n": len(rows),
-        "total": report.overall(rows) if len(rows) >= min_n else None, "min_n": min_n,
+        "total": report.overall(rows, names) if len(rows) >= min_n else None, "min_n": min_n,
+        "ticket": c.kind == Cycle.Kind.TICKET, "keys": c.keys.all() if can_manage(request.user) else [],
         "by_unit": by_unit, "by_dir": by_dir, "hidden": max(hidden_u, hidden_d),
         "std1": std1, "std2": std2, "set1": set1, "set2": set2, "weights_ok": weights == 100, "weights": weights,
-        "indicator_groups": INDICATOR_GROUPS, "levels": LEVELS, "can_manage": can_manage(request.user)})
+        "indicator_groups": INDICATOR_GROUPS, "levels": LEVELS, "parts": TICKET_PARTS, "can_manage": can_manage(request.user)})
 
 
 def _result_for(request, pk):
@@ -243,12 +333,19 @@ def profile(request, pk):
     r = _result_for(request, pk)
     s = report.settings()
     [(_r, ev)], (std1, set1, std2, set2) = report.evaluate(r.cycle, [r], s)
-    peers = Result.objects.filter(cycle=r.cycle, resident__direction=r.resident.direction, resident__year=r.resident.year)
+    peers = Result.objects.filter(cycle=r.cycle, resident__direction=r.resident.direction,
+                                  resident__year=r.resident.year).select_related("resident")
     finals = [e["final"]["scaled"] for _x, e in report.evaluate(r.cycle, peers, s)[0] if e["final"]]
     percentile = None
     if ev["final"] and len(finals) >= int(s["imca_min_group"]):
         percentile = round(100 * sum(1 for f in finals if f < ev["final"]["scaled"]) / len(finals))
     history = Result.objects.filter(resident=r.resident).exclude(pk=r.pk).select_related("cycle")
+    if r.cycle.kind == Cycle.Kind.TICKET:
+        own = report.section_names(r.cycle).get(r.resident.direction, {})
+        return render(request, "residency/profile_ticket.html", {
+            "r": r, "ev": ev, "std": std2, "set": set2, "levels": LEVELS, "capped": CAPPED, "parts": TICKET_PARTS,
+            "sections": own, "names": {**TICKET_PARTS, **own}, "percentile": percentile,
+            "safety_min": s["imca_safety_min"], "max_critical": int(s["imca_max_critical"]), "history": history})
     own = SECTIONS[r.resident.direction]
     mid = (std1[1] + std2[1]) / 2
     rows = [(INDICATOR_GROUPS[0][0], DIRS, r.data.get("dirs") or {}, std1[1]),

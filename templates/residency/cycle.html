@@ -3,12 +3,16 @@
 {% block content %}
 <p class="small"><a href="{% url 'residency:index' %}">{% translate "Ординатура (IMCA)" %}</a> ›</p>
 <div class="row between"><div><span class="kind">{% translate "Цикл IMCA" %} · {{ c.exam_date|date:"d.m.Y" }}</span><h1>{{ c.title }}</h1></div>
-{% if can_manage %}<div class="row"><a class="btn ghost" href="{% url 'residency:cycle_edit' c.pk %}">{% translate "Стандарты и параметры" %}</a><a class="btn" href="{% url 'residency:results_upload' c.pk %}">{% translate "Загрузить результаты" %}</a></div>{% endif %}</div>
-<p class="small">{% translate "Стандарты, % первичного балла (S1 / S2 / S3):" %}
+{% if can_manage %}<div class="row"><a class="btn ghost" href="{% url 'residency:cycle_edit' c.pk %}">{% translate "Стандарты и параметры" %}</a>{% if ticket %}<a class="btn ghost" href="{% url 'residency:keys_upload' c.pk %}">{% translate "Ключи билетов" %}</a>{% if keys %}<a class="btn ghost" href="{% url 'residency:items' c.pk %}">{% translate "Анализ заданий" %}</a><a class="btn" href="{% url 'residency:results_upload' c.pk %}">{% translate "Загрузить ответы" %}</a>{% endif %}{% else %}<a class="btn" href="{% url 'residency:results_upload' c.pk %}">{% translate "Загрузить результаты" %}</a>{% endif %}</div>{% endif %}</div>
+{% if ticket %}<p class="small">{% translate "Экзаменационные билеты: итог — сумма баллов пяти разделов в % от максимума; субтест безопасности — раздел V «Неотложные клинические состояния»." %}
+{% translate "Стандарты, % (S1 / S2 / S3):" %} {{ std2.0|num }} / {{ std2.1|num }} / {{ std2.2|num }}{% if set2 %} <span class="pill ok">{% translate "панель" %}</span>{% else %} <span class="pill warn">{% translate "предварительно" %}</span>{% endif %}.</p>
+{% if can_manage %}<div class="card"><h2>{% translate "Загруженные ключи" %}</h2>{% if keys %}<ul class="small">{% for k in keys %}<li>{{ k }}: {% blocktranslate count n=k.items|length %}{{ n }} задание SBA{% plural %}{{ n }} заданий SBA{% endblocktranslate %} · {{ k.source }}</li>{% endfor %}</ul>
+{% else %}<p class="muted">{% translate "Ключей нет. Загрузите файл ключей по каждому направлению (.docx) — затем станут доступны образец листа ответов и загрузка ответов." %}</p>{% endif %}</div>{% endif %}
+{% else %}<p class="small">{% translate "Стандарты, % первичного балла (S1 / S2 / S3):" %}
 {% translate "Блок I" %} — {{ std1.0|num }} / {{ std1.1|num }} / {{ std1.2|num }}{% if set1 %} <span class="pill ok">{% translate "панель" %}</span>{% else %} <span class="pill warn">{% translate "предварительно" %}</span>{% endif %};
 {% translate "Блок II" %} — {{ std2.0|num }} / {{ std2.1|num }} / {{ std2.2|num }}{% if set2 %} <span class="pill ok">{% translate "панель" %}</span>{% else %} <span class="pill warn">{% translate "предварительно" %}</span>{% endif %}.
-{% if c.sem1 is None or c.sem2 is None %}{% translate "Стандартная ошибка измерения не внесена — пограничные результаты не отмечаются." %}{% endif %}</p>
-{% if not weights_ok %}<div class="msg error">{% blocktranslate %}Веса инструментов в «Настройках» в сумме дают {{ weights }}, а не 100. Программа делит на сумму, но проверьте настройки.{% endblocktranslate %}</div>{% endif %}
+{% if c.sem1 is None or c.sem2 is None %}{% translate "Стандартная ошибка измерения не внесена — пограничные результаты не отмечаются." %}{% endif %}</p>{% endif %}
+{% if not weights_ok and not ticket %}<div class="msg error">{% blocktranslate %}Веса инструментов в «Настройках» в сумме дают {{ weights }}, а не 100. Программа делит на сумму, но проверьте настройки.{% endblocktranslate %}</div>{% endif %}
 {% if total %}
 <div class="grid">
   <div class="stat"><b>{{ n }}</b><span>{% translate "ординаторов с результатами" %}</span></div>
@@ -16,17 +20,20 @@
   <div class="stat"><b>{{ total.levels.0 }} · {{ total.levels.1 }} · {{ total.levels.2 }} · {{ total.levels.3 }}</b><span>{% translate "уровни 1 · 2 · 3 · 4 (итог)" %}</span></div>
   <div class="stat"><b>{{ total.with_critical }}</b><span>{% translate "допустили критическую ошибку" %}</span></div>
 </div>
+{% if ticket %}<div class="card"><h2>{% translate "Средние по разделам билета, %" %}</h2><div class="tbl"><table><tbody>
+{% for k, label in parts.items %}{% with v=total.parts|get:k %}<tr><td>{{ label }}</td><td class="num">{% if v is None %}—{% elif v < std2.1 %}<span class="pill bad">{{ v }}</span>{% else %}{{ v }}{% endif %}</td></tr>{% endwith %}{% endfor %}
+</tbody></table></div></div>{% else %}
 <div class="card"><h2>{% translate "Средние по показателям" %}</h2>
 <p class="small muted">{% blocktranslate with s=std1.1|num %}Ниже стандарта уровня 3 ({{ s }} %) — типичный дефицит: тема для разбора на кафедрах и для пересмотра программы.{% endblocktranslate %}</p>
 <div class="tbl"><table><tbody>
 {% for title, group in indicator_groups %}<tr><th colspan="2">{{ title }}</th></tr>
 {% for k, label in group.items %}{% with v=total.indicators|get:k %}<tr><td>{{ label }}</td><td class="num">{% if v is None %}—{% elif v < std1.1 %}<span class="pill bad">{{ v }}</span>{% else %}{{ v }}{% endif %}</td></tr>{% endwith %}{% endfor %}{% endfor %}
-</tbody></table></div></div>
+</tbody></table></div></div>{% endif %}
 <h2>{% translate "По кафедрам" %}</h2>
 {% translate "Кафедра" as head %}{% include "residency/_group_table.html" with groups=by_unit head=head %}
 <h2>{% translate "По направлениям Блока II" %}</h2>
 {% translate "Направление" as head %}{% include "residency/_group_table.html" with groups=by_dir head=head %}
-{% for g in by_dir %}{% if g.sections %}<div class="card"><h2>{% blocktranslate with d=g.title %}Блок II — разделы: {{ d }}{% endblocktranslate %}</h2>
+{% for g in by_dir %}{% if g.sections %}<div class="card"><h2>{% if ticket %}{% blocktranslate with d=g.title %}Тестовые задания по разделам: {{ d }}{% endblocktranslate %}{% else %}{% blocktranslate with d=g.title %}Блок II — разделы: {{ d }}{% endblocktranslate %}{% endif %}</h2>
 <p class="small muted">{% blocktranslate with s=std2.1|num %}Средний процент по разделу; ниже стандарта уровня 3 Блока II ({{ s }} %) — тема для разбора на кафедрах направления.{% endblocktranslate %}</p>
 <div class="tbl"><table><thead><tr><th>{% translate "Раздел" %}</th><th>{% translate "Средний, %" %}</th></tr></thead><tbody>
 {% for label, v in g.sections %}<tr><td>{{ label }}</td><td class="num">{% if v is None %}—{% elif v < std2.1 %}<span class="pill bad">{{ v }}</span>{% else %}{{ v }}{% endif %}</td></tr>{% endfor %}
@@ -36,11 +43,11 @@
 {% else %}<div class="msg">{% translate "Результаты ещё не загружены." %}</div>{% endif %}
 {% if rows %}<h2>{% translate "Индивидуальные результаты" %}</h2>
 <p class="small muted">{% translate "Видны только Центру и заведующему кафедрой ординатора (Положение п. 10.3)." %}</p>
-<div class="tbl"><table><thead><tr><th>{% translate "Ординатор" %}</th><th>{% translate "Кафедра" %}</th><th>{% translate "Блок I" %}</th><th>{% translate "Блок II" %}</th><th>{% translate "Итог" %}</th><th>{% translate "Уровень" %}</th><th>{% translate "Критические ошибки" %}</th></tr></thead><tbody>
+<div class="tbl"><table><thead><tr><th>{% translate "Ординатор" %}</th><th>{% translate "Кафедра" %}</th>{% if ticket %}<th>{% translate "Билет" %}</th><th>{% translate "Баллы" %}</th><th>%</th>{% else %}<th>{% translate "Блок I" %}</th><th>{% translate "Блок II" %}</th><th>{% translate "Итог" %}</th>{% endif %}<th>{% translate "Уровень" %}</th><th>{% translate "Критические ошибки" %}</th></tr></thead><tbody>
 {% for r, ev in rows %}<tr><td><a href="{% url 'residency:profile' r.pk %}">{{ r.resident.full_name }}</a><div class="small muted">{{ r.resident.code }} · {{ r.resident.get_direction_display }}</div></td><td>{{ r.resident.org_unit }}</td>
-<td class="num">{{ ev.b1.scaled|num }}{% if ev.b1.capped %} <span class="pill warn">≤2</span>{% endif %}</td><td class="num">{{ ev.b2.scaled|num }}{% if ev.b2.capped %} <span class="pill warn">≤2</span>{% endif %}</td>
-<td class="num">{{ ev.final.scaled|num }}</td><td>{% if ev.final %}<span class="pill {% if ev.final.level == 1 %}bad{% elif ev.final.level == 2 %}warn{% else %}ok{% endif %}">{{ levels|get:ev.final.level }}</span>{% else %}—{% endif %}</td>
-<td class="num">{{ r.data.b1.critical|num }} / {{ r.data.b2.critical|num }}</td></tr>{% endfor %}
+{% if ticket %}<td class="num">{{ r.data.ticket }}</td><td class="num">{{ ev.b2.total|num }} / {{ ev.b2.total_max|num }}</td><td class="num">{{ ev.b2.primary|num }}{% if ev.b2.capped %} <span class="pill warn">≤2</span>{% endif %}</td>{% else %}<td class="num">{{ ev.b1.scaled|num }}{% if ev.b1.capped %} <span class="pill warn">≤2</span>{% endif %}</td><td class="num">{{ ev.b2.scaled|num }}{% if ev.b2.capped %} <span class="pill warn">≤2</span>{% endif %}</td>
+<td class="num">{{ ev.final.scaled|num }}</td>{% endif %}<td>{% if ev.final %}<span class="pill {% if ev.final.level == 1 %}bad{% elif ev.final.level == 2 %}warn{% else %}ok{% endif %}">{{ levels|get:ev.final.level }}</span>{% else %}—{% endif %}</td>
+<td class="num">{% if ticket %}{{ r.data.critical|num }}{% else %}{{ r.data.b1.critical|num }} / {{ r.data.b2.critical|num }}{% endif %}</td></tr>{% endfor %}
 </tbody></table></div>{% endif %}
 {% if c.note %}<p class="small muted">{{ c.note }}</p>{% endif %}
 {% endblock %}

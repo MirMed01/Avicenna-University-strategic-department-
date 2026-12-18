@@ -169,3 +169,85 @@ def parse_residents(ws, departments, directions):
         out.append({"code": code, "full_name": name[:255], "org_unit": unit, "specialty": get("specialty")[:255] or "—",
                     "year": int(year), "direction": direction, "curator": get("curator")[:255]})
     return out, errors
+
+
+TICKET_OPEN = ["cca", "kfq", "int", "urg"]
+
+
+def parse_answers(ws, directions, keys):
+    """Лист ответов по билетам: code, ticket, 1…N (буквы SBA), cca, kfq, int, urg (баллы), critical, topics.
+    directions — {код ординатора: направление}; keys — {(направление, номер билета): TicketKey}.
+    Возвращает [(код, data)], [ошибки] — как parse_results: файл принимается только целиком."""
+    rows = _rows_wide(ws)
+    if len(rows) < 2:
+        return [], [_("В файле нет строк с ответами: нужны заголовок и хотя бы один ординатор.")]
+    head = [str(h if h is not None else "").strip().lower() for h in rows[0]]
+    head = [h[:-2] if h.endswith(".0") else h for h in head]  # Excel хранит «1» как 1.0
+    missing = [c for c in ["code", "ticket"] + TICKET_OPEN if c not in head]
+    if missing:
+        return [], [_("Нет столбцов: %(c)s. Скачайте образец файла на странице цикла.") % {"c": ", ".join(missing)}]
+    col = {h: i for i, h in enumerate(head) if h}
+    errors, out, seen = [], [], set()
+    for n, row in enumerate(rows[1:], start=2):
+        if not row or all(v in (None, "") for v in row):
+            continue
+
+        def cell(c):
+            i = col.get(c)
+            return row[i] if i is not None and i < len(row) else None
+
+        code = str(cell("code") or "").strip()
+        if not code:
+            errors.append(_("Строка %(n)s: нет кода ординатора.") % {"n": n})
+            continue
+        if code in seen:
+            errors.append(_("Строка %(n)s: код %(c)s повторяется.") % {"n": n, "c": code})
+            continue
+        seen.add(code)
+        if code not in directions:
+            errors.append(_("Строка %(n)s: ординатора с кодом %(c)s нет в списке ординаторов.") % {"n": n, "c": code})
+            continue
+        try:
+            ticket = _num(cell("ticket"))
+            key = keys.get((directions[code], int(ticket))) if ticket is not None and ticket == int(ticket) else None
+            if key is None:
+                raise BadCell(_("ключ этого билета для направления ординатора не загружен"))
+            answers = []
+            for i in range(1, len(key.items) + 1):
+                a = str(cell(str(i)) or "").strip().upper().translate(str.maketrans("АВСДЕ", "ABCDE"))
+                if a not in ("", "A", "B", "C", "D", "E"):
+                    raise BadCell(_("задание %(i)s: нужна одна буква A–E или пусто") % {"i": i})
+                answers.append(a)
+            parts = {}
+            for c in TICKET_OPEN:
+                v = _num(cell(c))
+                mx = float(key.maxima[c])
+                if v is None or not 0 <= v <= mx:
+                    raise BadCell(_("столбец %(c)s: нужен балл от 0 до %(m)s") % {"c": c, "m": f"{mx:g}"})
+                parts[c] = v
+            crit = _num(cell("critical"))
+            if crit is not None and (crit < 0 or crit != int(crit)):
+                raise BadCell(_("столбец critical: нужно целое число не меньше 0"))
+        except ValueError as e:
+            msg = str(e) if isinstance(e, BadCell) else _("в ячейке не число")
+            errors.append(_("Строка %(n)s (%(c)s): %(e)s.") % {"n": n, "c": code, "e": msg})
+            continue
+        out.append((code, {"ticket": int(ticket), "answers": answers, "parts": parts,
+                           "critical": None if crit is None else int(crit),
+                           "topics": str(cell("topics") or "").strip()[:1000]}))
+    return out, errors
+
+
+def _rows_wide(ws):
+    """Как _rows, но шире: в листе ответов до 100 заданий SBA и столбцы разделов."""
+    rows = []
+    for row in ws.iter_rows(values_only=True, max_col=120):
+        row = list(row)
+        while row and row[-1] in (None, ""):
+            row.pop()
+        if len(rows) > MAX_ROWS + 1:
+            raise ValueError(_("Слишком большой файл: не больше 3000 строк."))
+        rows.append(row)
+    while rows and not rows[-1]:
+        rows.pop()
+    return rows
