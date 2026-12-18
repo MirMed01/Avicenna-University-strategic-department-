@@ -5,6 +5,7 @@ from . import exam_views, views
 app_name = "residency"
 urlpatterns = [
     path("", views.index, name="index"),
+    path("program/", views.program, name="program"),
     path("residents/", views.residents, name="residents"),
     path("residents/new/", views.resident_form, name="resident_new"),
     path("residents/<int:pk>/edit/", views.resident_form, name="resident_edit"),

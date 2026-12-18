@@ -7,6 +7,7 @@
 <p class="muted">{% translate "Экзамен проходит на платформе тестирования. Центр загружает сюда выгрузку баллов — программа считает уровни по Положению IMCA (веса инструментов, стандарты, правило безопасности) и строит индивидуальные профили и групповые отчёты по кафедрам и направлениям. Задания и ключи здесь не хранятся." %}</p>
 <div class="grid"><div class="stat"><b>{{ people }}</b><span>{% translate "ординаторов в списке (обучаются)" %}</span></div>
 <div class="stat"><b>{{ cycles|length }}</b><span>{% translate "циклов оценки" %}</span></div></div>
+<p><a class="btn" href="{% url 'residency:program' %}">{% translate "Отчёт по программе ординатуры" %}</a> <span class="small muted">{% translate "независимая оценка качества подготовки: разделы, динамика, безопасность, надёжность теста" %}</span></p>
 <div class="tbl"><table><thead><tr><th>{% translate "Цикл" %}</th><th>{% translate "День экзамена" %}</th><th>{% translate "Результатов" %}</th><th>{% translate "Стандарты" %}</th></tr></thead><tbody>
 {% for c in cycles %}<tr><td><a href="{% url 'residency:cycle' c.pk %}">{{ c.title }}</a></td><td>{{ c.exam_date|date:"d.m.Y" }}</td><td class="num">{{ c.results.count }}</td>
 <td>{% if c.b1_s1 is not None and c.b2_s1 is not None %}<span class="pill ok">{% translate "установлены панелью" %}</span>{% else %}<span class="pill warn">{% translate "предварительные ориентиры" %}</span>{% endif %}</td></tr>

@@ -20,7 +20,7 @@ from org.models import OrgUnit
 
 from core import config
 
-from . import importer, keys, report
+from . import importer, keys, program as program_report, report
 from .forms import CycleForm, KeyUploadForm, PlanForm, ResidentForm, UploadForm
 from .labels import ALL, CAPPED, COMPONENTS, CRIT, DIRS, LEVELS, SECTIONS, STAGES, TICKET_PARTS
 from .models import Cycle, Resident, Result, TicketKey
@@ -251,27 +251,10 @@ def answers_template(request, pk):
 def items(request, pk):
     """Анализ заданий SBA по каждому билету: трудность, различающая способность, неверные варианты, надёжность.
     Только Центр: на странице видны ключи."""
-    from exams.analysis import analyse, flags
-
     cycle = get_object_or_404(Cycle, pk=pk, kind=Cycle.Kind.TICKET)
     s = config.get_many("exam_")
     results = list(Result.objects.filter(cycle=cycle).select_related("resident"))
-    tables = []
-    for k in cycle.keys.all():
-        rows = [r.data.get("answers") or [] for r in results
-                if r.resident.direction == k.direction and r.data.get("ticket") == k.number]
-        entry = {"key": k, "n": len(rows), "d": None, "items": []}
-        if len(rows) >= 2:
-            key = [it["key"] for it in k.items]
-            choices = [(a + [""] * len(key))[:len(key)] for a in rows]
-            matrix = [[1 if c == key[j] else 0 for j, c in enumerate(row)] for row in choices]
-            labels = [str(j + 1) for j in range(len(key))]
-            d = analyse(labels, matrix, choices, key)
-            for it, src in zip(d["items"], k.items):
-                it.update({"bank": src["bank"], "code": src["code"], "level": src["level"], "source": src.get("source", "")})
-                it["flags"] = flags(it, s)
-            entry.update(d=d, items=d["items"], review=sum(1 for it in d["items"] if it["flags"]))
-        tables.append(entry)
+    tables = report.ticket_tables(cycle, results, s)
     return render(request, "residency/items.html", {"c": cycle, "tables": tables, "s": s,
                                                     "alpha_min": s["exam_alpha_final"]})
 
@@ -326,6 +309,37 @@ def cycle(request, pk):
         "std1": std1, "std2": std2, "set1": set1, "set2": set2, "weights_ok": weights == 100, "weights": weights,
         "indicator_groups": INDICATOR_GROUPS, "levels": LEVELS, "parts": TICKET_PARTS, "can_manage": can_manage(request.user),
         "examiner": has_role(request.user, Role.EXPERT, Role.EXTERNAL)})
+
+
+@login_required
+def program(request):
+    """Отчёт по программе ординатуры: независимая оценка качества подготовки — только группы."""
+    scope = _group_scope(request.user)
+    if scope is None:
+        raise PermissionDenied
+    s = report.settings()
+    data = program_report.build(scope, s, _("Прочие кафедры (малые группы)"), _("%(n)s-й год обучения"))
+    if request.GET.get("format") == "xlsx":
+        return _xlsx(_program_rows(data), "imca-program.xlsx")
+    exam = config.get_many("exam_")
+    data["reliability"] = program_report.reliability(exam)
+    return render(request, "residency/program.html", {**data, "parts": TICKET_PARTS, "safety_min": s["imca_safety_min"],
+                                                      "alpha_min": exam["exam_alpha_final"],
+                                                      "few": exam["exam_min_students"]})
+
+
+def _program_rows(data):
+    rows = [[_("Отчёт по программе ординатуры: независимая оценка IMCA")]]
+    for d in data["directions"]:
+        if not d["columns"]:
+            continue
+        rows += [[], [str(d["title"])], [_("Раздел программы")] + [str(col["cycle"]) for col in d["columns"]] + [_("Изменение")]]
+        rows.append([_("Ординаторов")] + [col["n"] for col in d["columns"]])
+        for r in d["sections"] + d["parts"]:
+            rows.append([r["title"]] + r["values"] + [r["delta"]])
+        rows.append([_("Ниже уровня 3, % ординаторов")] + [col["below3"] for col in d["columns"]])
+        rows.append([_("С критическими ошибками, % ординаторов")] + [col["critical_share"] for col in d["columns"]])
+    return rows
 
 
 def _result_for(request, pk):

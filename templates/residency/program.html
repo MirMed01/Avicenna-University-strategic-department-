@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load i18n kanon %}
+{% block title %}{% translate "Отчёт по программе ординатуры" %}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'residency:index' %}">{% translate "Ординатура (IMCA)" %}</a> ›</p>
+<div class="row between"><div><span class="kind">{% translate "Независимая оценка качества подготовки" %}</span><h1>{% translate "Отчёт по программе ординатуры" %}</h1></div>
+<a class="btn ghost" href="?format=xlsx">{% translate "Скачать Excel" %}</a></div>
+<p class="muted">{% translate "Оценивается программа, а не ординатор: насколько освоены разделы каждого направления, как они меняются от цикла к циклу, где слабее — по кафедрам и годам обучения, сколько опасных ошибок и можно ли доверять самому тесту. Личных результатов здесь нет." %}</p>
+<p class="small muted">{% blocktranslate %}Показываются только группы не меньше {{ min_n }} ординаторов (Положение п. 10.4). Для билетов освоение раздела считается по тестовым заданиям SBA этого раздела.{% endblocktranslate %}</p>
+{% if threshold is None %}<div class="msg">{% translate "Порог освоения раздела не задан в «Настройках» — разделы не отмечаются: проверить нельзя." %}</div>
+{% else %}<div class="card"><h2>{% blocktranslate with t=threshold|num %}Разделы ниже порога освоения ({{ t }} %) в последнем цикле{% endblocktranslate %}</h2>
+{% if low %}<ul>{% for d, title, v in low %}<li>{{ d }}: <b>{{ title }}</b> — <span class="pill bad">{{ v|num }} %</span></li>{% endfor %}</ul>
+<p class="small muted">{% translate "Это темы для разбора с кафедрами и для плана исправления программы." %}</p>
+{% else %}<p class="muted">{% translate "Разделов ниже порога нет." %}</p>{% endif %}</div>{% endif %}
+
+{% for d in directions %}<div class="card"><h2>{{ d.title }}</h2>
+{% if not d.columns %}<p class="muted">{% if d.small %}{% blocktranslate with n=d.small %}Групп нужного размера нет (циклов с малой группой: {{ n }}) — данные не раскрываются.{% endblocktranslate %}{% else %}{% translate "Результатов пока нет." %}{% endif %}</p>
+{% else %}
+<div class="tbl"><table><thead><tr><th>{% translate "Раздел программы" %}</th>{% for col in d.columns %}<th>{{ col.cycle.title }}<div class="small muted">{{ col.cycle.exam_date|date:"d.m.Y" }}</div></th>{% endfor %}<th>{% translate "Изменение" %}</th></tr></thead><tbody>
+<tr><td class="muted">{% translate "Ординаторов" %}</td>{% for col in d.columns %}<td class="num">{{ col.n }}</td>{% endfor %}<td></td></tr>
+{% for r in d.sections %}<tr><td>{{ r.title }}</td>{% for v in r.values %}<td class="num">{% if v is None %}—{% elif threshold is not None and v < threshold %}<span class="pill bad">{{ v|num }}</span>{% else %}{{ v|num }}{% endif %}</td>{% endfor %}
+<td class="num">{% if r.delta is None %}—{% elif r.delta > 0 %}<span class="pill ok">+{{ r.delta|num }}</span>{% elif r.delta < 0 %}<span class="pill warn">{{ r.delta|num }}</span>{% else %}0{% endif %}</td></tr>{% endfor %}
+{% if d.parts %}<tr><th colspan="{{ d.columns|length|add:2 }}">{% translate "Разделы билета, % от максимума" %}</th></tr>
+{% for r in d.parts %}<tr><td>{{ r.title }}</td>{% for v in r.values %}<td class="num">{% if v is None %}—{% elif threshold is not None and v < threshold %}<span class="pill bad">{{ v|num }}</span>{% else %}{{ v|num }}{% endif %}</td>{% endfor %}
+<td class="num">{% if r.delta is None %}—{% elif r.delta > 0 %}<span class="pill ok">+{{ r.delta|num }}</span>{% elif r.delta < 0 %}<span class="pill warn">{{ r.delta|num }}</span>{% else %}0{% endif %}</td></tr>{% endfor %}{% endif %}
+<tr><th colspan="{{ d.columns|length|add:2 }}">{% translate "Итог программы и безопасность" %}</th></tr>
+<tr><td>{% translate "Ниже уровня 3 («достаточный»), % ординаторов" %}</td>{% for col in d.columns %}<td class="num">{{ col.below3|num }}</td>{% endfor %}<td></td></tr>
+<tr><td>{% translate "С критическими ошибками, % ординаторов" %}</td>{% for col in d.columns %}<td class="num">{% if col.critical_share %}<span class="pill bad">{{ col.critical_share|num }}</span>{% else %}0{% endif %}</td>{% endfor %}<td></td></tr>
+<tr><td>{% blocktranslate with m=safety_min|num %}Безопасность (неотложные состояния), средний % — минимум {{ m }}{% endblocktranslate %}</td>{% for col in d.columns %}<td class="num">{% if col.safety is None %}—{% elif col.safety < safety_min %}<span class="pill bad">{{ col.safety|num }}</span>{% else %}{{ col.safety|num }}{% endif %}</td>{% endfor %}<td></td></tr>
+</tbody></table></div>
+{% with groups=d.units|add:d.years %}{% if groups %}<h3>{% translate "Последний цикл: кафедры и годы обучения" %}</h3>
+<div class="tbl"><table><thead><tr><th>{% translate "Раздел программы" %}</th>{% for g in groups %}<th>{{ g.title }}<div class="small muted">{% blocktranslate with n=g.n %}{{ n }} орд.{% endblocktranslate %}</div></th>{% endfor %}</tr></thead><tbody>
+{% for r in d.latest %}<tr><td>{{ r.title }}</td>{% for g in groups %}{% with v=g.sections|get:r.title %}<td class="num">{% if v is None %}—{% elif threshold is not None and v < threshold %}<span class="pill bad">{{ v|num }}</span>{% else %}{{ v|num }}{% endif %}</td>{% endwith %}{% endfor %}</tr>{% endfor %}
+<tr><td>{% translate "Итог, средний шкальный балл" %}</td>{% for g in groups %}<td class="num">{{ g.final|num }}</td>{% endfor %}</tr>
+</tbody></table></div>
+<p class="small muted">{% translate "Год обучения — по списку ординаторов." %}</p>{% endif %}{% endwith %}
+{% endif %}</div>{% endfor %}
+
+<div class="card"><h2>{% translate "Можно ли доверять тесту: надёжность по билетам" %}</h2>
+<p class="small muted">{% blocktranslate %}Надёжность тестовых заданий SBA (KR-20) по каждому билету — по всем ответам цикла. Для выводов о программе нужно не ниже {{ alpha_min }}; при числе ответов меньше {{ few }} показатель неустойчив.{% endblocktranslate %}</p>
+{% if reliability %}<div class="tbl"><table><thead><tr><th>{% translate "Цикл" %}</th><th>{% translate "Билет" %}</th><th>{% translate "Ответов" %}</th><th>{% translate "Надёжность" %}</th><th>{% translate "Заданий с замечаниями" %}</th></tr></thead><tbody>
+{% for x in reliability %}<tr><td>{{ x.cycle.title }}</td><td>{{ x.key }}</td><td class="num">{{ x.n }}{% if x.n < few %} <span class="pill warn">{% translate "мало ответов" %}</span>{% endif %}</td>
+<td class="num">{% if x.alpha is None %}—{% elif x.alpha < alpha_min %}<span class="pill bad">{{ x.alpha }}</span>{% else %}<span class="pill ok">{{ x.alpha }}</span>{% endif %}</td><td class="num">{{ x.review }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">{% translate "Циклов по билетам с ответами пока нет." %}</p>{% endif %}</div>
+{% endblock %}

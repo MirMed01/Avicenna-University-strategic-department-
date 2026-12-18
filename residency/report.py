@@ -88,3 +88,27 @@ def groups(rows, key, min_n, other_title, names=None):
 
 def overall(rows, names=None):
     return _summary("", rows, names)
+
+
+def ticket_tables(cycle, results, s):
+    """Анализ заданий SBA по каждому билету цикла (трудность, различающая способность, надёжность KR-20).
+    s — пороги exam_* из «Настроек». Нужен странице анализа заданий и отчёту по программе (надёжность теста)."""
+    from exams.analysis import analyse, flags
+
+    tables = []
+    for k in cycle.keys.all():
+        rows = [r.data.get("answers") or [] for r in results
+                if r.resident.direction == k.direction and r.data.get("ticket") == k.number]
+        entry = {"key": k, "n": len(rows), "d": None, "items": []}
+        if len(rows) >= 2:
+            key = [it["key"] for it in k.items]
+            choices = [(a + [""] * len(key))[:len(key)] for a in rows]
+            matrix = [[1 if c == key[j] else 0 for j, c in enumerate(row)] for row in choices]
+            labels = [str(j + 1) for j in range(len(key))]
+            d = analyse(labels, matrix, choices, key)
+            for it, src in zip(d["items"], k.items):
+                it.update({"bank": src["bank"], "code": src["code"], "level": src["level"], "source": src.get("source", "")})
+                it["flags"] = flags(it, s)
+            entry.update(d=d, items=d["items"], review=sum(1 for it in d["items"] if it["flags"]))
+        tables.append(entry)
+    return tables
