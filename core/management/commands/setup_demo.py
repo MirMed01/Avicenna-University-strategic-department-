@@ -123,16 +123,21 @@ class Command(BaseCommand):
         from residency.models import Cycle, TicketKey
 
         Cycle.objects.filter(title="Экзамен в системе (демо)").delete()  # прежний цикл с вымышленными текстами
+        # В банке появились новые параллельные билеты — демо-цикл собирается заново, чтобы коды разошлись по всем билетам.
+        want = {(d, n) for d in bank.DIRECTIONS for n in bank.numbers(d)}
+        old = Cycle.objects.filter(title="Пробный экзамен IMCA (демо)").first()
+        if old and set(old.keys.values_list("direction", "number")) != want:
+            old.delete()
         tz = timezone.get_current_timezone()
         cycle, created = Cycle.objects.get_or_create(title="Пробный экзамен IMCA (демо)", defaults={
             "kind": Cycle.Kind.TICKET, "exam_date": datetime(2027, 5, 20).date(),
             "opens_at": datetime(2026, 12, 1, 8, 0, tzinfo=tz), "closes_at": datetime(2027, 12, 31, 18, 0, tzinfo=tz),
-            "duration": 150, "note": "Учебный банк заданий IMCA: клинические задания с источниками (docs/БАНК_ЗАДАНИЙ.md). "
+            "duration": 150, "note": "Банк заданий Центра IMCA: параллельные билеты с источниками (docs/БАНК_ЗАДАНИЙ.md). "
                                      "Ординаторы и их ответы — демо. Код с карточки можно пройти."})
-        for d in bank.DIRECTIONS:
-            t = bank.ticket(d)
-            TicketKey.objects.update_or_create(cycle=cycle, direction=d, number=1, defaults={
-                "items": t["items"], "maxima": t["maxima"], "codes": t["codes"], "source": "учебный банк «Канона»",
+        for d, n in sorted(want):
+            t = bank.ticket(d, n)
+            TicketKey.objects.update_or_create(cycle=cycle, direction=d, number=n, defaults={
+                "items": t["items"], "maxima": t["maxima"], "codes": t["codes"], "source": "банк заданий Центра",
                 "refs": t["refs"], "questions": t["questions"], "tasks": t["tasks"]})
         if not created:
             return

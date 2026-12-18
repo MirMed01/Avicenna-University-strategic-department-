@@ -1,5 +1,5 @@
-"""Учебный банк заданий IMCA: правила составления (тестология), формат комиссии, выгрузка в Word и обратное чтение,
-использование в экзамене в системе."""
+"""Банк заданий Центра IMCA: правила составления (тестология) во всех параллельных билетах, формат комиссии,
+выгрузка в Word и обратное чтение всех билетов."""
 
 import tempfile
 
@@ -14,9 +14,33 @@ class BankRulesTests(SimpleTestCase):
             with self.subTest(direction=d):
                 self.assertEqual(bank.lint(d), [])
 
-    def test_keys_balanced_and_sources_given(self):
+    def test_parallel_tickets_follow_one_blueprint(self):
+        # Независимая оценка программы: у каждого направления несколько билетов одной спецификации,
+        # чтобы соседи получали разные билеты, а итог по разделам складывался.
         for d in bank.DIRECTIONS:
-            t = bank.ticket(d)
+            m = bank.module(d)
+            self.assertGreaterEqual(len(bank.numbers(d)), 3, d)
+            for n in bank.numbers(d):
+                t = bank.ticket(d, n)
+                counts = {}
+                for it in t["items"]:
+                    counts[it["code"]] = counts.get(it["code"], 0) + 1
+                self.assertEqual(counts, m.BLUEPRINT, (d, n))
+            stems = [q["stem"] for n in bank.numbers(d) for q in bank.ticket(d, n)["questions"]]
+            self.assertEqual(len(stems), len(set(stems)), d)
+
+    def test_lint_catches_repeat_between_tickets(self):
+        v = bank.variant("therapy", 2)
+        saved = v.SBA[0]
+        try:
+            v.SBA[0] = (saved[0], saved[1], bank.module("therapy").SBA[0][2], saved[3], saved[4])
+            self.assertIn("повторяется", " ".join(bank.lint("therapy")))
+        finally:
+            v.SBA[0] = saved
+
+    def test_keys_balanced_and_sources_given(self):
+        for d, n in [(d, n) for d in bank.DIRECTIONS for n in bank.numbers(d)]:
+            t = bank.ticket(d, n)
             letters = [it["key"] for it in t["items"]]
             self.assertEqual(sorted(letters.count(x) for x in "ABCD"), [7, 7, 8, 8], d)
             self.assertTrue(all(it["source"] for it in t["items"]))
@@ -49,6 +73,8 @@ class BankRulesTests(SimpleTestCase):
                 with open(tickets, "rb") as f:
                     t = keys.parse_tickets(f)
                 self.assertEqual((k["direction"], t["direction"]), (d, d))
-                self.assertEqual(keys.check(t["tickets"][1], k["tickets"][1]), [])
-                self.assertEqual(keys.check_tasks(t["tasks"][1], k["refs"][1], k["maxima"]), [])
-                self.assertEqual([x["key"] for x in k["tickets"][1]], [x["key"] for x in bank.ticket(d)["items"]])
+                self.assertEqual(sorted(k["tickets"]), bank.numbers(d))
+                for n in bank.numbers(d):
+                    self.assertEqual(keys.check(t["tickets"][n], k["tickets"][n]), [])
+                    self.assertEqual(keys.check_tasks(t["tasks"][n], k["refs"][n], k["maxima"]), [])
+                    self.assertEqual([x["key"] for x in k["tickets"][n]], [x["key"] for x in bank.ticket(d, n)["items"]])

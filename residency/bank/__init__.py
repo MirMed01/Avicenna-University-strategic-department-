@@ -1,9 +1,12 @@
-"""Учебный банк заданий IMCA (пробный экзамен): четыре направления, по одному билету в формате комиссии —
-30 заданий SBA и 11 открытых заданий (CCA 3×5, KFQ 3×3, INT 3×3, URG 2×4 вопросов по 0–2 балла; максимум 112).
+"""Банк заданий Центра для независимой оценки качества подготовки ординаторов (IMCA): четыре направления,
+по нескольку параллельных билетов в формате комиссии — 30 заданий SBA и 11 открытых заданий (CCA 3×5, KFQ 3×3,
+INT 3×3, URG 2×4 вопросов по 0–2 балла; максимум 112). Билеты одного направления построены по одной спецификации
+(те же разделы и число заданий), поэтому результаты разных билетов сравнимы и складываются в итог программы,
+а соседи получают разные билеты.
 
-Банк открытый (лежит в публичном репозитории): он для тренировки ординаторов, показа и обучения авторов заданий.
-Для настоящего экзамена комиссия использует закрытые билеты; задания банка до использования проходят экспертизу
-кафедры (docs/БАНК_ЗАДАНИЙ.md).
+Билет № 1 — файл направления (`therapy.py`), № 2, № 3 … — файлы `therapy_2.py`, `therapy_3.py` (только SBA и TASKS;
+название, разделы, спецификация и источники — из файла направления, свои источники можно добавить в SOURCES).
+Банк ведёт Центр, а не оцениваемая кафедра; кафедра только сообщает о медицинской ошибке (docs/БАНК_ЗАДАНИЙ.md).
 
 Правила составления (тестология) проверяет `lint()` — см. там же. Источники — `SOURCES` и `src` у каждого задания.
 """
@@ -39,19 +42,38 @@ def module(direction):
     return import_module(f"residency.bank.{direction}")
 
 
-def _keys(direction, n):
+def variant(direction, number=1):
+    """Файл билета № number направления (None, если такого билета нет)."""
+    if number == 1:
+        return module(direction)
+    try:
+        return import_module(f"residency.bank.{direction}_{number}")
+    except ModuleNotFoundError:
+        return None
+
+
+def numbers(direction):
+    """Номера готовых билетов направления: 1, 2, … подряд."""
+    out = [1]
+    while variant(direction, out[-1] + 1):
+        out.append(out[-1] + 1)
+    return out
+
+
+def _keys(direction, n, number=1):
     """Позиции верного ответа: поровну по буквам (8/8/7/7 при 30) в случайном, но постоянном порядке."""
     base = n // len(LETTERS)
     pool = [ch for i, ch in enumerate(LETTERS) for _ in range(base + (1 if i < n - base * len(LETTERS) else 0))]
-    random.Random(f"imca-{direction}").shuffle(pool)
+    random.Random(f"imca-{direction}" + ("" if number == 1 else f"-{number}")).shuffle(pool)
     return pool
 
 
-def ticket(direction):
+def ticket(direction, number=1):
     """Билет направления в виде данных системы: items (ключ), questions (тексты SBA), tasks, refs, maxima, codes."""
     m = module(direction)
+    v = variant(direction, number)
     items, questions = [], []
-    for i, (q, letter) in enumerate(zip(m.SBA, _keys(direction, len(m.SBA)))):
+    for i, (q, letter) in enumerate(zip(v.SBA, _keys(direction, len(v.SBA), number))):
         code, level, stem, options, src = q
         right, wrong = options[0], list(options[1:])
         shown = {}
@@ -61,7 +83,7 @@ def ticket(direction):
         items.append({"bank": i + 1, "code": code, "level": level, "key": letter, "answer": right,
                       "source": source_text(m, src)})
     tasks, refs = [], {}
-    for t in m.TASKS:
+    for t in v.TASKS:
         blocks = [{"p": p} for p in t["text"]]
         if t.get("table"):
             blocks.append({"table": t["table"]})
@@ -79,12 +101,21 @@ def source_text(m, src):
 
 
 def lint(direction):
-    """Проверка правил составления заданий. Возвращает список замечаний (пусто — замечаний нет)."""
+    """Проверка правил составления заданий во всех билетах направления; условия не повторяются и между билетами.
+    Возвращает список замечаний (пусто — замечаний нет)."""
+    out, stems, titles = [], set(), set()
+    for number in numbers(direction):
+        out += _lint_one(direction, number, stems, titles)
+    return out
+
+
+def _lint_one(direction, number, stems, titles):
     m = module(direction)
+    v = variant(direction, number)
+    label = direction if number == 1 else f"{direction} билет {number}"
     out = []
-    stems = set()
-    for i, (code, level, stem, options, src) in enumerate(m.SBA, start=1):
-        where = f"{direction} SBA {i}"
+    for i, (code, level, stem, options, src) in enumerate(v.SBA, start=1):
+        where = f"{label} SBA {i}"
         if code not in m.CODES:
             out.append(f"{where}: раздел {code} нет в спецификации")
         if level not in ("Б", "СР"):
@@ -111,20 +142,23 @@ def lint(direction):
             out.append(f"{where}: условие повторяется")
         stems.add(key)
     counts = {}
-    for code, *_ in m.SBA:
+    for code, *_ in v.SBA:
         counts[code] = counts.get(code, 0) + 1
     if counts != m.BLUEPRINT:
-        out.append(f"{direction}: распределение по разделам {counts} не совпадает со спецификацией {m.BLUEPRINT}")
-    if len(m.SBA) != 30:
-        out.append(f"{direction}: заданий SBA {len(m.SBA)}, нужно 30")
-    hard = sum(1 for q in m.SBA if q[1] == "СР")
+        out.append(f"{label}: распределение по разделам {counts} не совпадает со спецификацией {m.BLUEPRINT}")
+    if len(v.SBA) != 30:
+        out.append(f"{label}: заданий SBA {len(v.SBA)}, нужно 30")
+    hard = sum(1 for q in v.SBA if q[1] == "СР")
     if not 6 <= hard <= 9:
-        out.append(f"{direction}: заданий среднего уровня {hard}, нужно 6–9 (как в билетах комиссии)")
+        out.append(f"{label}: заданий среднего уровня {hard}, нужно 6–9 (как в билетах комиссии)")
     by_part = {}
-    numbers = []
-    for t in m.TASKS:
-        where = f"{direction} задание {t['n']}"
-        numbers.append(t["n"])
+    seen = []
+    for t in v.TASKS:
+        where = f"{label} задание {t['n']}"
+        seen.append(t["n"])
+        if t["text"][0].lower() in titles:
+            out.append(f"{where}: клиническая ситуация повторяется")
+        titles.add(t["text"][0].lower())
         by_part.setdefault(t["part"], []).append(t)
         if len(t["q"]) != LAYOUT.get(t["part"], (0, -1))[1]:
             out.append(f"{where}: вопросов {len(t['q'])}, по формату нужно {LAYOUT.get(t['part'], (0, '?'))[1]}")
@@ -138,9 +172,9 @@ def lint(direction):
             out.append(f"{where}: нет клинической ситуации")
     for part, (n, _) in LAYOUT.items():
         if len(by_part.get(part, [])) != n:
-            out.append(f"{direction}: в разделе {part} заданий {len(by_part.get(part, []))}, нужно {n}")
-    if numbers != list(range(31, 42)):
-        out.append(f"{direction}: номера открытых заданий должны идти 31–41")
+            out.append(f"{label}: в разделе {part} заданий {len(by_part.get(part, []))}, нужно {n}")
+    if seen != list(range(31, 42)):
+        out.append(f"{label}: номера открытых заданий должны идти 31–41")
     return out
 
 
@@ -154,54 +188,55 @@ PART_ROWS = (("SBA — тестовые задания с одним верны�
 
 
 def export(direction, folder):
-    """Два файла Word в формате комиссии: «Экзаменационный билет» и «Ключи, эталонные ответы и критерии
-    оценивания». Их можно напечатать, отредактировать на кафедре и загрузить в любой цикл обычным путём."""
+    """Два файла Word в формате комиссии со всеми билетами направления: «Экзаменационные билеты» и «Ключи, эталонные
+    ответы и критерии оценивания». Их можно напечатать, поправить и загрузить в любой цикл обычным путём."""
     import docx
 
     m = module(direction)
-    t = ticket(direction)
-    title = m.TITLE
-    # Билет (экземпляр ординатора)
+    all_numbers = numbers(direction)
+    # Билеты (экземпляр ординатора)
     d = docx.Document()
     d.add_paragraph("IMCA — Independent Medical Competence Assessment")
-    d.add_paragraph("УЧЕБНЫЙ БАНК ЗАДАНИЙ «КАНОНА» — пробный экзамен (не для итоговой аттестации без экспертизы кафедры)")
-    d.add_paragraph(title)
-    d.add_paragraph("ЭКЗАМЕНАЦИОННЫЙ БИЛЕТ № 1")
-    d.add_paragraph("I. Тестовые задания с одним наиболее правильным ответом (SBA)")
-    for i, q in enumerate(t["questions"], start=1):
-        p = d.add_paragraph(f"{i}. {q['stem']}")
-        for ch in LETTERS:
-            r = p.add_run()
-            r.add_break()
-            r.add_text(f"{ch}. {q['options'][ch]}")
-    for part, heading in SECTION_TITLES:
-        d.add_paragraph(heading)
-        for task in t["tasks"]:
-            if task["part"] != part:
-                continue
-            d.add_paragraph(f"Задание {task['n']}. (Максимум {task['max']} баллов)")
-            d.add_paragraph("Клиническая ситуация")
-            for b in task["blocks"]:
-                if "p" in b:
-                    d.add_paragraph(b["p"])
-                else:
-                    tb = d.add_table(rows=0, cols=len(b["table"][0]))
-                    for row in b["table"]:
-                        cells = tb.add_row().cells
-                        for c, v in zip(cells, row):
-                            c.text = v
-            d.add_paragraph("Вопросы")
-            for j, qq in enumerate(task["questions"], start=1):
-                d.add_paragraph(f"{j}. {qq}")
-    d.add_paragraph("Лист регистрации ответов — билет № 1")
-    tickets = f"{folder}/IMCA_{direction}_билет.docx"
+    d.add_paragraph("Банк заданий Центра — независимая оценка качества подготовки ординаторов")
+    d.add_paragraph(m.TITLE)
+    for n in all_numbers:
+        t = ticket(direction, n)
+        d.add_paragraph(f"ЭКЗАМЕНАЦИОННЫЙ БИЛЕТ № {n}")
+        d.add_paragraph("I. Тестовые задания с одним наиболее правильным ответом (SBA)")
+        for i, q in enumerate(t["questions"], start=1):
+            p = d.add_paragraph(f"{i}. {q['stem']}")
+            for ch in LETTERS:
+                r = p.add_run()
+                r.add_break()
+                r.add_text(f"{ch}. {q['options'][ch]}")
+        for part, heading in SECTION_TITLES:
+            d.add_paragraph(heading)
+            for task in t["tasks"]:
+                if task["part"] != part:
+                    continue
+                d.add_paragraph(f"Задание {task['n']}. (Максимум {task['max']} баллов)")
+                d.add_paragraph("Клиническая ситуация")
+                for b in task["blocks"]:
+                    if "p" in b:
+                        d.add_paragraph(b["p"])
+                    else:
+                        tb = d.add_table(rows=0, cols=len(b["table"][0]))
+                        for row in b["table"]:
+                            cells = tb.add_row().cells
+                            for c, v in zip(cells, row):
+                                c.text = v
+                d.add_paragraph("Вопросы")
+                for j, qq in enumerate(task["questions"], start=1):
+                    d.add_paragraph(f"{j}. {qq}")
+        d.add_paragraph(f"Лист регистрации ответов — билет № {n}")
+    tickets = f"{folder}/IMCA_{direction}_билеты.docx"
     d.save(tickets)
     # Ключи
     k = docx.Document()
     k.add_paragraph("IMCA — Independent Medical Competence Assessment")
     k.add_paragraph("КОНФИДЕНЦИАЛЬНО. ДЛЯ ЭКЗАМЕНАЦИОННОЙ КОМИССИИ")
     k.add_paragraph("Ключи, эталонные ответы и критерии оценивания")
-    k.add_paragraph(f"{title} — учебный банк «Канона», билет № 1")
+    k.add_paragraph(f"{m.TITLE} — банк заданий Центра, билетов: {len(all_numbers)}")
     tb = k.add_table(rows=0, cols=4)
     for row in [("Раздел", "Заданий", "За 1", "Макс.")] + [
             (name, str(30 if p == "sba" else LAYOUT[p][0]), "1" if p == "sba" else str(LAYOUT[p][1] * POINTS),
@@ -213,25 +248,27 @@ def export(direction, folder):
     for row in [("Код", "Содержательное направление")] + list(m.CODES.items()):
         cells = tb.add_row().cells
         cells[0].text, cells[1].text = row
-    k.add_paragraph("БИЛЕТ № 1. Ключи и эталоны")
-    tb = k.add_table(rows=1, cols=6)
-    for c, v in zip(tb.rows[0].cells, ("№ билета", "№ банка", "Тема / сложность", "Ответ", "Текст верного ответа", "Источник")):
-        c.text = v
-    for i, it in enumerate(t["items"], start=1):
-        cells = tb.add_row().cells
-        for c, v in zip(cells, (str(i), str(it["bank"]), f"{it['code']} / {it['level']}", it["key"], it["answer"], it["source"])):
+    for n in all_numbers:
+        t = ticket(direction, n)
+        k.add_paragraph(f"БИЛЕТ № {n}. Ключи и эталоны")
+        tb = k.add_table(rows=1, cols=6)
+        for c, v in zip(tb.rows[0].cells, ("№ билета", "№ банка", "Тема / сложность", "Ответ", "Текст верного ответа", "Источник")):
             c.text = v
-    for task in t["tasks"]:
-        ref = t["refs"][str(task["n"])]
-        k.add_paragraph(f"Задание {task['n']}. {ref['title']} ({task['max']} баллов)")
-        k.add_paragraph(f"Источник: {ref['source']}")
-        k.add_paragraph(f"Критическая ошибка: {ref['critical']}")
-        tb = k.add_table(rows=1, cols=3)
-        for c, v in zip(tb.rows[0].cells, ("№ вопроса", "Эталонный ответ", "Баллы")):
-            c.text = v
-        for j, a in enumerate(ref["answers"], start=1):
+        for i, it in enumerate(t["items"], start=1):
             cells = tb.add_row().cells
-            cells[0].text, cells[1].text, cells[2].text = str(j), a["answer"], "2 — полный и безопасный; 1 — частичный; 0 — неверный или опасный"
+            for c, v in zip(cells, (str(i), str(it["bank"]), f"{it['code']} / {it['level']}", it["key"], it["answer"], it["source"])):
+                c.text = v
+        for task in t["tasks"]:
+            ref = t["refs"][str(task["n"])]
+            k.add_paragraph(f"Задание {task['n']}. {ref['title']} ({task['max']} баллов)")
+            k.add_paragraph(f"Источник: {ref['source']}")
+            k.add_paragraph(f"Критическая ошибка: {ref['critical']}")
+            tb = k.add_table(rows=1, cols=3)
+            for c, v in zip(tb.rows[0].cells, ("№ вопроса", "Эталонный ответ", "Баллы")):
+                c.text = v
+            for j, a in enumerate(ref["answers"], start=1):
+                cells = tb.add_row().cells
+                cells[0].text, cells[1].text, cells[2].text = str(j), a["answer"], "2 — полный и безопасный; 1 — частичный; 0 — неверный или опасный"
     k.add_paragraph("Источники")
     for s in m.SOURCES.values():
         k.add_paragraph(s)

@@ -23,7 +23,10 @@ class DemoSetupTests(TestCase):
         from residency.models import Cycle
 
         trial = Cycle.objects.get(title="Пробный экзамен IMCA (демо)")
-        self.assertEqual(sorted(trial.keys.values_list("direction", flat=True)), ["obgyn", "pediatrics", "surgery", "therapy"])
+        # Банк Центра: по 3 параллельных билета на направление, коды распределены по разным билетам.
+        self.assertEqual(sorted(set(trial.keys.values_list("direction", flat=True))), ["obgyn", "pediatrics", "surgery", "therapy"])
+        self.assertEqual(sorted(set(trial.keys.values_list("number", flat=True))), [1, 2, 3])
+        self.assertGreater(len(set(trial.passes.values_list("ticket", flat=True))), 1)
         self.assertTrue(all(it["source"] for k in trial.keys.all() for it in k.items))
         self.assertFalse(Cycle.objects.filter(title="Экзамен в системе (демо)").exists())
         self.assertTrue(trial.passes.filter(resident__direction="obgyn").exists())
