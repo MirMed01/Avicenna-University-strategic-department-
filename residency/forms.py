@@ -19,14 +19,24 @@ class ResidentForm(forms.ModelForm):
 class CycleForm(forms.ModelForm):
     class Meta:
         model = Cycle
-        fields = ["title", "kind", "exam_date", "b1_s1", "b1_s2", "b1_s3", "b2_s1", "b2_s2", "b2_s3", "sem1", "sem2", "note"]
+        fields = ["title", "kind", "exam_date", "opens_at", "closes_at", "duration",
+                  "b1_s1", "b1_s2", "b1_s3", "b2_s1", "b2_s2", "b2_s3", "sem1", "sem2", "note"]
         widgets = {"exam_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+                   "opens_at": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
+                   "closes_at": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
                    "note": forms.Textarea(attrs={"rows": 2})}
 
     def clean(self):
         data = super().clean()
         if self.instance.pk and "kind" in self.changed_data and self.instance.results.exists():
             self.add_error("kind", _("Результаты уже загружены — формат экзамена менять нельзя. Создайте новый цикл."))
+        opens, closes = data.get("opens_at"), data.get("closes_at")
+        if (opens or closes) and data.get("kind") != Cycle.Kind.TICKET:
+            self.add_error("opens_at", _("Экзамен в системе проводится только в формате «Экзаменационные билеты»."))
+        if opens and closes and closes <= opens:
+            self.add_error("closes_at", _("Конец экзамена должен быть позже начала."))
+        if opens and not closes:
+            self.add_error("closes_at", _("Укажите и конец экзамена: без него код действовал бы бессрочно."))
         for b in (1, 2):
             vals = [data.get(f"b{b}_s{i}") for i in (1, 2, 3)]
             if any(v is not None for v in vals):

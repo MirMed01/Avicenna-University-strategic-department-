@@ -1,5 +1,6 @@
 """Аудит безопасности 16.10.2026 (OWASP ASVS 4.0.3): тесты на подтверждённые находки."""
 
+import re
 from datetime import timedelta
 from io import BytesIO
 
@@ -138,7 +139,8 @@ class SmallFindingsTests(Base):
 
 class HardeningTests(Base):
     def test_csp_header_and_no_inline_scripts(self):
-        """L8 (ASVS 14.4.3): политика содержимого; в шаблонах нет встроенных скриптов, которые она бы заблокировала."""
+        """L8 (ASVS 14.4.3): политика содержимого; в шаблонах нет встроенных скриптов, которые она бы заблокировала.
+        Разрешены только свои файлы из static (таймер экзамена — static/exam.js)."""
         from pathlib import Path
 
         from django.conf import settings
@@ -148,7 +150,9 @@ class HardeningTests(Base):
         for path in Path(settings.BASE_DIR, "templates").rglob("*.html"):
             text = path.read_text(encoding="utf-8")
             with self.subTest(path=path.name):
-                self.assertNotIn("<script", text)
+                for tag in re.findall(r"<script[^>]*>", text):
+                    self.assertRegex(tag, r"""^<script src="\{% static '[\w./-]+\.js' %\}"( defer)?>$""")
+                self.assertNotRegex(text, r"<script(?![^>]*\ssrc=)")
                 self.assertNotRegex(text, r"\son(click|submit|change|load)=")
 
     def test_password_policy_and_session_age(self):

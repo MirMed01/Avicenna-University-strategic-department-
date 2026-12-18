@@ -115,14 +115,20 @@ def ticket(data, items, maxima, standards, sem, s):
     items — [{"code", "key"}] по порядку заданий SBA; maxima — максимумы открытых разделов."""
     answers = data.get("answers") or []
     right = [1 if j < len(answers) and answers[j] == it["key"] else 0 for j, it in enumerate(items)]
-    got = {"sba": float(sum(right)), **{p: float(data["parts"][p]) for p in TICKET_PARTS[1:]}}
-    mx = {"sba": float(len(items)), **{p: float(maxima[p]) for p in TICKET_PARTS[1:]}}
-    total, total_max = sum(got.values()), sum(mx.values())
-    parts = {p: round(100 * got[p] / mx[p], 1) if mx[p] else None for p in TICKET_PARTS}
     sections = {}
     for code in dict.fromkeys(it["code"] for it in items):
         idx = [j for j, it in enumerate(items) if it["code"] == code]
         sections[code] = round(100 * sum(right[j] for j in idx) / len(idx), 1)
+    given = data.get("parts") or {}
+    if any(given.get(p) is None for p in TICKET_PARTS[1:]):
+        # Экзамен в системе: тесты проверены, открытые задания ещё у экзаменаторов — итог посчитать нельзя.
+        return {"b1": None, "b2": None, "final": None, "sections": sections, "incomplete": True,
+                "sba": round(100 * sum(right) / len(items), 1) if items else None,
+                "deficits": deficits(sections, standards[1])}
+    got = {"sba": float(sum(right)), **{p: float(given[p]) for p in TICKET_PARTS[1:]}}
+    mx = {"sba": float(len(items)), **{p: float(maxima[p]) for p in TICKET_PARTS[1:]}}
+    total, total_max = sum(got.values()), sum(mx.values())
+    parts = {p: round(100 * got[p] / mx[p], 1) if mx[p] else None for p in TICKET_PARTS}
     res = block(pct(total, total_max), standards, parts["urg"], float(s["imca_safety_min"]), data.get("critical"),
                 int(s["imca_max_critical"]), sem)
     res.update({"parts": parts, "points": got, "maxima": mx, "total": total, "total_max": total_max,

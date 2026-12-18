@@ -1,0 +1,17 @@
+{% load static i18n %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% blocktranslate with title=c.title %}Карточки — {{ title }}{% endblocktranslate %}</title><link rel="stylesheet" href="{% static 'kanon.css' %}">
+<style>
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0;background:var(--paper)}
+.slip{border:1px dashed var(--muted);padding:12px;display:grid;gap:6px;justify-items:center;text-align:center;break-inside:avoid}
+.slip svg{width:130px;height:130px}
+.slip code{font:600 18px var(--f-mono);letter-spacing:.08em}
+@media print{.noprint{display:none}body{background:var(--paper)}main{padding:0}}
+</style></head><body><main>
+<div class="noprint card"><h1>{% blocktranslate with title=c.title %}Карточки экзамена: {{ title }}{% endblocktranslate %}</h1>
+<p>{% translate "Распечатайте (Ctrl + P), разрежьте и выдайте каждому ординатору его карточку после проверки документа. Код личный и действует один раз, только во время экзамена." %}
+{% blocktranslate with n=slips|length %}Карточек: {{ n }}.{% endblocktranslate %} <a href="{% url 'residency:online' c.pk %}">{% translate "← к экзамену" %}</a></p></div>
+<div class="sheet">{% for s in slips %}<div class="slip"><b>{{ s.p.resident.full_name }}</b><span class="small">{{ s.p.resident.get_direction_display }} · {% blocktranslate with t=s.p.ticket %}билет № {{ t }}{% endblocktranslate %}</span>
+{{ s.qr }}<code>{{ s.p.code }}</code><span class="small">{% blocktranslate %}Наведите камеру телефона на QR или откройте<br>{{ entry }} и введите код.{% endblocktranslate %}</span></div>
+{% empty %}<p class="muted">{% translate "Неиспользованных карточек нет." %}</p>{% endfor %}</div>
+</main></body></html>

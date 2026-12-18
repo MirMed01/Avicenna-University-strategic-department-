@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Проверка ответов" %} — {{ c.title }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'residency:index' %}">{% translate "Ординатура (IMCA)" %}</a> › <a href="{% url 'residency:cycle' c.pk %}">{{ c.title }}</a> ›</p>
+<span class="kind">{% translate "Слепая проверка открытых заданий" %}</span><h1>{% translate "Проверка ответов" %}</h1>
+<p class="small muted">{% translate "Экзаменатор видит только номер работы, без фамилии. Оценка — по эталону ключа, по каждому вопросу. Часть работ стоит проверить вдвоём: программа покажет, насколько совпали оценки. Когда проверены все задания работы, итог и уровень ординатора считаются сами." %}</p>
+{% if agreement %}<div class="card"><h2>{% translate "Совпадение экзаменаторов" %}</h2>
+<p>{% blocktranslate with n=agreement.tasks s=agreement.same d=agreement.diff %}Заданий, проверенных двумя экзаменаторами: {{ n }}. Полностью совпали {{ s }} % оценок вопросов; средняя разница — {{ d }} балла на вопрос.{% endblocktranslate %}</p>
+<p class="small muted">{% translate "Если совпадений меньше 80 % — стоит обсудить эталоны и рубрики до проверки остальных работ." %}</p></div>{% endif %}
+{% if works %}<div class="tbl"><table><thead><tr><th>{% translate "Работа" %}</th><th>{% translate "Направление" %}</th><th>{% translate "Задания (число проверок)" %}</th><th>{% translate "Не проверено" %}</th></tr></thead><tbody>
+{% for w in works %}<tr><td class="num">№ {{ w.p.blind }}</td><td>{{ w.direction }}</td><td><div class="exam-nav">{% for cell in w.cells %}{% if cell.has_ref %}<a class="btn small {% if cell.mine %}ghost{% elif cell.count %}ghost{% endif %}" href="{% url 'residency:mark_task' c.pk w.p.blind cell.n %}" title="{% if cell.mine %}{% translate "проверено вами" %}{% endif %}">{{ cell.n }}{% if cell.count %} · {{ cell.count }}{% endif %}{% if cell.mine %} ✓{% endif %}</a>{% else %}<span class="pill">{{ cell.n }}: {% translate "нет эталона" %}</span>{% endif %}{% endfor %}</div></td>
+<td class="num">{% if w.left %}<span class="pill warn">{{ w.left }}</span>{% else %}<span class="pill ok">0</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="msg">{% translate "Завершённых работ с открытыми заданиями пока нет." %}</div>{% endif %}
+{% endblock %}

@@ -15,7 +15,7 @@ class DemoSetupTests(TestCase):
         with self.settings(BASE_DIR=self._tmp()):
             call_command("setup_demo", stdout=out)
         password = out.getvalue().strip().rsplit("Пароль: ", 1)[1]
-        self.assertEqual(User.objects.filter(email__endswith="@demo.local").count(), 5)
+        self.assertEqual(User.objects.filter(email__endswith="@demo.local").count(), 6)
         self.assertTrue(self.client.login(email="teacher@demo.local", password=password))
         teacher = User.objects.get(email="teacher@demo.local")
         self.assertEqual(teacher.roles.get().org_unit.kind, "department")

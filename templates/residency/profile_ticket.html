@@ -5,7 +5,11 @@
 <span class="kind">{% translate "Индивидуальный профиль компетентности (Ф-9)" %} · {% translate "экзаменационный билет" %}</span>
 <h1>{{ r.resident.full_name }}</h1>
 <p class="small muted">{{ r.resident.code }} · {{ r.resident.org_unit }} · {{ r.resident.specialty }} · {% blocktranslate with y=r.resident.year %}{{ y }}-й год{% endblocktranslate %} · {{ r.resident.get_direction_display }} · {% blocktranslate with t=r.data.ticket %}билет № {{ t }}{% endblocktranslate %} · {{ r.cycle.exam_date|date:"d.m.Y" }}</p>
-{% if not ev.b2 %}<div class="msg error">{% translate "Ключ этого билета не загружен — результат посчитать нельзя." %}</div>{% else %}
+{% if ev.incomplete %}<div class="msg">{% blocktranslate with v=ev.sba|num %}Тесты (SBA) проверены: {{ v }} % верных. Открытые задания ещё проверяют экзаменаторы — итог и уровень появятся, когда будут проверены все задания.{% endblocktranslate %}</div>
+<div class="card"><h2>{% translate "Тестовые задания по разделам спецификации" %}</h2><div class="tbl"><table><tbody>
+{% for k, label in sections.items %}{% with v=ev.sections|get:k %}<tr><td>{{ k }} — {{ label }}</td><td class="num">{{ v|num }}</td></tr>{% endwith %}{% endfor %}
+</tbody></table></div></div>
+{% elif not ev.b2 %}<div class="msg error">{% translate "Ключ этого билета не загружен — результат посчитать нельзя." %}</div>{% else %}
 {% if not set %}<div class="msg">{% translate "Уровень посчитан по предварительным ориентирам 50 / 70 / 85 %: стандарты для этого цикла ещё не установлены." %}</div>{% endif %}
 <div class="grid">
   <div class="stat"><b>{{ ev.b2.total|num }} / {{ ev.b2.total_max|num }}</b><span>{% translate "баллов за билет" %}</span></div>

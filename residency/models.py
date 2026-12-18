@@ -62,6 +62,12 @@ class Cycle(models.Model):
     b2_s3 = _std(_("Блок II: стандарт S3, %"))
     sem1 = _std(_("Блок I: стандартная ошибка измерения (шкальные баллы)"))
     sem2 = _std(_("Блок II: стандартная ошибка измерения (шкальные баллы)"))
+    opens_at = models.DateTimeField(_("экзамен в системе: начало"), null=True, blank=True,
+                                    help_text=_("С этого времени коды ординаторов открывают билет. Пусто — экзамен в системе не проводится."))
+    closes_at = models.DateTimeField(_("экзамен в системе: конец"), null=True, blank=True,
+                                     help_text=_("После этого времени ответы не принимаются."))
+    duration = models.PositiveSmallIntegerField(_("время на билет, минут"), null=True, blank=True,
+                                                help_text=_("Отсчёт — с момента, когда ординатор нажал «Начать»."))
     note = models.TextField(_("примечание"), blank=True)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
     created_at = models.DateTimeField(auto_now_add=True)
@@ -110,6 +116,9 @@ class TicketKey(models.Model):
     items = models.JSONField(default=list)  # [{"bank": 47, "code": "НСТ", "level": "Б", "key": "D"}, …] — по порядку в билете
     maxima = models.JSONField(default=dict)  # {"cca": 30, "kfq": 18, "int": 18, "urg": 16}
     codes = models.JSONField(default=dict)  # {"НСТ": "Неотложные состояния", …} — спецификация (blueprint)
+    refs = models.JSONField(default=dict)  # {"31": {"title", "critical", "answers": [{"answer", "max"}]}} — эталоны открытых заданий
+    questions = models.JSONField(default=list)  # [{"stem", "options": {"A": …}}] — тексты SBA для экзамена в системе
+    tasks = models.JSONField(default=list)  # [{"n", "part", "max", "blocks", "questions"}] — открытые задания
     source = models.CharField(_("файл"), max_length=255, blank=True)
     created_at = models.DateTimeField(auto_now=True)
 
@@ -121,3 +130,43 @@ class TicketKey(models.Model):
 
     def __str__(self):
         return f"{self.get_direction_display()}, № {self.number}"
+
+
+class Pass(models.Model):
+    """Личный одноразовый допуск ординатора к экзамену в системе (QR-код). Не анонимно: экзамен оценивает конкретного
+    ординатора. Код открывает билет только в окне экзамена и только на одном устройстве."""
+
+    cycle = models.ForeignKey(Cycle, on_delete=models.CASCADE, related_name="passes")
+    resident = models.ForeignKey(Resident, on_delete=models.PROTECT, related_name="passes")
+    ticket = models.PositiveSmallIntegerField(_("номер билета"))
+    code = models.CharField(max_length=16, unique=True)
+    blind = models.PositiveIntegerField(_("номер работы для экзаменаторов"))
+    device = models.CharField(max_length=64, blank=True)  # SHA-256 метки устройства, выданной при «Начать»
+    order = models.JSONField(default=dict)  # {"q": [порядок заданий SBA], "o": [[порядок вариантов]]}
+    answers = models.JSONField(default=dict)  # {"sba": {"номер в ключе": "буква"}, "open": {"31": ["ответ на вопрос 1", …]}}
+    started_at = models.DateTimeField(null=True, blank=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    last_seen_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["resident__full_name"]
+        unique_together = [("cycle", "resident"), ("cycle", "blind")]
+        verbose_name = _("допуск к экзамену")
+        verbose_name_plural = _("допуски к экзамену")
+
+    def __str__(self):
+        return f"{self.resident} — {self.cycle}"
+
+
+class Mark(models.Model):
+    """Оценка одного открытого задания одним экзаменатором (слепая: экзаменатор видит только номер работы)."""
+
+    exam_pass = models.ForeignKey(Pass, on_delete=models.CASCADE, related_name="marks")
+    task = models.PositiveSmallIntegerField()
+    examiner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    scores = models.JSONField(default=list)  # баллы по вопросам задания
+    critical = models.BooleanField(_("критическая ошибка"), default=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = [("exam_pass", "task", "examiner")]

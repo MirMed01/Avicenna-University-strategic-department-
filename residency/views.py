@@ -204,7 +204,8 @@ def results_upload(request, pk):
 
 @manager_required
 def keys_upload(request, pk):
-    """Файл ключей билетов (.docx): сохраняются только буквы ответов SBA, коды разделов и максимумы."""
+    """Файл ключей билетов (.docx): буквы ответов SBA, коды разделов, максимумы и эталоны открытых заданий
+    (их видят только экзаменаторы при проверке в системе)."""
     cycle = get_object_or_404(Cycle, pk=pk, kind=Cycle.Kind.TICKET)
     form = KeyUploadForm(request.POST or None, request.FILES or None)
     if form.is_valid():
@@ -218,15 +219,16 @@ def keys_upload(request, pk):
                 for number, items in sorted(parsed["tickets"].items()):
                     TicketKey.objects.update_or_create(
                         cycle=cycle, direction=parsed["direction"], number=number,
-                        defaults={"items": items, "maxima": parsed["maxima"], "codes": parsed["codes"], "source": f.name[:255]})
+                        defaults={"items": items, "maxima": parsed["maxima"], "codes": parsed["codes"], "source": f.name[:255],
+                                  "refs": parsed["refs"].get(number, {})})
                 log(request.user, "update", cycle, f"Цикл IMCA «{cycle}»: ключи билетов ({parsed['direction']}, "
                     f"№ {', '.join(str(n) for n in sorted(parsed['tickets']))}) из файла {f.name}")
             return redirect("residency:cycle", cycle.pk)
     return render(request, "form.html", {"form": form, "title": _("Загрузить ключи билетов: %(c)s") % {"c": cycle},
                                          "back": reverse("residency:cycle", args=[cycle.pk]),
                                          "hint": _("Файл «Ключи, эталонные ответы и критерии оценивания» по одному направлению. "
-                                                   "Программа берёт из него только буквы ответов SBA, коды разделов и максимумы; "
-                                                   "тексты заданий и эталоны не сохраняются. Повторная загрузка заменяет ключи тех же билетов.")})
+                                                   "Программа берёт из него буквы ответов SBA, коды разделов, максимумы и эталоны открытых заданий "
+                                                   "(эталоны видят только экзаменаторы при проверке). Повторная загрузка заменяет ключи тех же билетов.")})
 
 
 @manager_required
@@ -304,6 +306,10 @@ def cycle(request, pk):
     if scope is None:
         raise PermissionDenied
     s = report.settings()
+    if c.kind == Cycle.Kind.TICKET:
+        from .online import expire
+
+        expire(c)  # попытки с истёкшим временем — в результаты
     results = Result.objects.filter(cycle=c, resident__in=scope).select_related("resident__org_unit")
     rows, (std1, set1, std2, set2) = report.evaluate(c, results, s)
     min_n = int(s["imca_min_group"])
@@ -318,7 +324,8 @@ def cycle(request, pk):
         "ticket": c.kind == Cycle.Kind.TICKET, "keys": c.keys.all() if can_manage(request.user) else [],
         "by_unit": by_unit, "by_dir": by_dir, "hidden": max(hidden_u, hidden_d),
         "std1": std1, "std2": std2, "set1": set1, "set2": set2, "weights_ok": weights == 100, "weights": weights,
-        "indicator_groups": INDICATOR_GROUPS, "levels": LEVELS, "parts": TICKET_PARTS, "can_manage": can_manage(request.user)})
+        "indicator_groups": INDICATOR_GROUPS, "levels": LEVELS, "parts": TICKET_PARTS, "can_manage": can_manage(request.user),
+        "examiner": has_role(request.user, Role.EXPERT, Role.EXTERNAL)})
 
 
 def _result_for(request, pk):

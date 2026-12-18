@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Экзамен ординатора" %}{% endblock %}
+{% block content %}<div class="card" style="max-width:720px"><span class="kind">IMCA · {{ p.cycle.title }}</span>
+<h1>{{ p.resident.full_name }}</h1>
+<p class="muted">{{ p.resident.get_direction_display }} · {% blocktranslate with t=p.ticket %}билет № {{ t }}{% endblocktranslate %}</p>
+<div class="msg">{% translate "Если это не ваше имя — не начинайте, верните карточку наблюдателю." %}</div>
+<ul>
+<li>{% blocktranslate %}Тестовых заданий: {{ n_sba }} — выберите один наиболее правильный ответ.{% endblocktranslate %}</li>
+{% if n_open %}<li>{% blocktranslate %}Открытых заданий: {{ n_open }} — коротко и по существу ответьте на каждый вопрос.{% endblocktranslate %}</li>{% endif %}
+{% if duration %}<li>{% blocktranslate %}Время: {{ duration }} минут с момента нажатия «Начать».{% endblocktranslate %}</li>{% endif %}
+{% if closes %}<li>{% blocktranslate with t=closes|date:"H:i" %}Ответы принимаются до {{ t }}.{% endblocktranslate %}</li>{% endif %}
+<li>{% translate "Каждый ответ сохраняется сразу. Можно возвращаться к заданиям и менять ответы до завершения." %}</li>
+<li>{% translate "Билет откроется только на этом устройстве. Не закрывайте страницу и не передавайте код." %}</li>
+</ul>
+<form method="post">{% csrf_token %}<input type="hidden" name="confirm" value="1"><button class="btn">{% translate "Начать" %}</button></form></div>{% endblock %}

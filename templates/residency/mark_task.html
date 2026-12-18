@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% blocktranslate with b=p.blind n=t.n %}Работа № {{ b }}, задание {{ n }}{% endblocktranslate %}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'residency:marking' c.pk %}">{% translate "Проверка ответов" %}</a> ›</p>
+<span class="kind">{{ part }} · {{ ref.title }}</span>
+<h1>{% blocktranslate with b=p.blind n=t.n %}Работа № {{ b }}, задание {{ n }}{% endblocktranslate %}</h1>
+{% if others %}<p class="small muted">{% blocktranslate count n=others %}Это задание уже проверил {{ n }} экзаменатор — его оценки вам не показываются.{% plural %}Это задание уже проверили экзаменаторов: {{ n }} — их оценки вам не показываются.{% endblocktranslate %}</p>{% endif %}
+<details class="card"><summary>{% translate "Условие задания" %}</summary>
+{% for b in t.blocks %}{% if b.p %}<p>{{ b.p|linebreaksbr }}</p>{% else %}<div class="tbl"><table><tbody>{% for row in b.table %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}{% endfor %}</details>
+{% if errors %}<div class="msg error">{% translate "Поставьте балл по каждому вопросу (в пределах максимума)." %}</div>{% endif %}
+<form method="post" class="f" style="max-width:none">{% csrf_token %}
+{% for r in rows %}<div class="card"><h2>{{ forloop.counter }}. {{ r.q }}</h2>
+<p class="small muted">{% translate "Ответ ординатора" %}</p><p>{% if r.answer %}{{ r.answer|linebreaksbr }}{% else %}<span class="pill bad">{% translate "нет ответа" %}</span>{% endif %}</p>
+<p class="small muted">{% translate "Эталон" %}</p><p>{{ r.ref }}</p>
+<div class="scale5" role="radiogroup" style="grid-template-columns:repeat({{ r.choices|length }},1fr);max-width:260px">{% for x in r.choices %}<label><input type="radio" name="s{{ r.j }}" value="{{ x }}"{% if r.current == x %} checked{% endif %} required>{{ x }}</label>{% endfor %}</div></div>{% endfor %}
+{% if two %}<p class="small muted">{% translate "2 — верный, полный и безопасный ответ; 1 — частично верный без опасного решения; 0 — неверный, отсутствующий или клинически опасный." %}</p>{% endif %}
+<label class="row" style="font-weight:400"><input type="checkbox" name="critical" value="1"{% if mine.critical %} checked{% endif %}> {% translate "Критическая ошибка" %}{% if ref.critical %}: {{ ref.critical }}{% endif %}</label>
+<div><button class="btn">{% translate "Сохранить и к следующему" %}</button></div></form>
+{% endblock %}

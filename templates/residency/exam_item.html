@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% blocktranslate %}Задание {{ n }} из {{ total }}{% endblocktranslate %}{% endblock %}
+{% block content %}
+<div class="exam-bar"><span>{% blocktranslate %}Задание {{ n }} из {{ total }}{% endblocktranslate %}</span>{% if deadline %}<span class="exam-timer" id="exam-timer" data-deadline="{{ deadline }}" aria-live="off"></span>{% endif %}</div>
+<form method="post" class="f exam" id="exam-form">{% csrf_token %}
+<div class="card">
+{% if q %}<span class="kind">{% translate "Тестовое задание" %}</span>
+<p class="exam-text">{{ q.stem|linebreaksbr }}</p>
+<div class="exam-options" role="radiogroup">{% for letter, text, chosen in options %}<label><input type="radio" name="a" value="{{ letter }}"{% if chosen %} checked{% endif %}><b>{{ letter }}.</b> <span>{{ text }}</span></label>{% endfor %}</div>
+{% else %}<span class="kind">{{ part }} · {% blocktranslate with t=task.n %}задание {{ t }}{% endblocktranslate %}</span>
+{% for b in task.blocks %}{% if b.p %}<p class="exam-text">{{ b.p|linebreaksbr }}</p>{% else %}<div class="tbl"><table><tbody>{% for row in b.table %}<tr>{% for cell in row %}{% if forloop.parentloop.first %}<th>{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}{% endfor %}
+{% for j, text, value in questions %}<div><label for="q{{ j }}">{{ forloop.counter }}. {{ text }}</label><textarea id="q{{ j }}" name="q{{ j }}" rows="3" maxlength="5000">{{ value }}</textarea></div>{% endfor %}
+{% endif %}
+</div>
+<div class="row between">{% if n > 1 %}<button class="btn ghost" name="go" value="{{ n|add:'-1' }}">← {% translate "Назад" %}</button>{% else %}<span></span>{% endif %}
+{% if n < total %}<button class="btn" name="go" value="{{ n|add:'1' }}">{% translate "Сохранить и дальше" %} →</button>{% else %}<button class="btn" name="go" value="finish">{% translate "Сохранить и завершить" %}</button>{% endif %}</div>
+<div class="card"><p class="small muted">{% translate "Все задания (закрашены — с ответом). Ответ сохраняется при переходе." %}</p>
+<div class="exam-nav">{% for i, ok in nav %}<button name="go" value="{{ i }}" class="{% if ok %}done{% endif %}{% if i == n %} cur{% endif %}"{% if i == n %} aria-current="step"{% endif %}>{{ i }}</button>{% if i == n_sba %}<span class="exam-sep"></span>{% endif %}{% endfor %}</div>
+<p><button class="btn ghost small" name="go" value="finish">{% translate "Завершить экзамен" %}</button></p></div>
+</form>
+<p class="small muted" id="exam-saved" aria-live="polite"></p>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'exam.js' %}" defer></script>{% endblock %}

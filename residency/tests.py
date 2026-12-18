@@ -260,7 +260,7 @@ class Block2SectionTests(ResidencyBase):
         self.assertContains(page, "Сердечно-сосудистые заболевания")
 
 
-def key_docx(title="Терапия (вымышленный пример) — билеты № 1–2", tickets=None, maxima=(30, 15, 15, 16), n=30):
+def key_docx(title="Терапия (вымышленный пример) — билеты № 1–2", tickets=None, maxima=(30, 15, 15, 16), n=30, refs=None):
     """Вымышленный файл ключей той же структуры, что у комиссии: таблица разделов, спецификация, ключи SBA по билетам."""
     import docx
 
@@ -288,8 +288,18 @@ def key_docx(title="Терапия (вымышленный пример) — б�
             c.text = v
         for i, a in enumerate(letters, start=1):
             cells = t.add_row().cells
-            for c, v in zip(cells, (str(i), str(100 + i), ("КАР" if i <= n // 2 else "ДЫХ") + " / Б", a, "—")):
+            for c, v in zip(cells, (str(i), str(100 + i), ("КАР" if i <= n // 2 else "ДЫХ") + " / Б", a,
+                                    f"вариант {a} к заданию {i}")):
                 c.text = v
+        for task_n, task_title, critical, answers_ in (refs or {}).get(num, []):
+            d.add_paragraph(f"Задание {task_n}. {task_title} (10 баллов)")
+            d.add_paragraph(f"Критическая ошибка: {critical}")
+            t = d.add_table(rows=1, cols=3)
+            for c, v in zip(t.rows[0].cells, ("№ вопроса", "Эталонный ответ", "Баллы")):
+                c.text = v
+            for j, (ans, mx) in enumerate(answers_, start=1):
+                cells = t.add_row().cells
+                cells[0].text, cells[1].text, cells[2].text = str(j), ans, f"0–{mx}"
     buf = BytesIO()
     d.save(buf)
     return SimpleUploadedFile("keys.docx", buf.getvalue())
@@ -345,7 +355,8 @@ class TicketCycleTests(ResidencyBase):
         r = self.post("keys", key_docx())
         self.assertEqual(r.status_code, 302)
         k = TicketKey.objects.get(cycle=self.tc, direction="therapy", number=1)
-        self.assertEqual((len(k.items), k.items[0], k.maxima), (30, {"bank": 101, "code": "КАР", "level": "Б", "key": "A"},
+        self.assertEqual((len(k.items), k.items[0], k.maxima), (30, {"bank": 101, "code": "КАР", "level": "Б", "key": "A",
+                                                                                        "answer": "вариант A к заданию 1"},
                                                                 {"cca": 30.0, "kfq": 15.0, "int": 15.0, "urg": 16.0}))
         self.assertEqual(TicketKey.objects.filter(cycle=self.tc).count(), 2)
         self.assertTrue(AuditLog.objects.filter(description__contains="ключи билетов (therapy, № 1, 2)").exists())

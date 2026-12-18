@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Завершить экзамен" %}{% endblock %}
+{% block content %}<div class="card" style="max-width:720px"><h1>{% translate "Завершить экзамен?" %}</h1>
+{% if missing %}<div class="msg error">{% blocktranslate count n=missing|length %}Без ответа {{ n }} задание:{% plural %}Без ответа заданий: {{ n }}:{% endblocktranslate %}
+{% for m in missing %}<a href="{% url 'exam:item' p.code m %}">{{ m }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+{% else %}<p>{% blocktranslate %}На все {{ total }} заданий есть ответы.{% endblocktranslate %}</p>{% endif %}
+<p>{% translate "После завершения изменить ответы будет нельзя." %}</p>
+<div class="row"><a class="btn ghost" href="{% url 'exam:item' p.code 1 %}">{% translate "Вернуться к заданиям" %}</a>
+<form method="post">{% csrf_token %}<input type="hidden" name="confirm" value="1"><button class="btn">{% translate "Да, завершить" %}</button></form></div></div>{% endblock %}

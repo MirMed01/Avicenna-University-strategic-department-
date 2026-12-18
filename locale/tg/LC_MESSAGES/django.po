@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 11:59+0500\n"
+"POT-Creation-Date: 2026-12-18 12:49+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -308,7 +308,7 @@ msgstr "Барои баҳоҳои «беҳбудиро талаб мекунад
 msgid "название документа"
 msgstr "номи ҳуҷҷат"
 
-#: accreditation/models.py:82 residency/models.py:113
+#: accreditation/models.py:82 residency/models.py:122
 msgid "файл"
 msgstr "файл"
 
@@ -941,6 +941,7 @@ msgstr ""
 #: core/config.py:87 core/config.py:90 core/config.py:92 core/config.py:94
 #: core/nav.py:24 residency/apps.py:8 templates/residency/cycle.html:4
 #: templates/residency/index.html:2 templates/residency/items.html:4
+#: templates/residency/marking.html:4 templates/residency/online.html:4
 #: templates/residency/profile.html:4
 #: templates/residency/profile_ticket.html:4
 #: templates/residency/residents.html:4
@@ -1223,7 +1224,7 @@ msgid "Значение %(year)s"
 msgstr "Қимати %(year)s"
 
 #: dashboard/reports.py:38 dashboard/reports.py:81
-#: templates/dashboard/index.html:29
+#: templates/dashboard/index.html:29 templates/residency/online.html:29
 msgid "Состояние"
 msgstr "Ҳолат"
 
@@ -1268,6 +1269,7 @@ msgid "Группа"
 msgstr "Гурӯҳ"
 
 #: dashboard/reports.py:51 templates/feedback/index.html:6
+#: templates/residency/online.html:29
 msgid "Ответов"
 msgstr "Ҷавобҳо"
 
@@ -1389,11 +1391,11 @@ msgstr ""
 "барнома мегузарад ва нигоҳ намедорад. Бе сатри «Калид» дар ҳуҷайраҳо — 1 "
 "(дуруст) ё 0 (нодуруст)."
 
-#: exams/forms.py:26 residency/forms.py:45
+#: exams/forms.py:26 residency/forms.py:55
 msgid "Нужен файл Excel в формате .xlsx."
 msgstr "Файли Excel дар формати .xlsx лозим аст."
 
-#: exams/forms.py:28 residency/forms.py:47
+#: exams/forms.py:28 residency/forms.py:57
 msgid "Файл больше 5 МБ."
 msgstr "Файл аз 5 МБ калонтар аст."
 
@@ -1425,7 +1427,7 @@ msgstr "навъи назорат"
 msgid "дата экзамена"
 msgstr "санаи имтиҳон"
 
-#: exams/models.py:19 norms/models.py:98 residency/models.py:65
+#: exams/models.py:19 norms/models.py:98 residency/models.py:71
 msgid "примечание"
 msgstr "эзоҳ"
 
@@ -1457,7 +1459,7 @@ msgstr "Намунаи файлро дар саҳифаи «Таҳлили те�
 msgid "Студент"
 msgstr "Донишҷӯ"
 
-#: exams/views.py:110
+#: exams/views.py:110 templates/residency/online.html:10
 msgid "Ключ"
 msgstr "Калид"
 
@@ -1696,6 +1698,8 @@ msgstr "Масалан: «дарси дотсент N, курси 3»."
 
 #: inspections/models.py:112 templates/norms/index.html:10
 #: templates/processes/detail.html:21 templates/processes/index.html:26
+#: templates/residency/online.html:12 templates/residency/online.html:13
+#: templates/residency/online.html:14
 msgid "нет"
 msgstr "не"
 
@@ -2266,7 +2270,7 @@ msgstr "Ҳар қадар кам, ҳамон қадар беҳтар"
 msgid "единица"
 msgstr "воҳид"
 
-#: norms/models.py:93 residency/models.py:108
+#: norms/models.py:93 residency/models.py:114
 msgid "направление"
 msgstr "самт"
 
@@ -2819,7 +2823,87 @@ msgstr ""
 "Равандҳои калидӣ ё нишондиҳандаҳои Стратегия 4.2/4.3 нестанд — чизе барои "
 "сабт нест."
 
-#: residency/forms.py:29
+#: residency/exam_views.py:53 residency/exam_views.py:158
+msgid "Ответы приняты"
+msgstr "Ҷавобҳо қабул шуданд"
+
+#: residency/exam_views.py:53 residency/exam_views.py:158
+msgid "Экзамен завершён, ответы сохранены. Результаты сообщит Центр."
+msgstr ""
+"Имтиҳон анҷом ёфт, ҷавобҳо нигоҳ дошта шуданд. Натиҷаҳоро Марказ хабар "
+"медиҳад."
+
+#: residency/exam_views.py:56
+msgid "Экзамен ещё не начался"
+msgstr "Имтиҳон ҳанӯз оғоз нашудааст"
+
+#: residency/exam_views.py:56
+#, python-format
+msgid "Билет откроется %(t)s. Обновите страницу в это время."
+msgstr "Билет %(t)s кушода мешавад. Дар ҳамин вақт саҳифаро нав кунед."
+
+#: residency/exam_views.py:58
+msgid "Экзамен закрыт"
+msgstr "Имтиҳон пӯшида шуд"
+
+#: residency/exam_views.py:58
+msgid "Время экзамена истекло. Обратитесь к наблюдателю."
+msgstr "Вақти имтиҳон ба охир расид. Ба нозир муроҷиат кунед."
+
+#: residency/exam_views.py:60
+msgid "Код уже используется"
+msgstr "Рамз аллакай истифода мешавад"
+
+#: residency/exam_views.py:61
+msgid ""
+"Билет открыт на другом устройстве. Если телефон разрядился или сломался, "
+"обратитесь к наблюдателю: Центр разрешит продолжить на этом устройстве с "
+"сохранёнными ответами."
+msgstr ""
+"Билет дар дастгоҳи дигар кушода шудааст. Агар телефон хомӯш ё вайрон шуда "
+"бошад, ба нозир муроҷиат кунед: Марказ иҷозат медиҳад, ки дар ҳамин дастгоҳ "
+"бо ҷавобҳои нигоҳдошта идома диҳед."
+
+#: residency/exam_views.py:82
+msgid "Билет не готов"
+msgstr "Билет омода нест"
+
+#: residency/exam_views.py:82
+msgid "Тексты этого билета ещё не загружены. Обратитесь к наблюдателю."
+msgstr "Матнҳои ин билет ҳанӯз бор карда нашудаанд. Ба нозир муроҷиат кунед."
+
+#: residency/exam_views.py:171
+msgid "Файл билетов (.docx)"
+msgstr "Файли билетҳо (.docx)"
+
+#: residency/exam_views.py:183
+#, python-format
+msgid "Билет № %(t)s: сначала загрузите ключ этого билета."
+msgstr "Билети № %(t)s: аввал калиди ин билетро бор кунед."
+
+#: residency/exam_views.py:186 residency/exam_views.py:189
+#, python-format
+msgid "Билет № %(t)s: %(p)s"
+msgstr "Билети № %(t)s: %(p)s"
+
+#: residency/exam_views.py:203
+#, python-format
+msgid "Загрузить тексты билетов: %(c)s"
+msgstr "Бор кардани матнҳои билетҳо: %(c)s"
+
+#: residency/exam_views.py:205
+msgid ""
+"Файл «Экзаменационные билеты» (экземпляр ординатора) по одному направлению. "
+"Сначала загрузите ключи. Программа сверит каждый билет с ключом: число "
+"заданий, текст верного варианта, эталон на каждый вопрос открытых заданий и "
+"сумму баллов. При любом расхождении файл не принимается."
+msgstr ""
+"Файли «Билетҳои имтиҳонӣ» (нусхаи ординатор) аз рӯи як самт. Аввал калидҳоро"
+" бор кунед. Барнома ҳар билетро бо калид муқоиса мекунад: шумораи супоришҳо,"
+" матни варианти дуруст, намунаи ҷавоб ба ҳар саволи супоришҳои кушода ва "
+"ҷамъи холҳо. Ҳангоми ҳар гуна номувофиқатӣ файл қабул намешавад."
+
+#: residency/forms.py:32
 msgid ""
 "Результаты уже загружены — формат экзамена менять нельзя. Создайте новый "
 "цикл."
@@ -2827,7 +2911,21 @@ msgstr ""
 "Натиҷаҳо аллакай бор шудаанд — шакли имтиҳонро иваз кардан мумкин нест. "
 "Давраи нав созед."
 
-#: residency/forms.py:34
+#: residency/forms.py:35
+msgid ""
+"Экзамен в системе проводится только в формате «Экзаменационные билеты»."
+msgstr ""
+"Имтиҳон дар система танҳо дар шакли «Билетҳои имтиҳонӣ» гузаронида мешавад."
+
+#: residency/forms.py:37
+msgid "Конец экзамена должен быть позже начала."
+msgstr "Анҷоми имтиҳон бояд баъд аз оғоз бошад."
+
+#: residency/forms.py:39
+msgid "Укажите и конец экзамена: без него код действовал бы бессрочно."
+msgstr "Анҷоми имтиҳонро низ нишон диҳед: бе он рамз бемӯҳлат амал мекард."
+
+#: residency/forms.py:44
 msgid ""
 "Заполните все три стандарта блока по возрастанию: 0 < S1 < S2 < S3 < 100 — "
 "или оставьте все три пустыми (тогда действуют предварительные ориентиры)."
@@ -2835,19 +2933,19 @@ msgstr ""
 "Ҳар се стандарти блокро бо тартиби афзоиш пур кунед: 0 < S1 < S2 < S3 < 100 "
 "— ё ҳар сеяшро холӣ гузоред (он гоҳ меъёрҳои пешакӣ амал мекунанд)."
 
-#: residency/forms.py:40
+#: residency/forms.py:50
 msgid "Файл Excel (.xlsx)"
 msgstr "Файли Excel (.xlsx)"
 
-#: residency/forms.py:52
+#: residency/forms.py:62
 msgid "Файл ключей (.docx)"
 msgstr "Файли калидҳо (.docx)"
 
-#: residency/forms.py:57
+#: residency/forms.py:67
 msgid "Нужен файл Word в формате .docx."
 msgstr "Файли Word дар формати .docx лозим аст."
 
-#: residency/forms.py:59
+#: residency/forms.py:69
 msgid "Файл больше 10 МБ."
 msgstr "Файл аз 10 МБ калон аст."
 
@@ -2981,12 +3079,12 @@ msgstr "супориши %(i)s: як ҳарфи A–E ё холӣ лозим а�
 msgid "столбец critical: нужно целое число не меньше 0"
 msgstr "сутуни critical: адади бутуни на камтар аз 0 лозим аст"
 
-#: residency/keys.py:42
+#: residency/keys.py:46
 msgid "Не удалось прочитать файл. Нужен файл ключей в формате Word (.docx)."
 msgstr ""
 "Файлро хондан нашуд. Файли калидҳо дар формати Word (.docx) лозим аст."
 
-#: residency/keys.py:53
+#: residency/keys.py:49 residency/keys.py:147
 msgid ""
 "В начале файла не найдено направление (терапия, акушерство и гинекология, "
 "хирургия, педиатрия)."
@@ -2994,23 +3092,23 @@ msgstr ""
 "Дар аввали файл самт ёфт нашуд (терапия, акушерӣ ва гинекология, ҷарроҳӣ, "
 "педиатрия)."
 
-#: residency/keys.py:81
+#: residency/keys.py:90
 msgid "Таблица ключа SBA стоит раньше заголовка «БИЛЕТ № …»."
 msgstr "Ҷадвали калиди SBA пеш аз сарлавҳаи «БИЛЕТ № …» омадааст."
 
-#: residency/keys.py:89
+#: residency/keys.py:98
 #, python-format
 msgid "Билет № %(t)s, задание %(n)s: ответ «%(a)s» — нужна одна буква A–E."
 msgstr ""
 "Билети № %(t)s, супориши %(n)s: ҷавоби «%(a)s» — як ҳарфи A–E лозим аст."
 
-#: residency/keys.py:96
+#: residency/keys.py:106
 #, python-format
 msgid "В таблице «Раздел | Заданий | За 1 | Макс.» нет максимума для: %(p)s."
 msgstr ""
 "Дар ҷадвали «Раздел | Заданий | За 1 | Макс.» ҳадди аксар нест барои: %(p)s."
 
-#: residency/keys.py:98
+#: residency/keys.py:108
 msgid ""
 "Не найдено ни одного билета: нужны заголовки «БИЛЕТ № …» и таблицы «№ билета"
 " | № банка | Тема / сложность | Ответ»."
@@ -3018,13 +3116,77 @@ msgstr ""
 "Ягон билет ёфт нашуд: сарлавҳаҳои «БИЛЕТ № …» ва ҷадвалҳои «№ билета | № "
 "банка | Тема / сложность | Ответ» лозиманд."
 
-#: residency/keys.py:101
+#: residency/keys.py:111
 #, python-format
 msgid ""
 "Билет № %(t)s: в ключе %(k)s заданий SBA, а по таблице разделов — %(m)s."
 msgstr ""
 "Билети № %(t)s: дар калид %(k)s супориши SBA, вале аз рӯи ҷадвали бахшҳо — "
 "%(m)s."
+
+#: residency/keys.py:144
+msgid "Не удалось прочитать файл. Нужен файл билетов в формате Word (.docx)."
+msgstr "Файлро хондан нашуд. Файли билетҳо дар шакли Word (.docx) лозим аст."
+
+#: residency/keys.py:191
+msgid ""
+"Не найдено ни одного задания SBA: нужны «ЭКЗАМЕНАЦИОННЫЙ БИЛЕТ № …» и раздел"
+" «I. …»."
+msgstr ""
+"Ягон супориши SBA ёфт нашуд: «ЭКЗАМЕНАЦИОННЫЙ БИЛЕТ № …» ва бахши «I. …» "
+"лозим аст."
+
+#: residency/keys.py:195
+#, python-format
+msgid ""
+"Билет № %(t)s, задание %(n)s: не найдены вопросы (абзац «Вопросы», затем «1."
+" …»)."
+msgstr ""
+"Билети № %(t)s, супориши %(n)s: саволҳо ёфт нашуданд (сарсатри «Вопросы», "
+"баъд «1. …»)."
+
+#: residency/keys.py:221
+#, python-format
+msgid ""
+"Билет № %(t)s, задание %(n)s: не найдены варианты ответа (строки «A. …», «B."
+" …»)."
+msgstr ""
+"Билети № %(t)s, супориши %(n)s: вариантҳои ҷавоб ёфт нашуданд (сатрҳои «A. "
+"…», «B. …»)."
+
+#: residency/keys.py:232
+#, python-format
+msgid "задание %(n)s: в ключе нет эталонов"
+msgstr "супориши %(n)s: дар калид намунаи ҷавоб нест"
+
+#: residency/keys.py:235
+#, python-format
+msgid "задание %(n)s: вопросов в билете %(q)s, эталонов в ключе %(k)s"
+msgstr "супориши %(n)s: дар билет %(q)s савол, дар калид %(k)s намунаи ҷавоб"
+
+#: residency/keys.py:240
+#, python-format
+msgid "раздел %(p)s: сумма баллов эталонов %(s)s, а максимум раздела %(m)s"
+msgstr ""
+"бахши %(p)s: ҷамъи холҳои намунаҳо %(s)s, аммо ҳадди аксари бахш %(m)s"
+
+#: residency/keys.py:254
+#, python-format
+msgid "в билете %(q)s заданий SBA, в ключе — %(k)s"
+msgstr "дар билет %(q)s супориши SBA, дар калид — %(k)s"
+
+#: residency/keys.py:258
+#, python-format
+msgid "задание %(n)s: в билете нет варианта %(a)s"
+msgstr "супориши %(n)s: дар билет варианти %(a)s нест"
+
+#: residency/keys.py:260
+#, python-format
+msgid ""
+"задание %(n)s: вариант %(a)s в билете не совпадает с верным ответом в ключе"
+msgstr ""
+"супориши %(n)s: варианти %(a)s дар билет бо ҷавоби дуруст дар калид мувофиқ "
+"нест"
 
 #: residency/labels.py:6
 msgid "Фундаментальные медицинские знания"
@@ -3056,7 +3218,7 @@ msgid "Неотложные состояния"
 msgstr "Ҳолатҳои таъхирнопазир"
 
 #: residency/labels.py:13 templates/residency/profile.html:16
-#: templates/residency/profile_ticket.html:16
+#: templates/residency/profile_ticket.html:20
 msgid "Безопасность пациента"
 msgstr "Бехатарии бемор"
 
@@ -3350,11 +3512,11 @@ msgstr "ихтисоси ординатура"
 msgid "год обучения"
 msgstr "соли таҳсил"
 
-#: residency/models.py:24
+#: residency/models.py:24 templates/residency/online.html:19
 msgid "1-й год"
 msgstr "соли 1-ум"
 
-#: residency/models.py:24
+#: residency/models.py:24 templates/residency/online.html:19
 msgid "2-й год"
 msgstr "соли 2-юм"
 
@@ -3446,48 +3608,93 @@ msgstr "Блоки I: хатои стандартии ченкунӣ (холҳо
 msgid "Блок II: стандартная ошибка измерения (шкальные баллы)"
 msgstr "Блоки II: хатои стандартии ченкунӣ (холҳои шкалавӣ)"
 
-#: residency/models.py:71
+#: residency/models.py:65
+msgid "экзамен в системе: начало"
+msgstr "имтиҳон дар система: оғоз"
+
+#: residency/models.py:66
+msgid ""
+"С этого времени коды ординаторов открывают билет. Пусто — экзамен в системе "
+"не проводится."
+msgstr ""
+"Аз ҳамин вақт рамзҳои ординаторҳо билетро мекушоянд. Холӣ — имтиҳон дар "
+"система гузаронида намешавад."
+
+#: residency/models.py:67
+msgid "экзамен в системе: конец"
+msgstr "имтиҳон дар система: анҷом"
+
+#: residency/models.py:68
+msgid "После этого времени ответы не принимаются."
+msgstr "Баъд аз ин вақт ҷавобҳо қабул намешаванд."
+
+#: residency/models.py:69
+msgid "время на билет, минут"
+msgstr "вақт барои билет, дақиқа"
+
+#: residency/models.py:70
+msgid "Отсчёт — с момента, когда ординатор нажал «Начать»."
+msgstr "Ҳисоб — аз лаҳзае, ки ординатор «Оғоз»-ро пахш кард."
+
+#: residency/models.py:77
 msgid "цикл IMCA"
 msgstr "давраи IMCA"
 
-#: residency/models.py:72
+#: residency/models.py:78
 msgid "циклы IMCA"
 msgstr "давраҳои IMCA"
 
-#: residency/models.py:91
+#: residency/models.py:97
 msgid "рекомендации и план развития (куратор)"
 msgstr "тавсияҳо ва нақшаи рушд (куратор)"
 
-#: residency/models.py:92
+#: residency/models.py:98
 msgid "Темы, источники, формы обучения, срок повторной оценки (форма Ф-10)."
 msgstr ""
 "Мавзӯъҳо, манбаъҳо, шаклҳои таълим, мӯҳлати арзёбии такрорӣ (шакли Ф-10)."
 
-#: residency/models.py:96
+#: residency/models.py:102
 msgid "результат IMCA"
 msgstr "натиҷаи IMCA"
 
-#: residency/models.py:97
+#: residency/models.py:103
 msgid "результаты IMCA"
 msgstr "натиҷаҳои IMCA"
 
-#: residency/models.py:109 residency/views.py:239
+#: residency/models.py:115 residency/models.py:141 residency/views.py:241
 msgid "номер билета"
 msgstr "рақами билет"
 
-#: residency/models.py:119
+#: residency/models.py:128
 msgid "ключ билета"
 msgstr "калиди билет"
 
-#: residency/models.py:120
+#: residency/models.py:129
 msgid "ключи билетов"
 msgstr "калидҳои билетҳо"
+
+#: residency/models.py:143
+msgid "номер работы для экзаменаторов"
+msgstr "рақами кор барои имтиҳонгирандагон"
+
+#: residency/models.py:154
+msgid "допуск к экзамену"
+msgstr "иҷозат ба имтиҳон"
+
+#: residency/models.py:155
+msgid "допуски к экзамену"
+msgstr "иҷозатҳо ба имтиҳон"
+
+#: residency/models.py:168
+msgid "критическая ошибка"
+msgstr "хатои ҷиддӣ"
 
 #: residency/views.py:55
 msgid "Данные"
 msgstr "Маълумот"
 
 #: residency/views.py:94 templates/residency/cycle.html:46
+#: templates/residency/online.html:29
 msgid "Ординатор"
 msgstr "Ординатор"
 
@@ -3575,119 +3782,120 @@ msgstr ""
 " (холҳои ҳадди аксар бо назардошти супоришҳои хориҷшуда), баъд — як сатр "
 "барои ҳар ординатор. Боркунии такрорӣ натиҷаҳоро иваз мекунад."
 
-#: residency/views.py:225
+#: residency/views.py:227
 #, python-format
 msgid "Загрузить ключи билетов: %(c)s"
 msgstr "Бор кардани калидҳои билетҳо: %(c)s"
 
-#: residency/views.py:227
+#: residency/views.py:229
 msgid ""
 "Файл «Ключи, эталонные ответы и критерии оценивания» по одному направлению. "
-"Программа берёт из него только буквы ответов SBA, коды разделов и максимумы;"
-" тексты заданий и эталоны не сохраняются. Повторная загрузка заменяет ключи "
-"тех же билетов."
+"Программа берёт из него буквы ответов SBA, коды разделов, максимумы и "
+"эталоны открытых заданий (эталоны видят только экзаменаторы при проверке). "
+"Повторная загрузка заменяет ключи тех же билетов."
 msgstr ""
 "Файли «Калидҳо, ҷавобҳои намунавӣ ва меъёрҳои арзёбӣ» аз рӯи як самт. "
-"Барнома аз он танҳо ҳарфҳои ҷавобҳои SBA, рамзҳои бахшҳо ва ҳадди аксарро "
-"мегирад; матни супоришҳо ва намунаҳо нигоҳ дошта намешаванд. Бори дубора бор"
-" кардан калидҳои ҳамон билетҳоро иваз мекунад."
+"Барнома аз он ҳарфҳои ҷавобҳои SBA, рамзҳои бахшҳо, ҳадди аксар ва намунаҳои"
+" ҷавоби супоришҳои кушодаро мегирад (намунаҳоро танҳо имтиҳонгирандагон "
+"ҳангоми санҷиш мебинанд). Бори дубора бор кардан калидҳои ҳамон билетҳоро "
+"иваз мекунад."
 
-#: residency/views.py:238 residency/views.py:285
+#: residency/views.py:240 residency/views.py:287
 msgid "Столбец"
 msgstr "Сутун"
 
-#: residency/views.py:238 residency/views.py:285
+#: residency/views.py:240 residency/views.py:287
 msgid "Что в нём"
 msgstr "Дар он чӣ аст"
 
-#: residency/views.py:238
+#: residency/views.py:240
 msgid "код ординатора (как в списке ординаторов)"
 msgstr "рамзи ординатор (мисли рӯйхати ординаторон)"
 
-#: residency/views.py:239
+#: residency/views.py:241
 msgid "буква ответа на задание SBA; пусто — нет ответа"
 msgstr "ҳарфи ҷавоб ба супориши SBA; холӣ — ҷавоб нест"
 
-#: residency/views.py:240
+#: residency/views.py:242
 #, python-format
 msgid "%(l)s — набранный балл по рубрикам"
 msgstr "%(l)s — холи гирифта аз рӯи рубрикаҳо"
 
-#: residency/views.py:241
+#: residency/views.py:243
 msgid "число критических ошибок (после экспертной проверки)"
 msgstr "шумораи хатоҳои ҷиддӣ (пас аз санҷиши коршиносон)"
 
-#: residency/views.py:242 residency/views.py:293
+#: residency/views.py:244 residency/views.py:295
 msgid "темы критических ошибок (без текста заданий)"
 msgstr "мавзӯъҳои хатогиҳои ҷиддӣ (бе матни супоришҳо)"
 
-#: residency/views.py:245 residency/views.py:297
+#: residency/views.py:247 residency/views.py:299
 msgid "Пояснения"
 msgstr "Шарҳҳо"
 
-#: residency/views.py:281
+#: residency/views.py:283
 msgid "Максимум"
 msgstr "Максимум"
 
-#: residency/views.py:283
+#: residency/views.py:285
 msgid "неотложные состояния"
 msgstr "ҳолатҳои таъхирнопазир"
 
-#: residency/views.py:285
+#: residency/views.py:287
 msgid "логин ординатора на платформе тестирования"
 msgstr "логини ординатор дар платформаи тестӣ"
 
-#: residency/views.py:286
+#: residency/views.py:288
 msgid "язык экзамена: ru или tg"
 msgstr "забони имтиҳон: ru ё tg"
 
-#: residency/views.py:289
+#: residency/views.py:291
 #, python-format
 msgid "Блок %(b)s: %(l)s — набранный балл"
 msgstr "Блоки %(b)s: %(l)s — холи гирифташуда"
 
-#: residency/views.py:290
+#: residency/views.py:292
 #, python-format
 msgid "Блок %(b)s: субтест безопасности, %%"
 msgstr "Блоки %(b)s: субтести бехатарӣ, %%"
 
-#: residency/views.py:291
+#: residency/views.py:293
 #, python-format
 msgid "Блок %(b)s: число критических ошибок"
 msgstr "Блоки %(b)s: шумораи хатогиҳои ҷиддӣ"
 
-#: residency/views.py:296
+#: residency/views.py:298
 #, python-format
 msgid "Блок II, %(d)s: %(t)s, %%"
 msgstr "Блоки II, %(d)s: %(t)s, %%"
 
-#: residency/views.py:311
+#: residency/views.py:317
 msgid "Прочие кафедры (малые группы)"
 msgstr "Кафедраҳои дигар (гурӯҳҳои хурд)"
 
-#: residency/views.py:312
+#: residency/views.py:318
 msgid "Прочие направления"
 msgstr "Самтҳои дигар"
 
-#: residency/views.py:352 templates/residency/cycle.html:36
+#: residency/views.py:359 templates/residency/cycle.html:36
 #, python-format
 msgid "Блок II — разделы: %(d)s"
 msgstr "Блоки II — бахшҳо: %(d)s"
 
-#: residency/views.py:358 templates/residency/cycle.html:12
+#: residency/views.py:365 templates/residency/cycle.html:12
 #: templates/residency/cycle.html:46 templates/residency/profile.html:12
 #: templates/residency/profile.html:17 templates/residency/profile.html:21
 msgid "Блок I"
 msgstr "Блоки I"
 
-#: residency/views.py:358 templates/residency/cycle.html:13
+#: residency/views.py:365 templates/residency/cycle.html:13
 #: templates/residency/cycle.html:46 templates/residency/profile.html:13
 #: templates/residency/profile.html:17 templates/residency/profile.html:21
 msgid "Блок II"
 msgstr "Блоки II"
 
-#: residency/views.py:372 templates/residency/profile.html:33
-#: templates/residency/profile_ticket.html:33
+#: residency/views.py:379 templates/residency/profile.html:33
+#: templates/residency/profile_ticket.html:37
 msgid "Рекомендации и план развития"
 msgstr "Тавсияҳо ва нақшаи рушд"
 
@@ -3882,7 +4090,7 @@ msgid "Сохранить и к следующему не оценённому"
 msgstr "Нигоҳ доштан ва ба критерияи навбатии баҳонадода"
 
 #: templates/accreditation/assessment.html:13 templates/csrf_failure.html:8
-#: templates/inspections/fill.html:28
+#: templates/inspections/fill.html:28 templates/residency/exam_item.html:15
 msgid "Назад"
 msgstr "Бозгашт"
 
@@ -4013,6 +4221,7 @@ msgid "Показать"
 msgstr "Нишон додан"
 
 #: templates/accreditation/detail.html:29 templates/capa/index.html:8
+#: templates/residency/online.html:19
 msgid "все"
 msgstr "ҳама"
 
@@ -5477,7 +5686,7 @@ msgstr ""
 "барои ҳар сол пас аз санҷиш — %(f)s."
 
 #: templates/inspections/risk_plan.html:8 templates/residency/cycle.html:46
-#: templates/residency/profile_ticket.html:21
+#: templates/residency/profile_ticket.html:25
 msgid "Баллы"
 msgstr "Холҳо"
 
@@ -5656,7 +5865,7 @@ msgstr "Барои ислоҳ версияи нав созед."
 #: templates/norms/version.html:16 templates/norms/version.html:24
 #: templates/org/detail.html:11 templates/org/tree.html:16
 #: templates/portfolio/show.html:33 templates/residency/profile.html:33
-#: templates/residency/profile_ticket.html:33
+#: templates/residency/profile_ticket.html:37
 msgid "Изменить"
 msgstr "Тағйир додан"
 
@@ -5678,7 +5887,7 @@ msgid "Пунктов нет."
 msgstr "Бандҳо нестанд."
 
 #: templates/instruments/version.html:38 templates/residency/cycle.html:38
-#: templates/residency/profile_ticket.html:21
+#: templates/residency/profile_ticket.html:25
 msgid "Раздел"
 msgstr "Бахш"
 
@@ -6536,6 +6745,53 @@ msgstr "Сатҳ аз рӯи бехатарӣ паст карда шуд"
 msgid "Нет групп нужного размера."
 msgstr "Гурӯҳҳои андозаи лозимӣ нестанд."
 
+#: templates/residency/cards.html:3
+#, python-format
+msgid "Карточки — %(title)s"
+msgstr "Кортҳо — %(title)s"
+
+#: templates/residency/cards.html:11
+#, python-format
+msgid "Карточки экзамена: %(title)s"
+msgstr "Кортҳои имтиҳон: %(title)s"
+
+#: templates/residency/cards.html:12
+msgid ""
+"Распечатайте (Ctrl + P), разрежьте и выдайте каждому ординатору его карточку"
+" после проверки документа. Код личный и действует один раз, только во время "
+"экзамена."
+msgstr ""
+"Чоп кунед (Ctrl + P), бурида, ба ҳар ординатор пас аз санҷиши ҳуҷҷат корти "
+"ӯро диҳед. Рамз шахсӣ аст ва як маротиба, танҳо дар вақти имтиҳон амал "
+"мекунад."
+
+#: templates/residency/cards.html:13
+#, python-format
+msgid "Карточек: %(n)s."
+msgstr "Кортҳо: %(n)s."
+
+#: templates/residency/cards.html:13
+msgid "← к экзамену"
+msgstr "← ба имтиҳон"
+
+#: templates/residency/cards.html:14 templates/residency/exam_start.html:5
+#: templates/residency/profile_ticket.html:7
+#, python-format
+msgid "билет № %(t)s"
+msgstr "билети № %(t)s"
+
+#: templates/residency/cards.html:15
+#, python-format
+msgid ""
+"Наведите камеру телефона на QR или откройте<br>%(entry)s и введите код."
+msgstr ""
+"Камераи телефонро ба QR равона кунед ё<br>%(entry)s-ро кушода, рамзро ворид "
+"кунед."
+
+#: templates/residency/cards.html:16
+msgid "Неиспользованных карточек нет."
+msgstr "Корти истифоданашуда нест."
+
 #: templates/residency/cycle.html:6
 msgid "Стандарты и параметры"
 msgstr "Стандартҳо ва параметрҳо"
@@ -6543,6 +6799,11 @@ msgstr "Стандартҳо ва параметрҳо"
 #: templates/residency/cycle.html:6
 msgid "Ключи билетов"
 msgstr "Калидҳои билетҳо"
+
+#: templates/residency/cycle.html:6 templates/residency/online.html:2
+#: templates/residency/online.html:5
+msgid "Экзамен в системе"
+msgstr "Имтиҳон дар система"
 
 #: templates/residency/cycle.html:6 templates/residency/items.html:2
 msgid "Анализ заданий"
@@ -6663,7 +6924,7 @@ msgstr "Аз рӯи кафедраҳо"
 msgid "По направлениям Блока II"
 msgstr "Аз рӯи самтҳои Блоки II"
 
-#: templates/residency/cycle.html:35
+#: templates/residency/cycle.html:35 templates/residency/marking.html:10
 msgid "Направление"
 msgstr "Самт"
 
@@ -6719,13 +6980,154 @@ msgid ""
 msgstr ""
 "Танҳо ба Марказ ва мудири кафедраи ординатор намоён аст (Низомнома б. 10.3)."
 
-#: templates/residency/cycle.html:46
+#: templates/residency/cycle.html:46 templates/residency/online.html:10
+#: templates/residency/online.html:29
 msgid "Билет"
 msgstr "Билет"
 
 #: templates/residency/cycle.html:46
 msgid "Критические ошибки"
 msgstr "Хатогиҳои ҷиддӣ"
+
+#: templates/residency/cycle.html:48
+msgid "на проверке"
+msgstr "дар санҷиш"
+
+#: templates/residency/cycle.html:52 templates/residency/mark_task.html:4
+#: templates/residency/marking.html:2 templates/residency/marking.html:5
+#: templates/residency/online.html:6
+msgid "Проверка ответов"
+msgstr "Санҷиши ҷавобҳо"
+
+#: templates/residency/exam_entry.html:2 templates/residency/exam_entry.html:3
+#: templates/residency/exam_start.html:2
+msgid "Экзамен ординатора"
+msgstr "Имтиҳони ординатор"
+
+#: templates/residency/exam_entry.html:4
+msgid "Наведите камеру телефона на QR-код с карточки или введите код вручную."
+msgstr ""
+"Камераи телефонро ба рамзи QR-и корт равона кунед ё рамзро дастӣ ворид "
+"кунед."
+
+#: templates/residency/exam_entry.html:5
+msgid "Код с карточки"
+msgstr "Рамз аз корт"
+
+#: templates/residency/exam_entry.html:6
+msgid "Открыть билет"
+msgstr "Кушодани билет"
+
+#: templates/residency/exam_finish.html:2
+#: templates/residency/exam_item.html:19
+msgid "Завершить экзамен"
+msgstr "Анҷоми имтиҳон"
+
+#: templates/residency/exam_finish.html:3
+msgid "Завершить экзамен?"
+msgstr "Имтиҳонро анҷом диҳем?"
+
+#: templates/residency/exam_finish.html:4
+#, python-format
+msgid "Без ответа %(n)s задание:"
+msgid_plural "Без ответа заданий: %(n)s:"
+msgstr[0] "Супоришҳои бе ҷавоб: %(n)s:"
+msgstr[1] "Супоришҳои бе ҷавоб: %(n)s:"
+
+#: templates/residency/exam_finish.html:6
+#, python-format
+msgid "На все %(total)s заданий есть ответы."
+msgstr "Ба ҳамаи %(total)s супориш ҷавоб ҳаст."
+
+#: templates/residency/exam_finish.html:7
+msgid "После завершения изменить ответы будет нельзя."
+msgstr "Пас аз анҷом ҷавобҳоро иваз кардан мумкин нест."
+
+#: templates/residency/exam_finish.html:8
+msgid "Вернуться к заданиям"
+msgstr "Бозгашт ба супоришҳо"
+
+#: templates/residency/exam_finish.html:9
+msgid "Да, завершить"
+msgstr "Ҳа, анҷом диҳед"
+
+#: templates/residency/exam_item.html:2 templates/residency/exam_item.html:4
+#, python-format
+msgid "Задание %(n)s из %(total)s"
+msgstr "Супориши %(n)s аз %(total)s"
+
+#: templates/residency/exam_item.html:7
+msgid "Тестовое задание"
+msgstr "Супориши тестӣ"
+
+#: templates/residency/exam_item.html:10
+#, python-format
+msgid "задание %(t)s"
+msgstr "супориши %(t)s"
+
+#: templates/residency/exam_item.html:16
+msgid "Сохранить и дальше"
+msgstr "Нигоҳ доштан ва минбаъд"
+
+#: templates/residency/exam_item.html:16
+msgid "Сохранить и завершить"
+msgstr "Нигоҳ доштан ва анҷом"
+
+#: templates/residency/exam_item.html:17
+msgid "Все задания (закрашены — с ответом). Ответ сохраняется при переходе."
+msgstr ""
+"Ҳамаи супоришҳо (рангкардашуда — бо ҷавоб). Ҷавоб ҳангоми гузариш нигоҳ "
+"дошта мешавад."
+
+#: templates/residency/exam_start.html:6
+msgid "Если это не ваше имя — не начинайте, верните карточку наблюдателю."
+msgstr ""
+"Агар ин номи шумо набошад — оғоз накунед, кортро ба нозир баргардонед."
+
+#: templates/residency/exam_start.html:8
+#, python-format
+msgid "Тестовых заданий: %(n_sba)s — выберите один наиболее правильный ответ."
+msgstr ""
+"Супоришҳои тестӣ: %(n_sba)s — як ҷавоби аз ҳама дурустро интихоб кунед."
+
+#: templates/residency/exam_start.html:9
+#, python-format
+msgid ""
+"Открытых заданий: %(n_open)s — коротко и по существу ответьте на каждый "
+"вопрос."
+msgstr ""
+"Супоришҳои кушода: %(n_open)s — ба ҳар савол кӯтоҳ ва аз рӯи моҳият ҷавоб "
+"диҳед."
+
+#: templates/residency/exam_start.html:10
+#, python-format
+msgid "Время: %(duration)s минут с момента нажатия «Начать»."
+msgstr "Вақт: %(duration)s дақиқа аз лаҳзаи пахш кардани «Оғоз»."
+
+#: templates/residency/exam_start.html:11
+#, python-format
+msgid "Ответы принимаются до %(t)s."
+msgstr "Ҷавобҳо то %(t)s қабул мешаванд."
+
+#: templates/residency/exam_start.html:12
+msgid ""
+"Каждый ответ сохраняется сразу. Можно возвращаться к заданиям и менять "
+"ответы до завершения."
+msgstr ""
+"Ҳар ҷавоб фавран нигоҳ дошта мешавад. То анҷом метавонед ба супоришҳо "
+"баргашта, ҷавобҳоро иваз кунед."
+
+#: templates/residency/exam_start.html:13
+msgid ""
+"Билет откроется только на этом устройстве. Не закрывайте страницу и не "
+"передавайте код."
+msgstr ""
+"Билет танҳо дар ҳамин дастгоҳ кушода мешавад. Саҳифаро напӯшед ва рамзро ба "
+"касе надиҳед."
+
+#: templates/residency/exam_start.html:15
+msgid "Начать"
+msgstr "Оғоз"
 
 #: templates/residency/index.html:4
 msgid "Ординатура: независимая оценка IMCA"
@@ -6905,6 +7307,246 @@ msgstr "Душворӣ"
 msgid "Ключи билетов ещё не загружены."
 msgstr "Калидҳои билетҳо ҳанӯз бор нашудаанд."
 
+#: templates/residency/mark_task.html:2 templates/residency/mark_task.html:6
+#, python-format
+msgid "Работа № %(b)s, задание %(n)s"
+msgstr "Кори № %(b)s, супориши %(n)s"
+
+#: templates/residency/mark_task.html:7
+#, python-format
+msgid ""
+"Это задание уже проверил %(n)s экзаменатор — его оценки вам не показываются."
+msgid_plural ""
+"Это задание уже проверили экзаменаторов: %(n)s — их оценки вам не "
+"показываются."
+msgstr[0] ""
+"Ин супоришро аллакай имтиҳонгирандагон санҷидаанд: %(n)s — баҳоҳои онҳо ба "
+"шумо нишон дода намешаванд."
+msgstr[1] ""
+"Ин супоришро аллакай имтиҳонгирандагон санҷидаанд: %(n)s — баҳоҳои онҳо ба "
+"шумо нишон дода намешаванд."
+
+#: templates/residency/mark_task.html:8
+msgid "Условие задания"
+msgstr "Шарти супориш"
+
+#: templates/residency/mark_task.html:10
+msgid "Поставьте балл по каждому вопросу (в пределах максимума)."
+msgstr "Ба ҳар савол хол гузоред (дар ҳудуди ҳадди аксар)."
+
+#: templates/residency/mark_task.html:13
+msgid "Ответ ординатора"
+msgstr "Ҷавоби ординатор"
+
+#: templates/residency/mark_task.html:13
+msgid "нет ответа"
+msgstr "ҷавоб нест"
+
+#: templates/residency/mark_task.html:14
+msgid "Эталон"
+msgstr "Намунаи ҷавоб"
+
+#: templates/residency/mark_task.html:16
+msgid ""
+"2 — верный, полный и безопасный ответ; 1 — частично верный без опасного "
+"решения; 0 — неверный, отсутствующий или клинически опасный."
+msgstr ""
+"2 — ҷавоби дуруст, пурра ва бехатар; 1 — қисман дуруст бе қарори хатарнок; 0"
+" — нодуруст, мавҷуднабуда ё аз ҷиҳати клиникӣ хатарнок."
+
+#: templates/residency/mark_task.html:17
+msgid "Критическая ошибка"
+msgstr "Хатои ҷиддӣ"
+
+#: templates/residency/mark_task.html:18
+msgid "Сохранить и к следующему"
+msgstr "Нигоҳ доштан ва ба навбатӣ"
+
+#: templates/residency/marking.html:5
+msgid "Слепая проверка открытых заданий"
+msgstr "Санҷиши пинҳонии супоришҳои кушода"
+
+#: templates/residency/marking.html:6
+msgid ""
+"Экзаменатор видит только номер работы, без фамилии. Оценка — по эталону "
+"ключа, по каждому вопросу. Часть работ стоит проверить вдвоём: программа "
+"покажет, насколько совпали оценки. Когда проверены все задания работы, итог "
+"и уровень ординатора считаются сами."
+msgstr ""
+"Имтиҳонгиранда танҳо рақами корро мебинад, бе насаб. Баҳо — аз рӯи намунаи "
+"калид, ба ҳар савол. Қисми корҳоро беҳтар аст дуто санҷанд: барнома нишон "
+"медиҳад, ки баҳоҳо то чӣ андоза мувофиқанд. Вақте ҳамаи супоришҳои кор "
+"санҷида шуданд, натиҷа ва сатҳи ординатор худкор ҳисоб мешаванд."
+
+#: templates/residency/marking.html:7
+msgid "Совпадение экзаменаторов"
+msgstr "Мувофиқати имтиҳонгирандагон"
+
+#: templates/residency/marking.html:8
+#, python-format
+msgid ""
+"Заданий, проверенных двумя экзаменаторами: %(n)s. Полностью совпали %(s)s %%"
+" оценок вопросов; средняя разница — %(d)s балла на вопрос."
+msgstr ""
+"Супоришҳое, ки ду имтиҳонгиранда санҷидаанд: %(n)s. Пурра мувофиқ омаданд "
+"%(s)s %% баҳоҳои саволҳо; фарқи миёна — %(d)s хол ба як савол."
+
+#: templates/residency/marking.html:9
+#, python-format
+msgid ""
+"Если совпадений меньше 80 %% — стоит обсудить эталоны и рубрики до проверки "
+"остальных работ."
+msgstr ""
+"Агар мувофиқат камтар аз 80 %% бошад — пеш аз санҷиши корҳои боқимонда "
+"намунаҳо ва меъёрҳоро муҳокима кунед."
+
+#: templates/residency/marking.html:10
+msgid "Работа"
+msgstr "Кор"
+
+#: templates/residency/marking.html:10
+msgid "Задания (число проверок)"
+msgstr "Супоришҳо (шумораи санҷишҳо)"
+
+#: templates/residency/marking.html:10
+msgid "Не проверено"
+msgstr "Санҷида нашуд"
+
+#: templates/residency/marking.html:11
+msgid "проверено вами"
+msgstr "аз ҷониби шумо санҷида шуд"
+
+#: templates/residency/marking.html:11
+msgid "нет эталона"
+msgstr "намунаи ҷавоб нест"
+
+#: templates/residency/marking.html:14
+msgid "Завершённых работ с открытыми заданиями пока нет."
+msgstr "Ҳоло корҳои анҷомёфта бо супоришҳои кушода нестанд."
+
+#: templates/residency/online.html:6
+msgid "Время экзамена"
+msgstr "Вақти имтиҳон"
+
+#: templates/residency/online.html:6
+msgid "Тексты билетов"
+msgstr "Матнҳои билетҳо"
+
+#: templates/residency/online.html:7
+#, python-format
+msgid "Окно экзамена: %(a)s — %(b)s."
+msgstr "Вақти имтиҳон: %(a)s — %(b)s."
+
+#: templates/residency/online.html:7
+msgid "время экзамена не назначено — коды не откроют билет"
+msgstr "вақти имтиҳон таъин нашудааст — рамзҳо билетро намекушоянд"
+
+#: templates/residency/online.html:8
+#, python-format
+msgid "На билет — %(d)s мин."
+msgstr "Барои билет — %(d)s дақ."
+
+#: templates/residency/online.html:9
+msgid "Готовность билетов"
+msgstr "Омодагии билетҳо"
+
+#: templates/residency/online.html:10
+msgid "Тексты тестов"
+msgstr "Матнҳои тестҳо"
+
+#: templates/residency/online.html:10
+msgid "Открытые задания"
+msgstr "Супоришҳои кушода"
+
+#: templates/residency/online.html:10
+msgid "Эталоны для проверки"
+msgstr "Намунаҳо барои санҷиш"
+
+#: templates/residency/online.html:15
+msgid "Ключей нет — загрузите их на странице цикла."
+msgstr "Калидҳо нестанд — онҳоро дар саҳифаи давра бор кунед."
+
+#: templates/residency/online.html:17
+msgid ""
+"Коды выдаются обучающимся ординаторам тех направлений, по которым загружены "
+"тексты билетов (вымышленным демо-ординаторам — только в демо-циклах). Без "
+"эталонов открытые задания нельзя проверить в системе."
+msgstr ""
+"Рамзҳо ба ординаторҳои таҳсилкунандаи он самтҳое дода мешаванд, ки матнҳои "
+"билетҳояшон бор карда шудаанд (ба ординаторҳои намоишии сохта — танҳо дар "
+"давраҳои намоишӣ). Бе намунаҳо супоришҳои кушодаро дар система санҷидан "
+"мумкин нест."
+
+#: templates/residency/online.html:18
+msgid "Год обучения"
+msgstr "Соли таҳсил"
+
+#: templates/residency/online.html:20
+msgid "Выдать коды ординаторам"
+msgstr "Додани рамзҳо ба ординаторҳо"
+
+#: templates/residency/online.html:21
+msgid "Печать карточек с QR"
+msgstr "Чопи кортҳо бо QR"
+
+#: templates/residency/online.html:24
+msgid "кодов выдано"
+msgstr "рамз дода шуд"
+
+#: templates/residency/online.html:25
+msgid "сейчас пишут"
+msgstr "ҳозир менависанд"
+
+#: templates/residency/online.html:26
+msgid "завершили"
+msgstr "анҷом доданд"
+
+#: templates/residency/online.html:27
+msgid "ещё не начинали"
+msgstr "ҳанӯз оғоз накардаанд"
+
+#: templates/residency/online.html:29
+msgid "Осталось, мин"
+msgstr "Боқӣ, дақ"
+
+#: templates/residency/online.html:31
+msgid "пишет"
+msgstr "менависад"
+
+#: templates/residency/online.html:31
+msgid "завершил"
+msgstr "анҷом дод"
+
+#: templates/residency/online.html:31
+msgid "не пришёл"
+msgstr "наомад"
+
+#: templates/residency/online.html:31
+msgid "не начинал"
+msgstr "оғоз накардааст"
+
+#: templates/residency/online.html:34
+msgid "Другое устройство"
+msgstr "Дастгоҳи дигар"
+
+#: templates/residency/online.html:34
+msgid "ждёт нового устройства"
+msgstr "дастгоҳи навро интизор аст"
+
+#: templates/residency/online.html:35
+msgid "Завершить"
+msgstr "Анҷом додан"
+
+#: templates/residency/online.html:37
+msgid ""
+"«Другое устройство» — если у ординатора разрядился телефон: он снова "
+"сканирует свой код и продолжает с сохранёнными ответами. Страница не "
+"обновляется сама — нажмите F5."
+msgstr ""
+"«Дастгоҳи дигар» — агар телефони ординатор хомӯш шуда бошад: ӯ рамзи худро "
+"аз нав скан карда, бо ҷавобҳои нигоҳдошта идома медиҳад. Саҳифа худ нав "
+"намешавад — F5-ро пахш кунед."
+
 #: templates/residency/profile.html:5
 #: templates/residency/profile_ticket.html:5
 msgid "Индивидуальный профиль компетентности (Ф-9)"
@@ -6929,7 +7571,7 @@ msgid "итоговый шкальный балл"
 msgstr "холи ниҳоии шкалавӣ"
 
 #: templates/residency/profile.html:10
-#: templates/residency/profile_ticket.html:12
+#: templates/residency/profile_ticket.html:16
 #, python-format
 msgid "выше, чем у %(percentile)s %% группы"
 msgstr "аз %(percentile)s %% гурӯҳ баландтар"
@@ -6939,12 +7581,12 @@ msgid "итог посчитать нельзя: нет части баллов"
 msgstr "натиҷаи ниҳоиро ҳисоб кардан ғайриимкон аст: қисми холҳо нест"
 
 #: templates/residency/profile.html:12 templates/residency/profile.html:13
-#: templates/residency/profile_ticket.html:13
+#: templates/residency/profile_ticket.html:17
 msgid "пограничный"
 msgstr "марзӣ"
 
 #: templates/residency/profile.html:15
-#: templates/residency/profile_ticket.html:15
+#: templates/residency/profile_ticket.html:19
 msgid "уровень ограничен уровнем 2 —"
 msgstr "сатҳ бо сатҳи 2 маҳдуд шудааст —"
 
@@ -6958,12 +7600,12 @@ msgid "минимум %(safety_min)s %%"
 msgstr "ҳадди ақал %(safety_min)s %%"
 
 #: templates/residency/profile.html:18
-#: templates/residency/profile_ticket.html:18
+#: templates/residency/profile_ticket.html:22
 msgid "Критических ошибок"
 msgstr "Хатогиҳои ҷиддӣ"
 
 #: templates/residency/profile.html:19
-#: templates/residency/profile_ticket.html:19
+#: templates/residency/profile_ticket.html:23
 msgid "Темы критических ошибок"
 msgstr "Мавзӯъҳои хатогиҳои ҷиддӣ"
 
@@ -6996,25 +7638,25 @@ msgstr ""
 "миёнаи стандартҳои ду блок."
 
 #: templates/residency/profile.html:28
-#: templates/residency/profile_ticket.html:22
-#: templates/residency/profile_ticket.html:27
+#: templates/residency/profile_ticket.html:26
+#: templates/residency/profile_ticket.html:31
 msgid "ниже"
 msgstr "пасттар"
 
 #: templates/residency/profile.html:30
-#: templates/residency/profile_ticket.html:29
+#: templates/residency/profile_ticket.html:33
 msgid "Выявленные дефициты"
 msgstr "Норасоиҳои ошкоршуда"
 
 #: templates/residency/profile.html:32
-#: templates/residency/profile_ticket.html:31
+#: templates/residency/profile_ticket.html:35
 msgid "Ниже стандарта уровня 3 показателей нет (или они не загружены)."
 msgstr ""
 "Нишондиҳандаҳои пасттар аз стандарти сатҳи 3 нестанд (ё бор карда "
 "нашудаанд)."
 
 #: templates/residency/profile.html:34
-#: templates/residency/profile_ticket.html:34
+#: templates/residency/profile_ticket.html:38
 msgid ""
 "Уровень 1–2: куратор составляет план развития (форма Ф-10) — конкретные "
 "темы, источники и срок повторной оценки."
@@ -7023,12 +7665,12 @@ msgstr ""
 "мушаххас, манбаъҳо ва мӯҳлати арзёбии такрорӣ."
 
 #: templates/residency/profile.html:34
-#: templates/residency/profile_ticket.html:34
+#: templates/residency/profile_ticket.html:38
 msgid "Не заполнено."
 msgstr "Пур карда нашудааст."
 
 #: templates/residency/profile.html:35
-#: templates/residency/profile_ticket.html:35
+#: templates/residency/profile_ticket.html:39
 msgid "Другие циклы"
 msgstr "Давраҳои дигар"
 
@@ -7036,16 +7678,26 @@ msgstr "Давраҳои дигар"
 msgid "экзаменационный билет"
 msgstr "билети имтиҳонӣ"
 
-#: templates/residency/profile_ticket.html:7
-#, python-format
-msgid "билет № %(t)s"
-msgstr "билети № %(t)s"
-
 #: templates/residency/profile_ticket.html:8
+#, python-format
+msgid ""
+"Тесты (SBA) проверены: %(v)s %% верных. Открытые задания ещё проверяют "
+"экзаменаторы — итог и уровень появятся, когда будут проверены все задания."
+msgstr ""
+"Тестҳо (SBA) санҷида шуданд: %(v)s %% дуруст. Супоришҳои кушодаро ҳоло "
+"имтиҳонгирандагон месанҷанд — натиҷа ва сатҳ пас аз санҷиши ҳамаи супоришҳо "
+"пайдо мешаванд."
+
+#: templates/residency/profile_ticket.html:9
+#: templates/residency/profile_ticket.html:28
+msgid "Тестовые задания по разделам спецификации"
+msgstr "Супоришҳои тестӣ аз рӯи бахшҳои мушаххасот"
+
+#: templates/residency/profile_ticket.html:12
 msgid "Ключ этого билета не загружен — результат посчитать нельзя."
 msgstr "Калиди ин билет бор нашудааст — натиҷаро ҳисоб кардан мумкин нест."
 
-#: templates/residency/profile_ticket.html:9
+#: templates/residency/profile_ticket.html:13
 #, python-format
 msgid ""
 "Уровень посчитан по предварительным ориентирам 50 / 70 / 85 %%: стандарты "
@@ -7054,15 +7706,15 @@ msgstr ""
 "Сатҳ аз рӯи меъёрҳои пешакии 50 / 70 / 85 %% ҳисоб шудааст: стандартҳо барои"
 " ин давра ҳанӯз муқаррар нашудаанд."
 
-#: templates/residency/profile_ticket.html:11
+#: templates/residency/profile_ticket.html:15
 msgid "баллов за билет"
 msgstr "хол барои билет"
 
-#: templates/residency/profile_ticket.html:12
+#: templates/residency/profile_ticket.html:16
 msgid "от максимума"
 msgstr "аз ҳадди аксар"
 
-#: templates/residency/profile_ticket.html:17
+#: templates/residency/profile_ticket.html:21
 #, python-format
 msgid ""
 "Раздел V «Неотложные клинические состояния» — %(v)s %% (минимум "
@@ -7071,12 +7723,12 @@ msgstr ""
 "Бахши V «Ҳолатҳои таъҷилии клиникӣ» — %(v)s %% (ҳадди ақал %(safety_min)s "
 "%%)."
 
-#: templates/residency/profile_ticket.html:18
+#: templates/residency/profile_ticket.html:22
 #, python-format
 msgid "допустимо не больше %(max_critical)s"
 msgstr "на зиёда аз %(max_critical)s иҷозат аст"
 
-#: templates/residency/profile_ticket.html:20
+#: templates/residency/profile_ticket.html:24
 msgid ""
 "В билете нет отдельного субтеста безопасности, поэтому его роль выполняет "
 "раздел V — до решения Совета IMCA. Уровень 3–4 — только при разделе V не "
@@ -7087,15 +7739,11 @@ msgstr ""
 "пасттар аз ҳадди ақал ва шумораи иҷозатдодашудаи хатоҳои ҷиддӣ (Низомнома б."
 " 9.7)."
 
-#: templates/residency/profile_ticket.html:21
+#: templates/residency/profile_ticket.html:25
 msgid "Результаты по разделам билета"
 msgstr "Натиҷаҳо аз рӯи бахшҳои билет"
 
-#: templates/residency/profile_ticket.html:24
-msgid "Тестовые задания по разделам спецификации"
-msgstr "Супоришҳои тестӣ аз рӯи бахшҳои мушаххасот"
-
-#: templates/residency/profile_ticket.html:25
+#: templates/residency/profile_ticket.html:29
 #, python-format
 msgid ""
 "Доля верных ответов SBA по разделу; «ниже» — ниже стандарта уровня 3 (%(s)s "

@@ -18,6 +18,7 @@ DEMO = [
     ("dean@demo.local", "Декан медицинского факультета (демо)", Role.DEAN, "faculty"),
     ("head@demo.local", "Заведующий кафедрой (демо)", Role.HEAD, "department"),
     ("teacher@demo.local", "Преподаватель (демо)", Role.TEACHER, "department"),
+    ("expert@demo.local", "Экзаменатор (демо)", Role.EXPERT, "university"),
 ]
 
 
@@ -105,6 +106,71 @@ class Command(BaseCommand):
                                             for k in SECTIONS[r.direction]}
                     res.save(update_fields=["data"])
         self.demo_tickets()
+        self.demo_online()
+
+    def demo_online(self):
+        """Экзамен в системе: вымышленные тексты билетов, эталоны, коды, часть ординаторов уже написала, часть работ
+        проверена экзаменатором, у остальных — неиспользованные коды (их видно на странице карточек и можно пройти)."""
+        import random
+        from datetime import datetime, timedelta
+
+        from django.utils import timezone
+
+        from residency import online
+        from residency.models import Cycle, TicketKey
+
+        tz = timezone.get_current_timezone()
+        cycle, created = Cycle.objects.get_or_create(title="Экзамен в системе (демо)", defaults={
+            "kind": Cycle.Kind.TICKET, "exam_date": datetime(2027, 5, 20).date(),
+            "opens_at": datetime(2026, 12, 1, 8, 0, tzinfo=tz), "closes_at": datetime(2027, 12, 31, 18, 0, tzinfo=tz),
+            "duration": 120, "note": "Демо: тексты заданий, эталоны и ответы вымышленные. Код с карточки можно пройти."})
+        if not created:
+            return
+        rnd = random.Random(7)
+        layout = [(31, "cca", 10), (32, "kfq", 6), (33, "int", 6), (34, "urg", 8)]  # по 3 вопроса, в разделе V — 2
+        specs = {"therapy": {"А": "Раздел А (условный)", "Б": "Раздел Б (условный)", "В": "Раздел В (условный)"},
+                 "surgery": {"А": "Раздел А (условный)", "Б": "Раздел Б (условный)", "В": "Раздел В (условный)"}}
+        for direction, codes in specs.items():
+            for number in (1, 2):
+                questions, items = [], []
+                for j in range(30):
+                    key = rnd.choice("ABCDE")
+                    opts = {x: f"Вымышленный вариант {x} (задание {j + 1})" for x in "ABCDE"}
+                    questions.append({"stem": f"Учебное задание {j + 1} билета № {number} (вымышленное). "
+                                              "Выберите один верный вариант.", "options": opts})
+                    items.append({"bank": 100 + j, "code": "АБВ"[j % 3], "level": "Б", "key": key, "answer": opts[key]})
+                tasks, refs = [], {}
+                for n, part, mx in layout:
+                    nq = 2 if part == "urg" else 3
+                    tasks.append({"n": n, "part": part, "max": mx * nq, "blocks": [
+                        {"p": f"Вымышленная клиническая ситуация к заданию {n}: условный пациент, условные жалобы."},
+                        {"table": [["Показатель", "Значение"], ["Условный показатель 1", "12"], ["Условный показатель 2", "4,5"]]}],
+                        "questions": [f"Вымышленный вопрос {q + 1} к заданию {n}" for q in range(nq)]})
+                    refs[str(n)] = {"title": f"Задание {n} (условная тема)", "critical": "условное опасное действие",
+                                    "answers": [{"answer": f"Вымышленный эталон ответа {q + 1}", "max": mx} for q in range(nq)]}
+                maxima = {"cca": 30, "kfq": 18, "int": 18, "urg": 16}
+                TicketKey.objects.create(cycle=cycle, direction=direction, number=number, items=items, maxima=maxima,
+                                         codes=codes, source="демо", refs=refs, questions=questions, tasks=tasks)
+        online.issue(cycle)
+        examiner = User.objects.get(email="expert@demo.local")
+        start = datetime(2026, 12, 2, 9, 0, tzinfo=tz)
+        for i, p in enumerate(cycle.passes.select_related("resident").order_by("blind")):
+            if i % 3 == 2:
+                continue  # неиспользованный код: можно пройти билет самому
+            k = online.key_of(p)
+            online.start(p, k)
+            skill = rnd.uniform(0.45, 0.92)
+            p.answers = {"sba": {str(j): (it["key"] if rnd.random() < skill else rnd.choice("ABCDE"))
+                                 for j, it in enumerate(k.items)},
+                         "open": {str(t["n"]): ["Вымышленный ответ ординатора." for _ in t["questions"]] for t in k.tasks}}
+            p.started_at = start + timedelta(minutes=i)
+            p.save(update_fields=["answers", "started_at"])
+            online.finish(p, p.started_at + timedelta(minutes=rnd.randint(60, 110)))
+            if i % 3 == 0:  # работа проверена экзаменатором; остальные ждут проверки
+                for t in k.tasks:
+                    mx = k.refs[str(t["n"])]["answers"][0]["max"]
+                    scores = [min(mx, max(0, round(rnd.gauss(skill * mx, mx * 0.15)))) for _ in t["questions"]]
+                    online.save_mark(p, t, examiner, scores, t["part"] == "urg" and skill < 0.55)
 
     def demo_tickets(self):
         """Цикл в формате экзаменационных билетов: вымышленные ключи (только буквы и коды разделов) и ответы,
