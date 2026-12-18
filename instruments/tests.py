@@ -155,7 +155,7 @@ class ViewTests(TestCase):
 class SeedTests(TestCase):
     def test_seed_instruments(self):
         call_command("load_initial_data", stdout=StringIO())
-        self.assertEqual(Instrument.objects.count(), 26)  # инструменты для подпроцессов кафедры, факультета и университета
+        self.assertEqual(Instrument.objects.count(), 28)  # подпроцессы кафедры, факультета, университета + ординатура (2)
         from instruments.models import Derived
 
         self.assertFalse(Derived.objects.filter(indicator__isnull=True).exists())  # каждый расчёт привязан к показателю

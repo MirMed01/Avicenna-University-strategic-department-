@@ -21,6 +21,7 @@ def nav(request):
         (_("Работа Центра"), [("inspections:index", _("Проверки"), "check", True),
                               ("capa:index", _("Планы исправления"), "wrench", True),
                               ("exams:index", _("Анализ тестов"), "test", True),
+                              ("residency:index", _("Ординатура (IMCA)"), "badge", view_all or has_role(u, Role.HEAD, Role.DEAN)),
                               ("feedback:index", _("Опросы студентов"), "chat", True)]),
         (_("Система качества"), [("processes:index", _("Процессы"), "flow", True),
                                  ("norms:index", _("Нормы"), "book", True),

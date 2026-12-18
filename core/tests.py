@@ -218,8 +218,13 @@ class NoMedicalWordsTests(TestCase):
         base = Path(settings.BASE_DIR)
         texts = {str(p): p.read_text() for p in (base / "templates").rglob("*.html")}
         # Строки перевода (без комментариев и устаревших «#~»): и русский оригинал, и таджикский текст.
-        po = (base / "locale/tg/LC_MESSAGES/django.po").read_text().splitlines()
-        texts.update({f"django.po: {line[:60]}": line for line in po if line and not line.startswith("#")})
+        # Исключение — названия разделов экзамена ординаторов IMCA (residency/): там клинические термины — сам предмет
+        # оценки по Концепции IMCA (диагностика, лечение), а не язык системы качества о кафедрах.
+        for entry in (base / "locale/tg/LC_MESSAGES/django.po").read_text().split("\n\n"):
+            refs = [r for line in entry.splitlines() if line.startswith("#:") for r in line[2:].split()]
+            if refs and all(r.startswith("residency/") for r in refs):
+                continue
+            texts.update({f"django.po: {line[:60]}": line for line in entry.splitlines() if line and not line.startswith("#")})
         pattern = re.compile("|".join(self.WORDS), re.IGNORECASE)
         bad = [name for name, text in texts.items() if pattern.search(text.replace("Корҳои табобатӣ", ""))]
         self.assertEqual(bad, [])

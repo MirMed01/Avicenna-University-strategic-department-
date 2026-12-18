@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Ординатура (IMCA)" %}{% endblock %}
+{% block content %}
+<div class="row between"><h1>{% translate "Ординатура: независимая оценка IMCA" %}</h1>
+{% if can_manage %}<div class="row"><a class="btn ghost" href="{% url 'residency:residents' %}">{% translate "Ординаторы" %}</a><a class="btn" href="{% url 'residency:cycle_new' %}">{% translate "+ Цикл оценки" %}</a></div>
+{% elif can_list %}<a class="btn ghost" href="{% url 'residency:residents' %}">{% translate "Ординаторы кафедры" %}</a>{% endif %}</div>
+<p class="muted">{% translate "Экзамен проходит на платформе тестирования. Центр загружает сюда выгрузку баллов — программа считает уровни по Положению IMCA (веса инструментов, стандарты, правило безопасности) и строит индивидуальные профили и групповые отчёты по кафедрам и направлениям. Задания и ключи здесь не хранятся." %}</p>
+<div class="grid"><div class="stat"><b>{{ people }}</b><span>{% translate "ординаторов в списке (обучаются)" %}</span></div>
+<div class="stat"><b>{{ cycles|length }}</b><span>{% translate "циклов оценки" %}</span></div></div>
+<div class="tbl"><table><thead><tr><th>{% translate "Цикл" %}</th><th>{% translate "День экзамена" %}</th><th>{% translate "Результатов" %}</th><th>{% translate "Стандарты" %}</th></tr></thead><tbody>
+{% for c in cycles %}<tr><td><a href="{% url 'residency:cycle' c.pk %}">{{ c.title }}</a></td><td>{{ c.exam_date|date:"d.m.Y" }}</td><td class="num">{{ c.results.count }}</td>
+<td>{% if c.b1_s1 is not None and c.b2_s1 is not None %}<span class="pill ok">{% translate "установлены панелью" %}</span>{% else %}<span class="pill warn">{% translate "предварительные ориентиры" %}</span>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="4" class="muted">{% translate "Пока ни одного цикла." %}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="card"><h2>{% translate "Как это работает" %}</h2><ol class="small">
+<li>{% translate "Центр загружает список ординаторов по кафедрам (код — логин на платформе тестирования)." %}</li>
+<li>{% translate "Создаёт цикл, проводит экзамен на платформе и загружает выгрузку баллов по образцу." %}</li>
+<li>{% translate "После панели Ангоффа вносит стандарты S1–S3 — уровни пересчитываются сами." %}</li>
+<li>{% translate "Заведующий кафедрой видит профили своих ординаторов и вписывает план развития для уровней 1–2; руководство и деканы — только групповые отчёты." %}</li>
+</ol><p class="small muted">{% translate "Первый цикл — диагностический: результаты не влияют на статус ординатора (Положение п. 15.1)." %}</p></div>
+{% endblock %}

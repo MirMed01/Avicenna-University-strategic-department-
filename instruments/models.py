@@ -29,6 +29,7 @@ class Instrument(models.Model):
         EXAMINER = "examiner", _("Экзаменатор")
         STUDENT = "student", _("Студент (анонимно)")
         GRADUATE = "graduate", _("Выпускник (анонимно)")
+        RESIDENT = "resident", _("Ординатор (анонимно)")
         EXTERNAL = "external", _("Внешний эксперт, работодатель")
 
     code = models.SlugField(_("код"), max_length=50, unique=True)

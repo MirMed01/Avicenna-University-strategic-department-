@@ -56,7 +56,48 @@ class Command(BaseCommand):
             text = text.replace(f"Пароль: {password}", "Пароль: тот, что задан в KANON_DEMO_PASSWORD")
         self.demo_inspection(department)
         self.demo_campaign(department)
+        self.demo_residency(faculty, department)
         self.stdout.write(text)
+
+    def demo_residency(self, faculty, department):
+        """Ординатура (IMCA): вымышленные ординаторы трёх кафедр и пилотный цикл с результатами — чтобы были видны
+        профиль, групповой отчёт и скрытие малых групп. Повторный запуск ничего не дублирует."""
+        import random
+        from datetime import date
+
+        from residency.models import Cycle, Resident, Result
+
+        deps = OrgUnit.objects.filter(kind=OrgUnit.Kind.DEPARTMENT, is_active=True).order_by("order", "name")
+
+        def find(word):  # кафедра по профилю, чтобы терапевты не оказались на кафедре рентгенологии
+            return deps.filter(name__icontains=word).first() or department
+        plan = [(find("внутренних болезней №1"), "therapy", "Кардиология", 8), (find("общей хирургии №1"), "surgery", "Общая хирургия", 6),
+                (find("детских болезней №1"), "pediatrics", "Неонатология", 4)]
+        cycle, _ = Cycle.objects.get_or_create(title="Пилотный цикл IMCA (демо)", defaults={
+            "exam_date": date(2027, 3, 15), "note": "Демо: баллы вымышленные, стандарты — предварительные ориентиры."})
+        rnd, n = random.Random(7), 0
+        for unit, direction, specialty, count in plan:
+            for i in range(count):
+                n += 1
+                r, _ = Resident.objects.get_or_create(code=f"DEMO-R{n:02d}", defaults={
+                    "full_name": f"Ординатор {n:02d} (демо)", "org_unit": unit, "specialty": specialty,
+                    "year": 1 + n % 2, "direction": direction, "curator": "Куратор (демо)"})
+                skill = rnd.uniform(0.45, 0.92)
+
+                def got(mx, k=skill):
+                    return round(min(mx, max(0, rnd.gauss(k * mx, mx * 0.08))) * 2) / 2
+
+                def p(k=skill):
+                    return round(min(100, max(0, rnd.gauss(k * 100, 9))))
+                data = {"lang": "ru" if n % 3 else "tg",
+                        "b1": {"sba": [got(50), 50], "tasks": [got(20), 20], "kfq": [got(20), 20], "case": [got(6), 6],
+                               "safety": p(), "critical": rnd.choice([0, 0, 0, 1, 2, 3]) if skill < 0.7 else 0},
+                        "b2": {"sba": [got(40), 40], "tasks": [got(20), 20], "kfq": [got(20), 20], "case": [got(6), 6],
+                               "safety": p(), "critical": rnd.choice([0, 0, 1]) if skill < 0.7 else 0},
+                        "dirs": {f"d{i}": p() for i in range(1, 9)}, "stages": {f"e{i}": p() for i in range(1, 6)},
+                        "crit": {f"k{i}": p() for i in range(1, 8)},
+                        "topics": "неотложные состояния; дозы у пожилых" if skill < 0.6 else ""}
+                Result.objects.get_or_create(cycle=cycle, resident=r, defaults={"data": data})
 
     # Демо-пороги: только для показа, только если порог ещё не задан, с явной пометкой.
     DEMO_THRESHOLDS = {"ГО-1": (40, 50, 60), "ГО-2": (90, 95, 100), "ГО-3": (85, 90, 95), "ГО-4": (40, 50, 60),

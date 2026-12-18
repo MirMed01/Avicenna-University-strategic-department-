@@ -83,6 +83,7 @@ INSTALLED_APPS = [
     "processes",
     "exams",
     "management",
+    "residency",
 ]
 
 MIDDLEWARE = [

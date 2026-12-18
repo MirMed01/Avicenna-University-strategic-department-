@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Ординаторы" %}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'residency:index' %}">{% translate "Ординатура (IMCA)" %}</a> ›</p>
+<div class="row between"><h1>{% translate "Ординаторы" %}</h1>
+{% if can_manage %}<div class="row"><a class="btn ghost" href="{% url 'residency:residents_import' %}">{% translate "Загрузить списком" %}</a><a class="btn" href="{% url 'residency:resident_new' %}">{% translate "+ Ординатор" %}</a></div>{% endif %}</div>
+<div class="tbl"><table><thead><tr><th>{% translate "Код" %}</th><th>{% translate "ФИО" %}</th><th>{% translate "Кафедра" %}</th><th>{% translate "Специальность" %}</th><th>{% translate "Год" %}</th><th>{% translate "Направление Блока II" %}</th><th>{% translate "Куратор" %}</th></tr></thead><tbody>
+{% for r in residents %}<tr><td>{% if can_manage %}<a href="{% url 'residency:resident_edit' r.pk %}">{{ r.code }}</a>{% else %}{{ r.code }}{% endif %}</td>
+<td>{{ r.full_name }}{% if not r.is_active %} <span class="pill">{% translate "не обучается" %}</span>{% endif %}</td><td>{{ r.org_unit }}</td><td>{{ r.specialty }}</td><td class="num">{{ r.year }}</td><td>{{ r.get_direction_display }}</td><td>{{ r.curator|default:"—" }}</td></tr>
+{% empty %}<tr><td colspan="7" class="muted">{% translate "Список пуст." %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

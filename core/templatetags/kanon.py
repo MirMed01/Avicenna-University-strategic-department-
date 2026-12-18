@@ -18,3 +18,9 @@ def num(value):
 @register.filter
 def zip_titles(codes, titles):
     return zip(codes, titles)
+
+
+@register.filter
+def get(mapping, key):
+    """Значение словаря по ключу в шаблоне: {{ levels|get:1 }}."""
+    return mapping.get(key) if mapping else None

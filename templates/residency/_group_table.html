@@ -1,0 +1,6 @@
+{% load i18n kanon %}<div class="tbl"><table><thead><tr><th>{{ head }}</th><th>{% translate "Ординаторов" %}</th><th>{% translate "Ур. 1" %}</th><th>{% translate "Ур. 2" %}</th><th>{% translate "Ур. 3" %}</th><th>{% translate "Ур. 4" %}</th><th>{% translate "Итог, средний" %}</th><th>{% translate "Блок I / II" %}</th><th>{% translate "С критическими ошибками" %}</th><th>{% translate "Уровень снижен по безопасности" %}</th></tr></thead><tbody>
+{% for g in groups %}<tr><td>{{ g.title }}</td><td class="num">{{ g.n }}</td>
+{% for x in g.levels %}<td class="num">{{ x }}</td>{% endfor %}
+<td class="num">{{ g.final|num }}</td><td class="num">{{ g.b1|num }} / {{ g.b2|num }}</td><td class="num">{% if g.with_critical %}<span class="pill bad">{{ g.with_critical }}</span>{% else %}0{% endif %}</td><td class="num">{{ g.capped }}</td></tr>
+{% empty %}<tr><td colspan="10" class="muted">{% translate "Нет групп нужного размера." %}</td></tr>{% endfor %}
+</tbody></table></div>
