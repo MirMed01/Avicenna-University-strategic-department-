@@ -19,7 +19,7 @@ from org.models import OrgUnit
 
 from . import importer, report
 from .forms import CycleForm, PlanForm, ResidentForm, UploadForm
-from .labels import ALL, CAPPED, COMPONENTS, CRIT, DIRS, LEVELS, STAGES
+from .labels import ALL, CAPPED, COMPONENTS, CRIT, DIRS, LEVELS, SECTIONS, STAGES
 from .models import Cycle, Resident, Result
 
 HEAD = (Role.HEAD,)
@@ -168,9 +168,10 @@ def cycle_form(request, pk=None):
 def results_upload(request, pk):
     cycle = get_object_or_404(Cycle, pk=pk)
     known = dict(Resident.objects.values_list("code", "pk"))
+    directions = dict(Resident.objects.values_list("code", "direction"))
 
     def handle(ws):
-        rows, errors = importer.parse_results(ws, set(known))
+        rows, errors = importer.parse_results(ws, directions, SECTIONS)
         if errors:
             return errors
         with transaction.atomic():
@@ -191,7 +192,8 @@ def results_template(request):
     maxima = {"b1_sba": 50, "b1_tasks": 20, "b1_kfq": 20, "b1_case": 6, "b2_sba": 40, "b2_tasks": 20, "b2_kfq": 20, "b2_case": 6}
     second = [_("Максимум")] + [maxima.get(c, "") for c in head[1:]]
     example = ["R-0001", "ru", 38, 13, 12.5, 4, 78, 1, 30, 14, 13, 4, 74, 0] + [72, 70, 61, 75, 68, 66, 74, 80] + \
-        [70, 64, 69, 71, 66] + [74, 69, 60, 67, 70, 68, 71] + [_("неотложные состояния")]
+        [70, 64, 69, 71, 66] + [74, 69, 60, 67, 70, 68, 71] + [_("неотложные состояния")] + \
+        [71, 66, 73, 70, 68, 75, 62, 69, 64]
     meaning = [[_("Столбец"), _("Что в нём")], ["code", _("логин ординатора на платформе тестирования")],
                ["lang", _("язык экзамена: ru или tg")]]
     for b in (1, 2):
@@ -201,6 +203,9 @@ def results_template(request):
         meaning.append([f"b{b}_critical", _("Блок %(b)s: число критических ошибок") % {"b": b}])
     meaning += [[k, str(v) + ", %"] for k, v in ALL.items()]
     meaning.append(["topics", _("темы критических ошибок (без текста заданий)")])
+    for direction, label in Resident.Direction.choices:
+        for k, title in SECTIONS[direction].items():
+            meaning.append([k, _("Блок II, %(d)s: %(t)s, %%") % {"d": label, "t": title}])
     return _xlsx([head, second, example], "imca-results-template.xlsx", sheets=[(_("Пояснения"), meaning)])
 
 
@@ -244,13 +249,19 @@ def profile(request, pk):
     if ev["final"] and len(finals) >= int(s["imca_min_group"]):
         percentile = round(100 * sum(1 for f in finals if f < ev["final"]["scaled"]) / len(finals))
     history = Result.objects.filter(resident=r.resident).exclude(pk=r.pk).select_related("cycle")
+    own = SECTIONS[r.resident.direction]
+    mid = (std1[1] + std2[1]) / 2
+    rows = [(INDICATOR_GROUPS[0][0], DIRS, r.data.get("dirs") or {}, std1[1]),
+            (_("Блок II — разделы: %(d)s") % {"d": r.resident.get_direction_display()}, own, r.data.get("sections") or {}, std2[1]),
+            (INDICATOR_GROUPS[1][0], STAGES, r.data.get("stages") or {}, mid),
+            (INDICATOR_GROUPS[2][0], CRIT, r.data.get("crit") or {}, mid)]
     return render(request, "residency/profile.html", {
         "r": r, "ev": ev, "std1": std1, "std2": std2, "set1": set1, "set2": set2, "levels": LEVELS, "capped": CAPPED,
-        "components": COMPONENTS, "names": ALL, "percentile": percentile,
+        "components": COMPONENTS, "names": {**ALL, **own}, "percentile": percentile,
         "safety_min": s["imca_safety_min"], "history": history, "blocks": [("b1", _("Блок I")), ("b2", _("Блок II"))],
-        # Стандарт уровня 3: S2 Блока I — для направлений, среднее S2 блоков — для этапов и критериев (как в imca.evaluate).
-        "indicator_rows": [(t, g, r.data.get(key) or {}, std) for (t, g), key, std in zip(
-            INDICATOR_GROUPS, ("dirs", "stages", "crit"), (std1[1], (std1[1] + std2[1]) / 2, (std1[1] + std2[1]) / 2))]})
+        # Стандарт уровня 3: S2 Блока I — для направлений, S2 Блока II — для его разделов,
+        # среднее S2 блоков — для этапов и критериев (как в imca.evaluate).
+        "indicator_rows": rows})
 
 
 @login_required

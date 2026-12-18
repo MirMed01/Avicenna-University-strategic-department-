@@ -65,6 +65,7 @@ class Command(BaseCommand):
         import random
         from datetime import date
 
+        from residency.labels import SECTIONS
         from residency.models import Cycle, Resident, Result
 
         deps = OrgUnit.objects.filter(kind=OrgUnit.Kind.DEPARTMENT, is_active=True).order_by("order", "name")
@@ -97,7 +98,12 @@ class Command(BaseCommand):
                         "dirs": {f"d{i}": p() for i in range(1, 9)}, "stages": {f"e{i}": p() for i in range(1, 6)},
                         "crit": {f"k{i}": p() for i in range(1, 8)},
                         "topics": "неотложные состояния; дозы у пожилых" if skill < 0.6 else ""}
-                Result.objects.get_or_create(cycle=cycle, resident=r, defaults={"data": data})
+                res, _ = Result.objects.get_or_create(cycle=cycle, resident=r, defaults={"data": data})
+                if "sections" not in res.data:  # разделы Блока II добавлены позже — дописываем и в уже созданные
+                    srnd = random.Random(1000 + n)
+                    res.data["sections"] = {k: round(min(100, max(0, srnd.gauss(skill * 100, 10))))
+                                            for k in SECTIONS[r.direction]}
+                    res.save(update_fields=["data"])
 
     # Демо-пороги: только для показа, только если порог ещё не задан, с явной пометкой.
     DEMO_THRESHOLDS = {"ГО-1": (40, 50, 60), "ГО-2": (90, 95, 100), "ГО-3": (85, 90, 95), "ГО-4": (40, 50, 60),

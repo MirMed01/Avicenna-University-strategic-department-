@@ -22,7 +22,7 @@
 {% for k, label in components.items %}<tr><td>{{ label }}</td><td class="num">{{ ev.b1.parts|get:k|num }}</td><td class="num">{{ ev.b2.parts|get:k|num }}</td></tr>{% endfor %}
 </tbody></table></div></div>
 <div class="card"><h2>{% translate "Клиническое мышление и направления" %}</h2>
-<p class="small muted">{% blocktranslate with s=std1.1|num %}Отметка «ниже» — ниже стандарта уровня 3 ({{ s }} % для направлений Блока I; для этапов и критериев — среднее стандартов двух блоков).{% endblocktranslate %}</p>
+<p class="small muted">{% blocktranslate with s=std1.1|num s2=std2.1|num %}Отметка «ниже» — ниже стандарта уровня 3: {{ s }} % для направлений Блока I, {{ s2 }} % для разделов Блока II; для этапов и критериев — среднее стандартов двух блоков.{% endblocktranslate %}</p>
 <div class="tbl"><table><tbody>
 {% for title, group, data, std in indicator_rows %}<tr><th colspan="2">{{ title }}</th></tr>
 {% for k, label in group.items %}{% with v=data|get:k %}<tr><td>{{ label }}</td><td class="num">{% if v is None %}—{% else %}<meter min="0" max="100" value="{{ v }}"></meter> {% if v < std %}<span class="pill bad">{{ v|num }} · {% translate "ниже" %}</span>{% else %}{{ v|num }}{% endif %}{% endif %}</td></tr>{% endwith %}{% endfor %}{% endfor %}

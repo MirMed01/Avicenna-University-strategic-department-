@@ -3,7 +3,7 @@
 from core import config
 
 from . import imca
-from .labels import ALL
+from .labels import ALL, SECTIONS
 
 
 def settings():
@@ -35,7 +35,13 @@ def _summary(title, rows):
 
     crit = sum(1 for r, _ in rows if any(((r.data.get(b) or {}).get("critical") or 0) > 0 for b in ("b1", "b2")))
     capped = sum(1 for _, ev in rows if any(ev[b] and ev[b]["capped"] for b in ("b1", "b2")))
-    return {"title": title, "n": n, "levels": levels, "final": mean([f["scaled"] for f in finals]),
+    # Разделы Блока II — только если вся группа одного направления (у направлений разные разделы).
+    dirs = {r.resident.direction for r, _ in rows}
+    sections = []
+    if len(dirs) == 1:
+        for k, label in SECTIONS.get(dirs.pop(), {}).items():
+            sections.append((label, mean([(r.data.get("sections") or {}).get(k) for r, _ in rows])))
+    return {"title": title, "n": n, "sections": sections, "levels": levels, "final": mean([f["scaled"] for f in finals]),
             "b1": mean([ev["b1"]["scaled"] for _, ev in rows if ev["b1"]]),
             "b2": mean([ev["b2"]["scaled"] for _, ev in rows if ev["b2"]]),
             "with_critical": crit, "capped": capped, "indicators": {k: ind(k) for k in ALL}}

@@ -26,6 +26,11 @@
 {% translate "Кафедра" as head %}{% include "residency/_group_table.html" with groups=by_unit head=head %}
 <h2>{% translate "По направлениям Блока II" %}</h2>
 {% translate "Направление" as head %}{% include "residency/_group_table.html" with groups=by_dir head=head %}
+{% for g in by_dir %}{% if g.sections %}<div class="card"><h2>{% blocktranslate with d=g.title %}Блок II — разделы: {{ d }}{% endblocktranslate %}</h2>
+<p class="small muted">{% blocktranslate with s=std2.1|num %}Средний процент по разделу; ниже стандарта уровня 3 Блока II ({{ s }} %) — тема для разбора на кафедрах направления.{% endblocktranslate %}</p>
+<div class="tbl"><table><thead><tr><th>{% translate "Раздел" %}</th><th>{% translate "Средний, %" %}</th></tr></thead><tbody>
+{% for label, v in g.sections %}<tr><td>{{ label }}</td><td class="num">{% if v is None %}—{% elif v < std2.1 %}<span class="pill bad">{{ v }}</span>{% else %}{{ v }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></div>{% endif %}{% endfor %}
 {% if hidden %}<p class="small muted">{% blocktranslate with n=hidden %}Не показаны ординаторы малых групп ({{ n }}): даже вместе их меньше {{ min_n }} — по Положению такие данные не раскрываются.{% endblocktranslate %}</p>{% endif %}
 {% elif n %}<div class="msg">{% blocktranslate %}Результатов {{ n }} — меньше {{ min_n }}: групповой отчёт не показывается, чтобы нельзя было узнать результат конкретного ординатора.{% endblocktranslate %}</div>
 {% else %}<div class="msg">{% translate "Результаты ещё не загружены." %}</div>{% endif %}

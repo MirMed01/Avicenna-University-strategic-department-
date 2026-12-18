@@ -10,7 +10,9 @@ PCT = ["b1_safety", "b2_safety"] + [f"d{i}" for i in range(1, 9)] + [f"e{i}" for
     [f"k{i}" for i in range(1, 8)]
 CRITICAL = ["b1_critical", "b2_critical"]
 RESULT_COLUMNS = ["code", "lang"] + COUNT[:4] + ["b1_safety", "b1_critical"] + COUNT[4:] + ["b2_safety", "b2_critical"] + \
-    [f"d{i}" for i in range(1, 9)] + [f"e{i}" for i in range(1, 6)] + [f"k{i}" for i in range(1, 8)] + ["topics"]
+    [f"d{i}" for i in range(1, 9)] + [f"e{i}" for i in range(1, 6)] + [f"k{i}" for i in range(1, 8)] + ["topics"] + \
+    [f"s{i}" for i in range(1, 12)]
+SECTIONS = [f"s{i}" for i in range(1, 12)]  # разделы Блока II: смысл — по направлению ординатора (labels.SECTIONS)
 REQUIRED = ["code"] + COUNT
 MAX_ROWS = 3000
 
@@ -41,8 +43,10 @@ def _num(v):
     return float(v)
 
 
-def parse_results(ws, known_codes):
-    """[(код, data)], [ошибки]. Строка 1 — коды столбцов, строка 2 — «Максимум» для счётных столбцов."""
+def parse_results(ws, known_codes, sections=None):
+    """[(код, data)], [ошибки]. Строка 1 — коды столбцов, строка 2 — «Максимум» для счётных столбцов.
+    known_codes — {код: направление}; sections — {направление: {код раздела: название}}."""
+    sections = sections or {}
     rows = _rows(ws)
     errors, out = [], []
     if len(rows) < 3:
@@ -86,7 +90,7 @@ def parse_results(ws, known_codes):
             errors.append(_("Строка %(n)s: ординатора с кодом %(c)s нет в списке ординаторов.") % {"n": n, "c": code})
             continue
         d = {"lang": str(cell(row, "lang") or "").strip().lower()[:2], "b1": {}, "b2": {}, "dirs": {}, "stages": {},
-             "crit": {}, "topics": str(cell(row, "topics") or "").strip()[:1000]}
+             "crit": {}, "sections": {}, "topics": str(cell(row, "topics") or "").strip()[:1000]}
         try:
             for c in COUNT:
                 v = _num(cell(row, c))
@@ -101,6 +105,16 @@ def parse_results(ws, known_codes):
                     d[c[:2]]["safety"] = v
                 elif v is not None:
                     d[{"d": "dirs", "e": "stages", "k": "crit"}[c[0]]][c] = v
+            own = sections.get(known_codes[code], {})
+            for c in SECTIONS:
+                v = _num(cell(row, c))
+                if v is None:
+                    continue
+                if c not in own:
+                    raise BadCell(_("столбец %(c)s: у направления ординатора нет такого раздела Блока II") % {"c": c})
+                if not 0 <= v <= 100:
+                    raise BadCell(_("столбец %(c)s: нужен процент от 0 до 100") % {"c": c})
+                d["sections"][c] = v
             for c in CRITICAL:
                 v = _num(cell(row, c))
                 if v is not None and (v < 0 or v != int(v)):

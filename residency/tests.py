@@ -90,7 +90,7 @@ def row(code, sba=38, safety=80, critical=0, d3=60):
             72, 70, d3, 75, 68, 66, 74, 80, 70, 64, 69, 71, 66, 74, 69, 60, 67, 70, 68, 71, "тема"]
 
 
-class ResidencyViewTests(TestCase):
+class ResidencyBase(TestCase):
     @classmethod
     def setUpTestData(cls):
         uni = OrgUnit.objects.create(kind="university", name="ТГМУ")
@@ -118,6 +118,9 @@ class ResidencyViewTests(TestCase):
     def upload(self, rows):
         self.client.force_login(self.director)
         return self.client.post(f"/residency/cycles/{self.cycle.pk}/upload/", {"file": xlsx(rows)})
+
+
+class ResidencyViewTests(ResidencyBase):
 
     def test_upload_and_profile_numbers(self):
         rows = [RESULT_COLUMNS, MAX] + [row(f"T{i}") for i in range(6)] + [row("S0"), row("S1", safety=50)]
@@ -215,3 +218,43 @@ class ResidencyViewTests(TestCase):
         r = self.client.post(f"/residency/results/{res.pk}/plan/", {"plan": "ЭКГ при ОКС; повтор через 4 мес."})
         self.assertEqual(r.status_code, 302)
         self.assertTrue(AuditLog.objects.filter(description__startswith="План развития").exists())
+
+
+class Block2SectionTests(ResidencyBase):
+    """Разделы Блока II по направлению (Концепция п. 11.2, 11.4; Ф-9 разд. 5): столбцы s1…s11 читаются по направлению ординатора."""
+
+    def rows_with_sections(self, s1_low=None):
+        out = [RESULT_COLUMNS, MAX]  # столбцы s1…s11 идут после topics
+        for i in range(6):
+            out.append(row(f"T{i}") + [s1_low if (s1_low is not None and i == 0) else 80, 75, 72])
+        out.append(row("S0") + [90, 85, 66])
+        return out
+
+    def test_profile_shows_sections_of_own_direction(self):
+        r = self.upload(self.rows_with_sections(s1_low=40))
+        self.assertEqual(r.status_code, 302)
+        res = Result.objects.get(resident__code="T0")
+        self.assertEqual(res.data["sections"], {"s1": 40.0, "s2": 75.0, "s3": 72.0})
+        page = self.client.get(f"/residency/results/{res.pk}/")
+        self.assertContains(page, "Сердечно-сосудистые заболевания")  # терапия, раздел 1
+        self.assertNotContains(page, "Острый живот")
+        # Раздел ниже стандарта уровня 3 Блока II — в дефицитах.
+        self.assertIn("s1", [k for k, _ in page.context["ev"]["deficits"]])
+        surg = Result.objects.get(resident__code="S0")
+        self.assertContains(self.client.get(f"/residency/results/{surg.pk}/"), "Острый живот")
+
+    def test_unknown_section_for_direction_rejected(self):
+        # У терапии 9 разделов: столбец s11 с баллом — ошибка в файле, а не молча потерянное значение.
+        rows = [RESULT_COLUMNS, MAX, row("T0") + [""] * 10 + [70]]
+        r = self.upload(rows)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("s11", " ".join(r.context["form"].errors["file"]))
+
+    def test_group_report_sections_per_direction(self):
+        self.upload(self.rows_with_sections())
+        self.client.force_login(self.rector)
+        page = self.client.get(f"/residency/cycles/{self.cycle.pk}/")
+        therapy = [g for g in page.context["by_dir"] if g["sections"]]
+        self.assertEqual(len(therapy), 1)
+        self.assertEqual(therapy[0]["sections"][0][1], 80.0)  # средний «Сердечно-сосудистые заболевания»
+        self.assertContains(page, "Сердечно-сосудистые заболевания")

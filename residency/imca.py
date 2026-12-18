@@ -97,9 +97,9 @@ def evaluate(data, std1, std2, sem1, sem2, s):
             out[b]["parts"] = {k: None if v is None else round(v, 1) for k, v in parts.items()}
             out[b]["safety"], out[b]["critical"] = d.get("safety"), d.get("critical")
     out["final"] = final(out["b1"], out["b2"], float(s["imca_w_block1"]), float(s["imca_w_block2"]))
-    # Стандарт уровня 3 для показателей профиля: S2 Блока I — для направлений Блока I,
+    # Стандарт уровня 3 для показателей профиля: S2 Блока I — для направлений Блока I, S2 Блока II — для его разделов,
     # среднее S2 двух блоков — для этапов и критериев (они собираются по обоим блокам).
-    low = deficits(data.get("dirs") or {}, std1[1], limit=99) + \
+    low = deficits(data.get("dirs") or {}, std1[1], limit=99) + deficits(data.get("sections") or {}, std2[1], limit=99) + \
         deficits({**(data.get("stages") or {}), **(data.get("crit") or {})}, (std1[1] + std2[1]) / 2, limit=99)
     out["deficits"] = sorted(low, key=lambda kv: kv[1])[:5]
     return out
