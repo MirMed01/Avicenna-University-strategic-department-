@@ -268,7 +268,7 @@ def items(request, pk):
             labels = [str(j + 1) for j in range(len(key))]
             d = analyse(labels, matrix, choices, key)
             for it, src in zip(d["items"], k.items):
-                it.update({"bank": src["bank"], "code": src["code"], "level": src["level"]})
+                it.update({"bank": src["bank"], "code": src["code"], "level": src["level"], "source": src.get("source", "")})
                 it["flags"] = flags(it, s)
             entry.update(d=d, items=d["items"], review=sum(1 for it in d["items"] if it["flags"]))
         tables.append(entry)

@@ -19,6 +19,14 @@ class DemoSetupTests(TestCase):
         self.assertTrue(self.client.login(email="teacher@demo.local", password=password))
         teacher = User.objects.get(email="teacher@demo.local")
         self.assertEqual(teacher.roles.get().org_unit.kind, "department")
+        # Пробный экзамен — по учебному банку заданий (4 направления, с источниками), без вымышленных текстов.
+        from residency.models import Cycle
+
+        trial = Cycle.objects.get(title="Пробный экзамен IMCA (демо)")
+        self.assertEqual(sorted(trial.keys.values_list("direction", flat=True)), ["obgyn", "pediatrics", "surgery", "therapy"])
+        self.assertTrue(all(it["source"] for k in trial.keys.all() for it in k.items))
+        self.assertFalse(Cycle.objects.filter(title="Экзамен в системе (демо)").exists())
+        self.assertTrue(trial.passes.filter(resident__direction="obgyn").exists())
 
     @override_settings(DEBUG=False)
     def test_demo_refused_outside_debug(self):

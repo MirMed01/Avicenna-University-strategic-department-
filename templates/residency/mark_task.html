@@ -4,6 +4,7 @@
 <p class="small"><a href="{% url 'residency:marking' c.pk %}">{% translate "Проверка ответов" %}</a> ›</p>
 <span class="kind">{{ part }} · {{ ref.title }}</span>
 <h1>{% blocktranslate with b=p.blind n=t.n %}Работа № {{ b }}, задание {{ n }}{% endblocktranslate %}</h1>
+{% if ref.source %}<p class="small muted">{% blocktranslate with s=ref.source %}Источник эталона: {{ s }}{% endblocktranslate %}</p>{% endif %}
 {% if others %}<p class="small muted">{% blocktranslate count n=others %}Это задание уже проверил {{ n }} экзаменатор — его оценки вам не показываются.{% plural %}Это задание уже проверили экзаменаторов: {{ n }} — их оценки вам не показываются.{% endblocktranslate %}</p>{% endif %}
 <details class="card"><summary>{% translate "Условие задания" %}</summary>
 {% for b in t.blocks %}{% if b.p %}<p>{{ b.p|linebreaksbr }}</p>{% else %}<div class="tbl"><table><tbody>{% for row in b.table %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}{% endfor %}</details>

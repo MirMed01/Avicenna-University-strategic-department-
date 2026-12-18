@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 12:49+0500\n"
+"POT-Creation-Date: 2026-12-18 14:34+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4034,7 +4034,7 @@ msgstr "Нақши дархостшуда"
 #: templates/capa/detail.html:44 templates/dashboard/index.html:29
 #: templates/inspections/detail.html:17 templates/inspections/risk_plan.html:8
 #: templates/norms/version.html:10 templates/org/detail.html:31
-#: templates/org/tree.html:9
+#: templates/org/tree.html:9 templates/residency/online.html:29
 msgid "Действия"
 msgstr "Амалҳо"
 
@@ -7314,6 +7314,11 @@ msgstr "Кори № %(b)s, супориши %(n)s"
 
 #: templates/residency/mark_task.html:7
 #, python-format
+msgid "Источник эталона: %(s)s"
+msgstr "Манбаи намунаи ҷавоб: %(s)s"
+
+#: templates/residency/mark_task.html:8
+#, python-format
 msgid ""
 "Это задание уже проверил %(n)s экзаменатор — его оценки вам не показываются."
 msgid_plural ""
@@ -7326,27 +7331,27 @@ msgstr[1] ""
 "Ин супоришро аллакай имтиҳонгирандагон санҷидаанд: %(n)s — баҳоҳои онҳо ба "
 "шумо нишон дода намешаванд."
 
-#: templates/residency/mark_task.html:8
+#: templates/residency/mark_task.html:9
 msgid "Условие задания"
 msgstr "Шарти супориш"
 
-#: templates/residency/mark_task.html:10
+#: templates/residency/mark_task.html:11
 msgid "Поставьте балл по каждому вопросу (в пределах максимума)."
 msgstr "Ба ҳар савол хол гузоред (дар ҳудуди ҳадди аксар)."
 
-#: templates/residency/mark_task.html:13
+#: templates/residency/mark_task.html:14
 msgid "Ответ ординатора"
 msgstr "Ҷавоби ординатор"
 
-#: templates/residency/mark_task.html:13
+#: templates/residency/mark_task.html:14
 msgid "нет ответа"
 msgstr "ҷавоб нест"
 
-#: templates/residency/mark_task.html:14
+#: templates/residency/mark_task.html:15
 msgid "Эталон"
 msgstr "Намунаи ҷавоб"
 
-#: templates/residency/mark_task.html:16
+#: templates/residency/mark_task.html:17
 msgid ""
 "2 — верный, полный и безопасный ответ; 1 — частично верный без опасного "
 "решения; 0 — неверный, отсутствующий или клинически опасный."
@@ -7354,11 +7359,11 @@ msgstr ""
 "2 — ҷавоби дуруст, пурра ва бехатар; 1 — қисман дуруст бе қарори хатарнок; 0"
 " — нодуруст, мавҷуднабуда ё аз ҷиҳати клиникӣ хатарнок."
 
-#: templates/residency/mark_task.html:17
+#: templates/residency/mark_task.html:18
 msgid "Критическая ошибка"
 msgstr "Хатои ҷиддӣ"
 
-#: templates/residency/mark_task.html:18
+#: templates/residency/mark_task.html:19
 msgid "Сохранить и к следующему"
 msgstr "Нигоҳ доштан ва ба навбатӣ"
 
