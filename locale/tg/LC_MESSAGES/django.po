@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:13+0500\n"
+"POT-Creation-Date: 2026-12-18 09:57+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4309,6 +4309,12 @@ msgstr "пароли воридшавиҳои намоишӣ, на кӯтоҳт�
 
 msgid "После исправления: Deployments → у верхней сборки «⋯» → Redeploy."
 msgstr "Пас аз ислоҳ: Deployments → дар сохтани болоӣ «⋯» → Redeploy."
+
+msgid "Окружение Vercel:"
+msgstr "Муҳити Vercel:"
+
+msgid "Переменные с KANON в имени, которые видит сайт:"
+msgstr "Тағйирёбандаҳо бо KANON дар ном, ки сайт мебинад:"
 
 #~ msgid ""
 #~ "Нормы → инструменты → проверка кафедры → выводы проверки → план исправления → повторная проверка.\n"

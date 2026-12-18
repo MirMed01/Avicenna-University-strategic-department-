@@ -12,4 +12,6 @@
 {% elif m == "KANON_DEMO_PASSWORD" %}<li data-missing="KANON_DEMO_PASSWORD">{% translate "Переменной" %} <code>KANON_DEMO_PASSWORD</code> — {% translate "пароль демо-входов, не короче 12 символов." %}</li>{% endif %}
 {% endfor %}</ul>
 <p>{% translate "После исправления: Deployments → у верхней сборки «⋯» → Redeploy." %}</p>
+<p class="small muted" id="diag">{% translate "Окружение Vercel:" %} <code>{{ env|default:"—" }}</code>.
+{% translate "Переменные с KANON в имени, которые видит сайт:" %} <code>{{ kanon_names|join:", "|default:"нет" }}</code></p>
 </div></main></body></html>

@@ -12,6 +12,10 @@ ON_VERCEL = os.environ.get("VERCEL") == "1"
 # со списком (core.middleware.setup_required) — владелец и помощник видят причину по адресу сайта, без журналов.
 SETUP_MISSING = []
 SETUP_DB_SIMILAR = []
+# Подсказка на странице «Настройка не завершена»: окружение Vercel и имена переменных с «KANON» (без значений) —
+# так видна опечатка в имени или переменная, сохранённая не для того окружения.
+SETUP_ENV = os.environ.get("VERCEL_ENV", "")
+SETUP_KANON_NAMES = sorted(repr(n) for n in os.environ if "KANON" in n.upper())
 if ON_VERCEL:
     from kanon.dburl import find as _find_db
 

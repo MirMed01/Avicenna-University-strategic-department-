@@ -26,7 +26,8 @@ def setup_required(get_response):
             from django.template.loader import render_to_string
 
             html = render_to_string("setup_missing.html", {"missing": settings.SETUP_MISSING,
-                                                                "similar": settings.SETUP_DB_SIMILAR})
+                                                                "similar": settings.SETUP_DB_SIMILAR,
+                                                                "env": settings.SETUP_ENV, "kanon_names": settings.SETUP_KANON_NAMES})
             return HttpResponse(html, status=503)
         return get_response(request)
 

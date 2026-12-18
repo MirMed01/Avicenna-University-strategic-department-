@@ -84,13 +84,16 @@ class DatabaseUrlNamesTests(TestCase):
 class SetupMissingPageTests(TestCase):
     """Vercel: если в настройках проекта чего-то не хватает, сайт показывает список вместо ошибки сборки."""
 
-    @override_settings(SETUP_MISSING=["database", "KANON_SECRET_KEY"], SETUP_DB_SIMILAR=["PGHOST"])
+    @override_settings(SETUP_MISSING=["database", "KANON_SECRET_KEY"], SETUP_DB_SIMILAR=["PGHOST"], SETUP_ENV="production",
+                       SETUP_KANON_NAMES=["'KANON_SECRET_KEY '"])
     def test_page_lists_what_is_missing(self):
         r = self.client.get("/")
         self.assertEqual(r.status_code, 503)
         self.assertContains(r, 'data-missing="database"', status_code=503)
         self.assertContains(r, 'data-missing="KANON_SECRET_KEY"', status_code=503)
         self.assertContains(r, "PGHOST", status_code=503)
+        self.assertContains(r, "production", status_code=503)  # окружение и имена с опечаткой (пробел) видны
+        self.assertContains(r, "KANON_SECRET_KEY ", status_code=503)
         self.assertNotContains(r, 'data-missing="KANON_DEMO_PASSWORD"', status_code=503)
 
     def test_nothing_missing_means_normal_site(self):
