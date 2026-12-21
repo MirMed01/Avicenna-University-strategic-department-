@@ -29,9 +29,9 @@ class CycleForm(forms.ModelForm):
                    "closes_at": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
                    "note": forms.Textarea(attrs={"rows": 2})}
 
-    self_entry = forms.BooleanField(label=_("Вход по списку без карточек (код аудитории)"), required=False,
+    self_entry = forms.BooleanField(label=_("Вход без карточек (код аудитории)"), required=False,
                                     help_text=_("Программа даст короткий код. Наблюдатель пишет его на доске; ординатор вводит код "
-                                                "на странице экзамена, выбирает кафедру, год и себя из списка."))
+                                                "на странице экзамена, пишет своё ФИО, выбирает кафедру и год."))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -51,7 +51,7 @@ class CycleForm(forms.ModelForm):
     def clean(self):
         data = super().clean()
         if data.get("self_entry") and data.get("kind") != Cycle.Kind.TICKET:
-            self.add_error("self_entry", _("Вход по списку — только для экзамена в системе по билетам."))
+            self.add_error("self_entry", _("Вход по коду аудитории — только для экзамена в системе по билетам."))
         if self.instance.pk and "kind" in self.changed_data and self.instance.results.exists():
             self.add_error("kind", _("Результаты уже загружены — формат экзамена менять нельзя. Создайте новый цикл."))
         opens, closes = data.get("opens_at"), data.get("closes_at")

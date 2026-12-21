@@ -69,8 +69,8 @@ class Cycle(models.Model):
     duration = models.PositiveSmallIntegerField(_("время на билет, минут"), null=True, blank=True,
                                                 help_text=_("Отсчёт — с момента, когда ординатор нажал «Начать»."))
     entry_code = models.CharField(_("код аудитории"), max_length=12, blank=True,
-                                  help_text=_("Вход по списку без карточек: ординатор вводит этот код на странице экзамена, "
-                                              "выбирает кафедру, год и себя. Пусто — только личные коды с карточек."))
+                                  help_text=_("Вход без карточек: ординатор вводит этот код на странице экзамена, "
+                                              "пишет своё ФИО, выбирает кафедру и год. Пусто — только личные коды с карточек."))
     note = models.TextField(_("примечание"), blank=True)
     # Учебный цикл с вымышленными ординаторами (setup_demo): надписи «демо» владелец убрал (21.12.2026), отличаем флагом.
     is_demo = models.BooleanField(default=False, editable=False)

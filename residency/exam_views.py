@@ -84,19 +84,19 @@ def _room_open(c, now=None):
     return bool(c.entry_code and c.opens_at and c.opens_at <= now and (not c.closes_at or now < c.closes_at))
 
 
-def _room_people(c):
-    """Кого можно выбрать в этом потоке: обучающиеся ординаторы направлений с готовыми билетами, ещё не завершившие."""
-    dirs = {k.direction for k in online.ready_keys(c)}
-    qs = Resident.objects.filter(direction__in=dirs, is_active=True).exclude(
-        passes__cycle=c, passes__finished_at__isnull=False)
-    if not c.is_demo:
-        qs = qs.exclude(code__startswith=online.DEMO_PREFIX)
-    return qs
+def _norm_name(text):
+    return " ".join(text.replace("ё", "е").replace("Ё", "Е").lower().split())
+
+
+def _nice_name(text):
+    return " ".join(w[:1].upper() + w[1:].lower() for w in text.split())
 
 
 def exam_room(request):
-    """Вход по списку: код аудитории (его пишет наблюдатель) → кафедра → год → ФИО → билет. Без карточек.
-    Подменить другого нельзя незаметно: после «Начать» билет привязан к телефону, а второй вход видит наблюдатель."""
+    """Вход по коду аудитории: ординатор сам пишет ФИО, выбирает кафедру и год → билет. Без карточек и без списка
+    чужих имён. Совпало ФИО и кафедра с загруженным списком — та же запись ординатора, иначе — новая (в журнал).
+    С одного телефона — один билет за поток: назваться по-другому и посмотреть второй билет нельзя."""
+    from feedback.models import new_code
     from org.models import OrgUnit
 
     if request.method == "POST" and "room" in request.POST:
@@ -114,25 +114,46 @@ def exam_room(request):
     c = Cycle.objects.filter(pk=pk, kind=Cycle.Kind.TICKET).first() if pk else None
     if c is not None and not _room_open(c):
         c = None
-    if request.method == "POST" and "resident" in request.POST:
-        r = _room_people(c).filter(pk=request.POST["resident"]).first() if c and request.POST["resident"].isdigit() else None
-        p = online.issue_one(c, r) if r else None
-        if p is None:
-            return _message(request, _("Нельзя открыть билет"), _("Обратитесь к наблюдателю."), status=403)
-        return redirect("exam:start", code=p.code)
     if c is None:
+        if request.method == "POST":
+            return _message(request, _("Нельзя открыть билет"), _("Обратитесь к наблюдателю."), status=403)
         return render(request, "residency/exam_room.html")
-    people = _room_people(c)
-    depts = OrgUnit.objects.filter(pk__in=people.values("org_unit")).order_by("name")
-    dept = request.GET.get("dept", "")
-    year = request.GET.get("year", "")
-    names = []
-    if dept.isdigit():
-        names = people.filter(org_unit_id=int(dept)).order_by("full_name")
-        if year in ("1", "2"):
-            names = names.filter(year=int(year))
-    return render(request, "residency/exam_room.html", {"c": c, "depts": depts, "dept": dept, "year": year,
-                                                         "names": names, "chosen": dept.isdigit()})
+    mine = Pass.objects.filter(pk=request.session.get(f"{ROOM}_pass_{c.pk}"), cycle=c).first()
+    if mine:  # этот телефон уже получил билет в этом потоке
+        return redirect("exam:start", code=mine.code)
+    dirs = sorted({k.direction for k in online.ready_keys(c)})
+    depts = OrgUnit.objects.filter(kind=OrgUnit.Kind.DEPARTMENT, is_active=True).order_by("name")
+    labels = dict(Resident.Direction.choices)
+    ctx = {"c": c, "depts": depts, "dirs": [(d, labels[d]) for d in dirs], "v": request.POST, "errors": []}
+    if request.method != "POST":
+        return render(request, "residency/exam_room.html", ctx)
+    name = " ".join(request.POST.get("full_name", "").split())[:255]
+    dept = depts.filter(pk=request.POST.get("dept", "0") if request.POST.get("dept", "").isdigit() else 0).first()
+    year = request.POST.get("year", "")
+    direction = dirs[0] if len(dirs) == 1 else request.POST.get("direction", "")
+    if len(name.split()) < 2 or any(ch.isdigit() for ch in name):
+        ctx["errors"].append(_("Напишите Фамилию и имя полностью (и отчество, если есть)."))
+    if dept is None:
+        ctx["errors"].append(_("Выберите кафедру."))
+    if year not in ("1", "2"):
+        ctx["errors"].append(_("Выберите год обучения."))
+    if direction not in dirs:
+        ctx["errors"].append(_("Выберите направление."))
+    if ctx["errors"]:
+        return render(request, "residency/exam_room.html", ctx)
+    key = _norm_name(name)
+    r = next((x for x in Resident.objects.filter(org_unit=dept) if _norm_name(x.full_name) == key), None)
+    if r is None:
+        r = Resident.objects.create(code=f"SELF-{new_code()}", full_name=_nice_name(name), org_unit=dept,
+                                    specialty=request.POST.get("specialty", "").strip()[:255] or "—", year=int(year),
+                                    direction=direction)
+        log(None, "create", r, f"Ординатор «{r.code}» ({dept}): ординатор записался сам при входе на экзамен «{c}»")
+    p = online.issue_one(c, r)
+    if p is None:
+        return _message(request, _("Нельзя открыть билет"), _("Для вашего направления в этом потоке билетов нет. "
+                                                             "Обратитесь к наблюдателю."), status=403)
+    request.session[f"{ROOM}_pass_{c.pk}"] = p.pk
+    return redirect("exam:start", code=p.code)
 
 
 def exam_start(request, code):

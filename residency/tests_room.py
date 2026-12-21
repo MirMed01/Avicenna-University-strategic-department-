@@ -54,41 +54,66 @@ class BankLoadTests(RoomBase):
 
 
 class RoomEntryTests(RoomBase):
-    def test_resident_picks_self_and_gets_ticket(self):
+    """Ординатор сам пишет ФИО, выбирает кафедру и год — списка чужих имён на экране нет."""
+
+    def form(self, name="Иванов Иван Иванович", dept=None, year="2", **extra):
+        return self.client.post("/e/room/", {"full_name": name, "dept": dept or self.dep2.pk, "year": year, **extra})
+
+    def test_resident_types_own_name_and_gets_ticket(self):
         self.assertEqual(self.enter().status_code, 302)
-        page = self.client.get("/e/room/", {"dept": self.dep2.pk, "year": 2})
-        self.assertContains(page, "Хирург 2")
-        self.assertNotContains(page, "Терапевт 0")  # другое направление — билетов нет в этом потоке
-        s2 = Resident.objects.get(code="S2")
-        r = self.client.post("/e/room/", {"resident": s2.pk})
-        p = Pass.objects.get(cycle=self.sc, resident=s2)
+        page = self.client.get("/e/room/")
+        self.assertContains(page, "Кафедра хирургии")
+        self.assertNotContains(page, "Хирург 2")  # имена других ординаторов не показываются
+        r = self.form(specialty="Урология")
+        me = Resident.objects.get(full_name="Иванов Иван Иванович")
+        self.assertEqual((me.org_unit, me.year, me.direction, me.specialty), (self.dep2, 2, "surgery", "Урология"))
+        p = Pass.objects.get(cycle=self.sc, resident=me)
         self.assertRedirects(r, f"/e/{p.code}/", fetch_redirect_response=False)
         self.assertIn(p.ticket, bank.numbers("surgery"))
-        self.client.post("/e/room/", {"resident": s2.pk})
-        self.assertEqual(Pass.objects.filter(cycle=self.sc, resident=s2).count(), 1)  # повторный выбор — тот же билет
+        self.assertTrue(AuditLog.objects.filter(description__contains="ординатор записался сам").exists())
+
+    def test_same_name_finds_loaded_resident(self):
+        # Ординатор из загруженного списка: то же ФИО (регистр, лишние пробелы, ё/е) и кафедра — та же запись.
+        Resident.objects.filter(code="S2").update(full_name="Сафаров Алёна Каримовна")
+        self.enter()
+        self.form(name="  сафаров  АЛЕНА каримовна ")
+        self.assertEqual(Pass.objects.get(cycle=self.sc).resident.code, "S2")
+        self.assertFalse(Resident.objects.filter(full_name__icontains="сафаров алена").exists())
+
+    def test_second_name_from_same_phone_gets_same_ticket(self):
+        # Нельзя посмотреть второй билет, назвавшись по-другому с того же телефона.
+        self.enter()
+        first = self.form(name="Иванов Иван Иванович")
+        second = self.form(name="Петров Пётр Петрович")
+        self.assertEqual(first["Location"], second["Location"])
+        self.assertEqual(Pass.objects.filter(cycle=self.sc).count(), 1)
+
+    def test_bad_form_rejected(self):
+        self.enter()
+        r = self.form(name="Иван")
+        self.assertContains(r, "Фамилию и имя")
+        self.assertFalse(Pass.objects.exists())
+        r = self.form(year="")
+        self.assertFalse(Pass.objects.exists())
 
     def test_wrong_code_or_closed_window(self):
         r = self.enter("NOPE00")
         self.assertContains(r, "Код аудитории неверный")
-        self.assertNotContains(self.client.get("/e/room/", {"dept": self.dep2.pk}), "Хирург 2")
+        self.assertEqual(self.form().status_code, 403)
         Cycle.objects.filter(pk=self.sc.pk).update(closes_at=timezone.now() - timedelta(minutes=1))
         self.assertContains(self.enter(), "Код аудитории неверный")
 
-    def test_without_room_or_other_direction_refused(self):
-        t0 = Resident.objects.get(code="T0")
-        self.assertEqual(self.client.post("/e/room/", {"resident": t0.pk}).status_code, 403)
+    def test_finished_resident_cannot_reenter(self):
         self.enter()
-        self.assertEqual(self.client.post("/e/room/", {"resident": t0.pk}).status_code, 403)
-        self.assertFalse(Pass.objects.filter(resident=t0).exists())
-
-    def test_finished_resident_not_listed(self):
-        p = online.issue_one(self.sc, Resident.objects.get(code="S3"))
+        self.form()
+        p = Pass.objects.get(cycle=self.sc)
         online.start(p, online.key_of(p))
         online.finish(p)
+        self.client.cookies.clear()
         self.enter()
-        page = self.client.get("/e/room/", {"dept": self.dep2.pk, "year": 2})
-        self.assertNotContains(page, "Хирург 3")
-        self.assertContains(page, "Хирург 4")
+        r = self.form()
+        self.assertEqual(r.status_code, 302)  # та же запись: страница билета скажет «ответы приняты»
+        self.assertEqual(Pass.objects.filter(cycle=self.sc).count(), 1)
 
     def test_tickets_spread_evenly(self):
         people = list(Resident.objects.filter(direction="surgery"))  # 6 хирургов, 3 билета

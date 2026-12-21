@@ -6,8 +6,8 @@
 <div class="row"><a class="btn ghost" href="{% url 'residency:cycle_edit' c.pk %}">{% translate "Время экзамена" %}</a><a class="btn ghost" href="{% url 'residency:texts_upload' c.pk %}">{% translate "Тексты билетов" %}</a><a class="btn ghost" href="{% url 'residency:marking' c.pk %}">{% translate "Проверка ответов" %}</a></div></div>
 <p class="small">{% if c.opens_at %}{% blocktranslate with a=c.opens_at|date:"d.m.Y H:i" b=c.closes_at|date:"d.m.Y H:i"|default:"—" %}Окно экзамена: {{ a }} — {{ b }}.{% endblocktranslate %}{% else %}<span class="pill warn">{% translate "время экзамена не назначено — коды не откроют билет" %}</span>{% endif %}
 {% if c.duration %}{% blocktranslate with d=c.duration %}На билет — {{ d }} мин.{% endblocktranslate %}{% endif %}</p>
-{% if c.entry_code %}<div class="card"><h2>{% translate "Вход по списку" %}</h2>
-<p>{% translate "Наблюдатель пишет на доске адрес и код аудитории; ординатор вводит код, выбирает кафедру, год и себя." %}</p>
+{% if c.entry_code %}<div class="card"><h2>{% translate "Вход по коду аудитории" %}</h2>
+<p>{% translate "Наблюдатель пишет на доске адрес и код аудитории; ординатор вводит код, пишет своё ФИО, выбирает кафедру и год." %}</p>
 <p style="font-size:2.4rem;font-weight:700;letter-spacing:.3rem">{{ c.entry_code }}</p>
 <p class="small muted">{{ request.scheme }}://{{ request.get_host }}{% url 'exam:room' %} · {% translate "Код действует только в окне экзамена." %}</p></div>{% endif %}
 <div class="card"><h2>{% translate "Готовность билетов" %}</h2>
