@@ -12,13 +12,13 @@
 <p class="small muted">{{ request.scheme }}://{{ request.get_host }}{% url 'exam:room' %} · {% translate "Код действует только в окне экзамена." %}</p></div>{% endif %}
 <div class="card"><h2>{% translate "Готовность билетов" %}</h2>
 <div class="tbl"><table><thead><tr><th>{% translate "Билет" %}</th><th>{% translate "Ключ" %}</th><th>{% translate "Тексты тестов" %}</th><th>{% translate "Открытые задания" %}</th><th>{% translate "Эталоны для проверки" %}</th></tr></thead><tbody>
-{% for k in keys %}<tr><td>{{ k }}</td><td><span class="pill ok">{{ k.items|length }}</span></td>
+{% for k in keys %}<tr><td>{{ k }}</td><td><a class="pill ok" href="{% url 'residency:key_edit' c.pk k.pk %}" title="{% translate "Проверить и поправить ключ" %}">{{ k.items|length }} ✎</a></td>
 <td>{% if k.questions %}<span class="pill ok">{{ k.questions|length }}</span>{% else %}<span class="pill bad">{% translate "нет" %}</span>{% endif %}</td>
 <td>{% if k.tasks %}<span class="pill ok">{{ k.tasks|length }}</span>{% else %}<span class="pill warn">{% translate "нет" %}</span>{% endif %}</td>
 <td>{% if k.refs %}<span class="pill ok">{{ k.refs|length }}</span>{% else %}<span class="pill warn">{% translate "нет" %}</span>{% endif %}</td></tr>
 {% empty %}<tr><td colspan="5" class="muted">{% translate "Ключей нет — загрузите их на странице цикла." %}</td></tr>{% endfor %}
 </tbody></table></div>
-<p class="small muted">{% translate "Коды выдаются обучающимся ординаторам тех направлений, по которым загружены тексты билетов (вымышленным ординаторам учебного примера — только в учебных циклах). Без эталонов открытые задания нельзя проверить в системе." %}</p>
+<p class="small muted">{% translate "Тесты проверяются автоматически по ключу — баллы видны сразу в таблице ниже. Ключ можно проверить и поправить вручную (✎): баллы всех пересчитаются сами. Открытые задания проверяют экзаменаторы вслепую в «Проверка ответов»." %} {% translate "Коды выдаются обучающимся ординаторам тех направлений, по которым загружены тексты билетов (вымышленным ординаторам учебного примера — только в учебных циклах). Без эталонов открытые задания нельзя проверить в системе." %}</p>
 {% if ready %}<form method="post" class="row">{% csrf_token %}<label>{% translate "Год обучения" %}
 <select name="year"><option value="">{% translate "все" %}</option><option value="1">{% translate "1-й год" %}</option><option value="2">{% translate "2-й год" %}</option></select></label>
 <button class="btn" name="action" value="issue">{% translate "Выдать коды ординаторам" %}</button>
@@ -31,10 +31,10 @@
   <div class="stat"><b>{{ counts.done }}</b><span>{% translate "завершили" %}</span></div>
   <div class="stat"><b>{{ counts.ready|add:counts.not_open }}</b><span>{% translate "ещё не начинали" %}</span></div>
 </div>
-<div class="tbl"><table><thead><tr><th>{% translate "Ординатор" %}</th><th>{% translate "Билет" %}</th><th>{% translate "Состояние" %}</th><th>{% translate "Ответов" %}</th><th>{% translate "Осталось, мин" %}</th><th><span class="sr-only">{% translate "Действия" %}</span></th></tr></thead><tbody>
+<div class="tbl"><table><thead><tr><th>{% translate "Ординатор" %}</th><th>{% translate "Билет" %}</th><th>{% translate "Состояние" %}</th><th>{% translate "Ответов" %}</th><th>{% translate "Тесты (авто)" %}</th><th>{% translate "Осталось, мин" %}</th><th><span class="sr-only">{% translate "Действия" %}</span></th></tr></thead><tbody>
 {% for r in rows %}<tr><td>{{ r.p.resident.full_name }}<div class="small muted">{{ r.p.resident.code }} · {{ r.p.resident.get_direction_display }}</div></td><td class="num">{{ r.p.ticket }}</td>
 <td>{% if r.state == "running" %}<span class="pill ok">{% translate "пишет" %}</span>{% elif r.state == "done" %}<span class="pill">{% translate "завершил" %}</span>{% elif r.state == "closed" %}<span class="pill bad">{% translate "не пришёл" %}</span>{% else %}<span class="pill warn">{% translate "не начинал" %}</span>{% endif %}</td>
-<td class="num">{% if r.total %}{{ r.answered }} / {{ r.total }}{% else %}—{% endif %}</td><td class="num">{{ r.left|default_if_none:"—" }}</td>
+<td class="num">{% if r.total %}{{ r.answered }} / {{ r.total }}{% else %}—{% endif %}</td><td class="num">{% if r.right is not None %}{{ r.right }} / {{ r.of }}{% else %}—{% endif %}</td><td class="num">{{ r.left|default_if_none:"—" }}</td>
 <td>{% if r.state == "running" %}<form method="post" class="row">{% csrf_token %}<input type="hidden" name="pass" value="{{ r.p.pk }}">
 {% if r.device %}<button class="btn small ghost" name="action" value="reset">{% translate "Другое устройство" %}</button>{% else %}<span class="small muted">{% translate "ждёт нового устройства" %}</span>{% endif %}
 <button class="btn small danger" name="action" value="finish">{% translate "Завершить" %}</button></form>{% endif %}</td></tr>{% endfor %}

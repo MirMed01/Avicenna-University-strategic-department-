@@ -22,6 +22,7 @@ urlpatterns = [
     path("cycles/<int:pk>/texts/", exam_views.texts_upload, name="texts_upload"),
     path("cycles/<int:pk>/online/", exam_views.online_page, name="online"),
     path("cycles/<int:pk>/cards/", exam_views.cards, name="cards"),
+    path("cycles/<int:pk>/keys/<int:kid>/edit/", exam_views.key_edit, name="key_edit"),
     path("cycles/<int:pk>/gforms.gs", exam_views.gforms, name="gforms"),
     path("cycles/<int:pk>/marking/", exam_views.marking, name="marking"),
     path("cycles/<int:pk>/marking/<int:blind>/<int:task>/", exam_views.mark_task, name="mark_task"),

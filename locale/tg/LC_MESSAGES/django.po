@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 13:41+0500\n"
+"POT-Creation-Date: 2026-12-21 14:14+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -941,8 +941,9 @@ msgstr ""
 #: core/config.py:87 core/config.py:90 core/config.py:92 core/config.py:94
 #: core/config.py:97 core/nav.py:24 residency/apps.py:8
 #: templates/residency/cycle.html:4 templates/residency/index.html:2
-#: templates/residency/items.html:4 templates/residency/marking.html:4
-#: templates/residency/online.html:4 templates/residency/profile.html:4
+#: templates/residency/items.html:4 templates/residency/key_edit.html:4
+#: templates/residency/marking.html:4 templates/residency/online.html:4
+#: templates/residency/profile.html:4
 #: templates/residency/profile_ticket.html:4
 #: templates/residency/program.html:4 templates/residency/residents.html:4
 msgid "Ординатура (IMCA)"
@@ -2967,6 +2968,20 @@ msgstr ""
 " кушоед ва «Воридшавӣ бе корт (рамзи аудитория)»-ро қайд кунед — дар ин ҷо "
 "рамз барои тахта пайдо мешавад."
 
+#: residency/exam_views.py:355
+#, python-format
+msgid "Задание %(n)s: буква «%(v)s» не из вариантов ответа."
+msgstr "Супориши %(n)s: ҳарфи «%(v)s» аз вариантҳои ҷавоб нест."
+
+#: residency/exam_views.py:362
+#, python-format
+msgid "Ключ исправлен: %(n)s. Баллы ординаторов пересчитаны."
+msgstr "Калид ислоҳ шуд: %(n)s. Холҳои ординаторон аз нав ҳисоб карда шуданд."
+
+#: residency/exam_views.py:364
+msgid "Ключ не изменился."
+msgstr "Калид тағйир наёфт."
+
 #: residency/forms.py:32
 msgid "Вход без карточек (код аудитории)"
 msgstr "Воридшавӣ бе корт (рамзи аудитория)"
@@ -4513,6 +4528,7 @@ msgstr "Эҷод кардани нақша"
 #: templates/dashboard/strategy_value.html:9 templates/form.html:11
 #: templates/norms/indicator_form.html:5 templates/org/delete.html:11
 #: templates/org/delete.html:15 templates/portfolio/form.html:13
+#: templates/residency/key_edit.html:15
 msgid "Отмена"
 msgstr "Бекор кардан"
 
@@ -5052,7 +5068,7 @@ msgstr ""
 "Ҳадди меъёр: душворӣ аз %(pmin)s то %(pmax)s, қобилияти фарқкунӣ на пасттар "
 "аз %(dmin)s. Онҳоро дар «Танзимот» тағйир медиҳанд."
 
-#: templates/exams/detail.html:28
+#: templates/exams/detail.html:28 templates/residency/key_edit.html:9
 msgid "Задание"
 msgstr "Супориш"
 
@@ -6939,8 +6955,8 @@ msgstr "Стандартҳо ва параметрҳо"
 msgid "Ключи билетов"
 msgstr "Калидҳои билетҳо"
 
-#: templates/residency/cycle.html:6 templates/residency/online.html:2
-#: templates/residency/online.html:5
+#: templates/residency/cycle.html:6 templates/residency/key_edit.html:4
+#: templates/residency/online.html:2 templates/residency/online.html:5
 msgid "Экзамен в системе"
 msgstr "Имтиҳон дар система"
 
@@ -7521,6 +7537,39 @@ msgstr "Душворӣ"
 msgid "Ключи билетов ещё не загружены."
 msgstr "Калидҳои билетҳо ҳанӯз бор нашудаанд."
 
+#: templates/residency/key_edit.html:2 templates/residency/key_edit.html:5
+msgid "Ключ тестов"
+msgstr "Калиди тестҳо"
+
+#: templates/residency/key_edit.html:6
+msgid ""
+"Ключ пришёл из банка Центра или из файла. Если эксперт нашёл ошибку — "
+"выберите верную букву и сохраните: баллы всех ординаторов по этому билету "
+"пересчитаются сами, правка запишется в журнал. Страница конфиденциальна: "
+"здесь видны ответы."
+msgstr ""
+"Калид аз бонки Марказ ё аз файл омадааст. Агар коршинос хато ёбад — ҳарфи "
+"дурустро интихоб карда нигоҳ доред: холҳои ҳамаи ординаторон аз рӯи ин билет"
+" худ аз нав ҳисоб мешаванд, ислоҳ ба дафтар сабт мешавад. Саҳифа махфӣ аст: "
+"дар ин ҷо ҷавобҳо намоёнанд."
+
+#: templates/residency/key_edit.html:9
+msgid "Верный ответ"
+msgstr "Ҷавоби дуруст"
+
+#: templates/residency/key_edit.html:11
+msgid "текста нет"
+msgstr "матн нест"
+
+#: templates/residency/key_edit.html:13
+#, python-format
+msgid "Верный ответ задания %(n)s"
+msgstr "Ҷавоби дурусти супориши %(n)s"
+
+#: templates/residency/key_edit.html:15
+msgid "Сохранить ключ"
+msgstr "Нигоҳ доштани калид"
+
 #: templates/residency/mark_task.html:2 templates/residency/mark_task.html:6
 #, python-format
 msgid "Работа № %(b)s, задание %(n)s"
@@ -7698,9 +7747,24 @@ msgstr "Супоришҳои кушода"
 msgid "Эталоны для проверки"
 msgstr "Намунаҳо барои санҷиш"
 
+#: templates/residency/online.html:15
+msgid "Проверить и поправить ключ"
+msgstr "Санҷидан ва ислоҳ кардани калид"
+
 #: templates/residency/online.html:19
 msgid "Ключей нет — загрузите их на странице цикла."
 msgstr "Калидҳо нестанд — онҳоро дар саҳифаи давра бор кунед."
+
+#: templates/residency/online.html:21
+msgid ""
+"Тесты проверяются автоматически по ключу — баллы видны сразу в таблице ниже."
+" Ключ можно проверить и поправить вручную (✎): баллы всех пересчитаются "
+"сами. Открытые задания проверяют экзаменаторы вслепую в «Проверка ответов»."
+msgstr ""
+"Тестҳо аз рӯи калид худкор санҷида мешаванд — холҳо дарҳол дар ҷадвали поён "
+"намоёнанд. Калидро дастӣ санҷидан ва ислоҳ кардан мумкин аст (✎): холҳои "
+"ҳама худ аз нав ҳисоб мешаванд. Супоришҳои кушодро имтиҳонгирандагон бе "
+"донистани ном дар «Санҷиши ҷавобҳо» месанҷанд."
 
 #: templates/residency/online.html:21
 msgid ""
@@ -7748,6 +7812,10 @@ msgstr "анҷом доданд"
 #: templates/residency/online.html:32
 msgid "ещё не начинали"
 msgstr "ҳанӯз оғоз накардаанд"
+
+#: templates/residency/online.html:34
+msgid "Тесты (авто)"
+msgstr "Тестҳо (худкор)"
 
 #: templates/residency/online.html:34
 msgid "Осталось, мин"

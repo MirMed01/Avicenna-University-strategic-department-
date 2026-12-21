@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Ключ тестов" %} — {{ k }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'residency:index' %}">{% translate "Ординатура (IMCA)" %}</a> › <a href="{% url 'residency:cycle' c.pk %}">{{ c.title }}</a> › <a href="{% url 'residency:online' c.pk %}">{% translate "Экзамен в системе" %}</a> ›</p>
+<span class="kind">{% translate "Ключ тестов" %}</span><h1>{{ k }}</h1>
+<p class="small muted">{% translate "Ключ пришёл из банка Центра или из файла. Если эксперт нашёл ошибку — выберите верную букву и сохраните: баллы всех ординаторов по этому билету пересчитаются сами, правка запишется в журнал. Страница конфиденциальна: здесь видны ответы." %}</p>
+{% for e in errors %}<div class="msg error" role="alert">{{ e }}</div>{% endfor %}
+<form method="post" class="card">{% csrf_token %}
+<div class="tbl"><table><thead><tr><th>№</th><th>{% translate "Задание" %}</th><th>{% translate "Верный ответ" %}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="num">{{ r.n }}</td>
+<td>{% if r.q.stem %}{{ r.q.stem }}{% else %}<span class="muted">{% translate "текста нет" %}</span>{% endif %}
+{% if r.q.options %}<div class="small muted">{% for l, t in r.q.options.items %}<b>{{ l }}</b>. {{ t }}{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}</td>
+<td><select name="k{{ r.i }}" aria-label="{% blocktranslate with n=r.n %}Верный ответ задания {{ n }}{% endblocktranslate %}">{% for l in r.allowed %}<option{% if l == r.value %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></td></tr>{% endfor %}
+</tbody></table></div>
+<button class="btn">{% translate "Сохранить ключ" %}</button> <a class="btn ghost" href="{% url 'residency:online' c.pk %}">{% translate "Отмена" %}</a></form>
+{% endblock %}

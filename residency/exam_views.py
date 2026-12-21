@@ -327,11 +327,43 @@ def online_page(request, pk):
         done = online.answered(p, k) if (k and p.started_at) else []
         end = online.deadline(p)
         left = int((end - now).total_seconds() // 60) if (end and p.started_at and not p.finished_at and end > now) else None
+        # Волна «авто»: тесты проверяются по ключу сразу — Центр видит баллы, не дожидаясь проверки открытых заданий.
+        sba = (p.answers or {}).get("sba") or {}
+        right = sum(1 for i, it in enumerate(k.items) if sba.get(str(i)) == it["key"]) if (k and p.started_at) else None
         rows.append({"p": p, "state": online.state(p, now), "answered": sum(done), "total": len(done), "left": left,
-                     "device": bool(p.device)})
+                     "device": bool(p.device), "right": right, "of": len(k.items) if k else 0})
     return render(request, "residency/online.html", {
         "c": cycle, "keys": keys_, "rows": rows, "ready": online.ready_keys(cycle),
         "counts": {s: sum(1 for r in rows if r["state"] == s) for s in ("not_open", "ready", "running", "done", "closed")}})
+
+
+@manager_required
+def key_edit(request, pk, kid):
+    """Ручная правка ключа тестов билета (гибрид: ключ приходит из банка или файла, эксперт может поправить букву).
+    Баллы всех ординаторов пересчитываются сами: результат хранит ответы, а сверка с ключом идёт при каждом показе."""
+    cycle = get_object_or_404(Cycle, pk=pk, kind=Cycle.Kind.TICKET)
+    k = get_object_or_404(TicketKey, pk=kid, cycle=cycle)
+    rows, errors = [], []
+    for i, it in enumerate(k.items):
+        q = k.questions[i] if i < len(k.questions) else {}
+        allowed = sorted(q.get("options") or keys.LETTERS)
+        rows.append({"i": i, "n": i + 1, "it": it, "q": q, "allowed": allowed,
+                     "value": request.POST.get(f"k{i}", it["key"]) if request.method == "POST" else it["key"]})
+    if request.method == "POST":
+        for r in rows:
+            if r["value"] not in r["allowed"]:
+                errors.append(_("Задание %(n)s: буква «%(v)s» не из вариантов ответа.") % {"n": r["n"], "v": r["value"]})
+        if not errors:
+            changed = [f"задание {r['n']}: {r['it']['key']} → {r['value']}" for r in rows if r["value"] != r["it"]["key"]]
+            if changed:
+                k.items = [{**r["it"], "key": r["value"]} for r in rows]
+                k.save(update_fields=["items"])
+                log(request.user, "update", cycle, f"Цикл IMCA «{cycle}»: ключ билета {k} исправлен вручную ({'; '.join(changed)})")
+                messages.success(request, _("Ключ исправлен: %(n)s. Баллы ординаторов пересчитаны.") % {"n": len(changed)})
+            else:
+                messages.info(request, _("Ключ не изменился."))
+            return redirect("residency:online", cycle.pk)
+    return render(request, "residency/key_edit.html", {"c": cycle, "k": k, "rows": rows, "errors": errors})
 
 
 @manager_required

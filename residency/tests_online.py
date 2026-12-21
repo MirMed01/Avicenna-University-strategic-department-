@@ -360,3 +360,46 @@ class IssueFilterTests(OnlineBase):
             k.pk, k.cycle = None, demo
             k.save()
         self.assertEqual(online.issue(demo), 6)
+
+
+class AutoScoreAndKeyFixTests(OnlineBase):
+    """Тесты (SBA) проверяются автоматически по ключу; Центр видит баллы сразу и может поправить букву ключа вручную."""
+
+    def test_online_page_shows_test_score_right_away(self):
+        good, bad = list(Pass.objects.filter(cycle=self.tc)[:2])
+        self.take(good)
+        self.take(bad, right=False)
+        self.client.force_login(self.director)
+        page = self.client.get(f"/residency/cycles/{self.tc.pk}/online/")
+        self.assertContains(page, "Тесты (авто)")
+        self.assertContains(page, "30 / 30")
+        self.assertContains(page, "0 / 30")
+
+    def test_manual_key_fix_rescores_and_is_logged(self):
+        p = Pass.objects.filter(cycle=self.tc).first()
+        self.take(p)
+        k = online.key_of(p)
+        url = f"/residency/cycles/{self.tc.pk}/keys/{k.pk}/edit/"
+        old = k.items[0]["key"]
+        new = "A" if old != "A" else "B"
+        self.client.force_login(self.director)
+        self.assertContains(self.client.get(url), "Вымышленное условие задания 1?")
+        data = {f"k{i}": it["key"] for i, it in enumerate(k.items)}
+        data["k0"] = new
+        self.assertEqual(self.client.post(url, data).status_code, 302)
+        k.refresh_from_db()
+        self.assertEqual(k.items[0]["key"], new)
+        self.assertTrue(AuditLog.objects.filter(description__contains=f"задание 1: {old} → {new}").exists())
+        self.assertContains(self.client.get(f"/residency/cycles/{self.tc.pk}/online/"), "29 / 30")
+        # Неверная буква — ключ не меняется целиком.
+        data["k1"] = "Z"
+        self.assertEqual(self.client.post(url, data).status_code, 200)
+        k.refresh_from_db()
+        self.assertEqual(k.items[1]["key"], online.key_of(p).items[1]["key"])
+        self.assertNotEqual(k.items[1]["key"], "Z")
+
+    def test_key_fix_only_for_center(self):
+        k = TicketKey.objects.filter(cycle=self.tc).first()
+        self.client.force_login(self.expert)
+        r = self.client.get(f"/residency/cycles/{self.tc.pk}/keys/{k.pk}/edit/")
+        self.assertIn(r.status_code, (302, 403))
