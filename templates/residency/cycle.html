@@ -7,7 +7,10 @@
 {% if ticket %}<p class="small">{% translate "Экзаменационные билеты: итог — сумма баллов пяти разделов в % от максимума; субтест безопасности — раздел V «Неотложные клинические состояния»." %}
 {% translate "Стандарты, % (S1 / S2 / S3):" %} {{ std2.0|num }} / {{ std2.1|num }} / {{ std2.2|num }}{% if set2 %} <span class="pill ok">{% translate "панель" %}</span>{% else %} <span class="pill warn">{% translate "предварительно" %}</span>{% endif %}.</p>
 {% if can_manage %}<div class="card"><h2>{% translate "Загруженные ключи" %}</h2>{% if keys %}<ul class="small">{% for k in keys %}<li>{{ k }}: {% blocktranslate count n=k.items|length %}{{ n }} задание SBA{% plural %}{{ n }} заданий SBA{% endblocktranslate %} · {{ k.source }}</li>{% endfor %}</ul>
-{% else %}<p class="muted">{% translate "Ключей нет. Загрузите файл ключей по каждому направлению (.docx) — затем станут доступны образец листа ответов и загрузка ответов." %}</p>{% endif %}</div>{% endif %}
+{% else %}<p class="muted">{% translate "Ключей нет. Загрузите файл ключей по каждому направлению (.docx) — затем станут доступны образец листа ответов и загрузка ответов." %}</p>{% endif %}
+<form method="post" action="{% url 'residency:bank_load' c.pk %}" class="row">{% csrf_token %}<label>{% translate "Или все билеты направления из банка Центра" %}
+<select name="direction">{% for v, l in directions %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></label>
+<button class="btn ghost">{% translate "Взять из банка" %}</button></form></div>{% endif %}
 {% else %}<p class="small">{% translate "Стандарты, % первичного балла (S1 / S2 / S3):" %}
 {% translate "Блок I" %} — {{ std1.0|num }} / {{ std1.1|num }} / {{ std1.2|num }}{% if set1 %} <span class="pill ok">{% translate "панель" %}</span>{% else %} <span class="pill warn">{% translate "предварительно" %}</span>{% endif %};
 {% translate "Блок II" %} — {{ std2.0|num }} / {{ std2.1|num }} / {{ std2.2|num }}{% if set2 %} <span class="pill ok">{% translate "панель" %}</span>{% else %} <span class="pill warn">{% translate "предварительно" %}</span>{% endif %}.

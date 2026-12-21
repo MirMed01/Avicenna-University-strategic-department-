@@ -3,6 +3,7 @@
 
 from io import BytesIO
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
@@ -232,6 +233,27 @@ def keys_upload(request, pk):
 
 
 @manager_required
+def bank_load(request, pk):
+    """Все билеты направления из банка Центра одной кнопкой: ключи, тексты и эталоны (экзамен по частям — цикл на поток)."""
+    from . import bank
+
+    cycle = get_object_or_404(Cycle, pk=pk, kind=Cycle.Kind.TICKET)
+    d = request.POST.get("direction")
+    if request.method != "POST" or d not in bank.DIRECTIONS:
+        return redirect("residency:cycle", cycle.pk)
+    if cycle.passes.filter(resident__direction=d, started_at__isnull=False).exists() or \
+            cycle.results.filter(resident__direction=d).exists():
+        messages.error(request, _("Ординаторы этого направления уже начали экзамен — билеты заменить нельзя: изменилась бы "
+                                  "проверка их ответов. Для нового потока создайте новый цикл."))
+        return redirect("residency:cycle", cycle.pk)
+    with transaction.atomic():
+        nums = bank.load(cycle, d)
+        log(request.user, "update", cycle, f"Цикл IMCA «{cycle}»: билеты из банка Центра ({d}, № {', '.join(map(str, nums))})")
+    messages.success(request, _("Билеты из банка Центра загружены: %(n)s.") % {"n": len(nums)})
+    return redirect("residency:online", cycle.pk)
+
+
+@manager_required
 def answers_template(request, pk):
     cycle = get_object_or_404(Cycle, pk=pk, kind=Cycle.Kind.TICKET)
     n = max([len(k.items) for k in cycle.keys.all()] or [30])
@@ -308,7 +330,7 @@ def cycle(request, pk):
         "by_unit": by_unit, "by_dir": by_dir, "hidden": max(hidden_u, hidden_d),
         "std1": std1, "std2": std2, "set1": set1, "set2": set2, "weights_ok": weights == 100, "weights": weights,
         "indicator_groups": INDICATOR_GROUPS, "levels": LEVELS, "parts": TICKET_PARTS, "can_manage": can_manage(request.user),
-        "examiner": has_role(request.user, Role.EXPERT, Role.EXTERNAL)})
+        "examiner": has_role(request.user, Role.EXPERT, Role.EXTERNAL), "directions": Resident.Direction.choices})
 
 
 @login_required

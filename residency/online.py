@@ -65,6 +65,34 @@ def issue(cycle, year=None):
     return made
 
 
+def issue_one(cycle, resident):
+    """Допуск одному ординатору — при входе по списку (код аудитории). Уже выданный возвращается прежним; новый получает
+    наименее занятый билет своего направления (поровну, случайно среди равных). None — билетов направления нет."""
+    from collections import Counter
+
+    from django.db import IntegrityError
+
+    p = cycle.passes.filter(resident=resident).first()
+    if p:
+        return p
+    numbers = sorted(k.number for k in ready_keys(cycle) if k.direction == resident.direction)
+    if not numbers:
+        return None
+    used = Counter(cycle.passes.filter(resident__direction=resident.direction).values_list("ticket", flat=True))
+    low = min(used[n] for n in numbers)
+    rnd = random.SystemRandom()
+    taken = set(cycle.passes.values_list("blind", flat=True))
+    blind = rnd.randint(1000, 9999)
+    while blind in taken:
+        blind = rnd.randint(1000, 9999)
+    try:
+        with transaction.atomic():
+            return Pass.objects.create(cycle=cycle, resident=resident, ticket=rnd.choice([n for n in numbers if used[n] == low]),
+                                       code=new_code(), blind=blind)
+    except IntegrityError:  # тот же ординатор нажал дважды одновременно
+        return cycle.passes.get(resident=resident)
+
+
 def key_of(p):
     return TicketKey.objects.filter(cycle=p.cycle, direction=p.resident.direction, number=p.ticket).first()
 

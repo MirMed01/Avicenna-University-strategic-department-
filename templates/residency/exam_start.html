@@ -3,7 +3,7 @@
 {% block content %}<div class="card" style="max-width:720px"><span class="kind">IMCA · {{ p.cycle.title }}</span>
 <h1>{{ p.resident.full_name }}</h1>
 <p class="muted">{{ p.resident.get_direction_display }} · {% blocktranslate with t=p.ticket %}билет № {{ t }}{% endblocktranslate %}</p>
-<div class="msg">{% translate "Если это не ваше имя — не начинайте, верните карточку наблюдателю." %}</div>
+<div class="msg">{% translate "Если это не ваше имя — не начинайте и скажите наблюдателю." %}</div>
 <ul>
 <li>{% blocktranslate %}Тестовых заданий: {{ n_sba }} — выберите один наиболее правильный ответ.{% endblocktranslate %}</li>
 {% if n_open %}<li>{% blocktranslate %}Открытых заданий: {{ n_open }} — коротко и по существу ответьте на каждый вопрос.{% endblocktranslate %}</li>{% endif %}

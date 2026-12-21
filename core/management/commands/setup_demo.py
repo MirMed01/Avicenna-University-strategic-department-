@@ -120,7 +120,7 @@ class Command(BaseCommand):
         from django.utils import timezone
 
         from residency import bank, online
-        from residency.models import Cycle, TicketKey
+        from residency.models import Cycle
 
         Cycle.objects.filter(title="Экзамен в системе (демо)").delete()  # прежний цикл с вымышленными текстами
         # В банке появились новые параллельные билеты — демо-цикл собирается заново, чтобы коды разошлись по всем билетам.
@@ -134,11 +134,11 @@ class Command(BaseCommand):
             "opens_at": datetime(2026, 12, 1, 8, 0, tzinfo=tz), "closes_at": datetime(2027, 12, 31, 18, 0, tzinfo=tz),
             "duration": 150, "note": "Банк заданий Центра IMCA: параллельные билеты с источниками (docs/БАНК_ЗАДАНИЙ.md). "
                                      "Ординаторы и их ответы — демо. Код с карточки можно пройти."})
-        for d, n in sorted(want):
-            t = bank.ticket(d, n)
-            TicketKey.objects.update_or_create(cycle=cycle, direction=d, number=n, defaults={
-                "items": t["items"], "maxima": t["maxima"], "codes": t["codes"], "source": "банк заданий Центра",
-                "refs": t["refs"], "questions": t["questions"], "tasks": t["tasks"]})
+        for d in bank.DIRECTIONS:
+            bank.load(cycle, d)
+        if not cycle.entry_code:  # вход по списку в демо: код аудитории известен всем, кому показывают демо
+            cycle.entry_code = "DEMO26"
+            cycle.save(update_fields=["entry_code"])
         if not created:
             return
         online.issue(cycle)

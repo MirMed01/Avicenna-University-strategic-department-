@@ -1,6 +1,9 @@
+import secrets
+
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from feedback.models import ALPHABET
 from org.models import OrgUnit
 
 from .models import Cycle, Resident, Result
@@ -26,8 +29,29 @@ class CycleForm(forms.ModelForm):
                    "closes_at": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
                    "note": forms.Textarea(attrs={"rows": 2})}
 
+    self_entry = forms.BooleanField(label=_("Вход по списку без карточек (код аудитории)"), required=False,
+                                    help_text=_("Программа даст короткий код. Наблюдатель пишет его на доске; ординатор вводит код "
+                                                "на странице экзамена, выбирает кафедру, год и себя из списка."))
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["self_entry"].initial = bool(self.instance.entry_code)
+
+    def save(self, commit=True):
+        if not self.cleaned_data.get("self_entry"):
+            self.instance.entry_code = ""
+        elif not self.instance.entry_code:
+            taken = set(Cycle.objects.exclude(entry_code="").values_list("entry_code", flat=True))
+            code = ""
+            while not code or code in taken:
+                code = "".join(secrets.choice(ALPHABET) for _ in range(6))
+            self.instance.entry_code = code
+        return super().save(commit)
+
     def clean(self):
         data = super().clean()
+        if data.get("self_entry") and data.get("kind") != Cycle.Kind.TICKET:
+            self.add_error("self_entry", _("Вход по списку — только для экзамена в системе по билетам."))
         if self.instance.pk and "kind" in self.changed_data and self.instance.results.exists():
             self.add_error("kind", _("Результаты уже загружены — формат экзамена менять нельзя. Создайте новый цикл."))
         opens, closes = data.get("opens_at"), data.get("closes_at")

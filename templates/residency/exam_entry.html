@@ -3,4 +3,5 @@
 {% block content %}<div class="auth card"><span class="kind">IMCA</span><h1>{% translate "Экзамен ординатора" %}</h1>
 <p>{% translate "Наведите камеру телефона на QR-код с карточки или введите код вручную." %}</p>
 <form method="get" class="f"><div><label for="code">{% translate "Код с карточки" %}</label><input type="text" id="code" name="code" autocomplete="off" autocapitalize="characters" required></div>
-<div><button class="btn">{% translate "Открыть билет" %}</button></div></form></div>{% endblock %}
+<div><button class="btn">{% translate "Открыть билет" %}</button></div></form>
+<p class="small"><a href="{% url 'exam:room' %}">{% translate "Карточки нет — вход по коду аудитории и списку" %}</a></p></div>{% endblock %}

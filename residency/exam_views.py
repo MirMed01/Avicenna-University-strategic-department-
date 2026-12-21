@@ -20,7 +20,7 @@ from core.models import log
 from . import keys, online
 from .forms import KeyUploadForm
 from .labels import TICKET_PARTS
-from .models import Cycle, Pass, TicketKey
+from .models import Cycle, Pass, Resident, TicketKey
 
 COOKIE = "kanon_exam"
 EXAMINERS = (Role.EXPERT, Role.EXTERNAL)
@@ -73,6 +73,66 @@ def exam_entry(request):
     if code:
         return redirect("exam:start", code=code.upper())
     return render(request, "residency/exam_entry.html")
+
+
+ROOM = "kanon_exam_room"
+ROOM_TRIES = 10
+
+
+def _room_open(c, now=None):
+    now = now or timezone.now()
+    return bool(c.entry_code and c.opens_at and c.opens_at <= now and (not c.closes_at or now < c.closes_at))
+
+
+def _room_people(c):
+    """Кого можно выбрать в этом потоке: обучающиеся ординаторы направлений с готовыми билетами, ещё не завершившие."""
+    dirs = {k.direction for k in online.ready_keys(c)}
+    qs = Resident.objects.filter(direction__in=dirs, is_active=True).exclude(
+        passes__cycle=c, passes__finished_at__isnull=False)
+    if "(демо)" not in c.title:
+        qs = qs.exclude(code__startswith=online.DEMO_PREFIX)
+    return qs
+
+
+def exam_room(request):
+    """Вход по списку: код аудитории (его пишет наблюдатель) → кафедра → год → ФИО → билет. Без карточек.
+    Подменить другого нельзя незаметно: после «Начать» билет привязан к телефону, а второй вход видит наблюдатель."""
+    from org.models import OrgUnit
+
+    if request.method == "POST" and "room" in request.POST:
+        tries = request.session.get("kanon_exam_room_tries", 0)
+        if tries >= ROOM_TRIES:
+            return _message(request, _("Слишком много попыток"), _("Обратитесь к наблюдателю."), status=403)
+        code = "".join(ch for ch in request.POST["room"].upper() if ch.isalnum())
+        c = Cycle.objects.filter(kind=Cycle.Kind.TICKET, entry_code=code).first() if code else None
+        if c and _room_open(c):
+            request.session[ROOM] = c.pk
+            return redirect("exam:room")
+        request.session["kanon_exam_room_tries"] = tries + 1
+        return render(request, "residency/exam_room.html", {"error": True})
+    pk = request.session.get(ROOM)
+    c = Cycle.objects.filter(pk=pk, kind=Cycle.Kind.TICKET).first() if pk else None
+    if c is not None and not _room_open(c):
+        c = None
+    if request.method == "POST" and "resident" in request.POST:
+        r = _room_people(c).filter(pk=request.POST["resident"]).first() if c and request.POST["resident"].isdigit() else None
+        p = online.issue_one(c, r) if r else None
+        if p is None:
+            return _message(request, _("Нельзя открыть билет"), _("Обратитесь к наблюдателю."), status=403)
+        return redirect("exam:start", code=p.code)
+    if c is None:
+        return render(request, "residency/exam_room.html")
+    people = _room_people(c)
+    depts = OrgUnit.objects.filter(pk__in=people.values("org_unit")).order_by("name")
+    dept = request.GET.get("dept", "")
+    year = request.GET.get("year", "")
+    names = []
+    if dept.isdigit():
+        names = people.filter(org_unit_id=int(dept)).order_by("full_name")
+        if year in ("1", "2"):
+            names = names.filter(year=int(year))
+    return render(request, "residency/exam_room.html", {"c": c, "depts": depts, "dept": dept, "year": year,
+                                                         "names": names, "chosen": dept.isdigit()})
 
 
 def exam_start(request, code):
@@ -242,6 +302,22 @@ def online_page(request, pk):
     return render(request, "residency/online.html", {
         "c": cycle, "keys": keys_, "rows": rows, "ready": online.ready_keys(cycle),
         "counts": {s: sum(1 for r in rows if r["state"] == s) for s in ("not_open", "ready", "running", "done", "closed")}})
+
+
+@manager_required
+def gforms(request, pk):
+    """Запасной вариант — Google Формы: сценарий Apps Script создаёт тест на каждый билет цикла с текстами."""
+    from . import gforms as gf
+
+    cycle = get_object_or_404(Cycle, pk=pk, kind=Cycle.Kind.TICKET)
+    keys_ = online.ready_keys(cycle)
+    dirs = {k.direction for k in keys_}
+    departments = sorted(set(Resident.objects.filter(direction__in=dirs, is_active=True)
+                             .exclude(code__startswith=online.DEMO_PREFIX).values_list("org_unit__name", flat=True)))
+    log(request.user, "update", cycle, f"Цикл IMCA «{cycle}»: выгружен сценарий Google Форм ({len(keys_)} билетов)")
+    resp = HttpResponse(gf.script(cycle, keys_, departments), content_type="text/plain; charset=utf-8")
+    resp["Content-Disposition"] = f'attachment; filename="imca-google-forms-{cycle.pk}.gs"'
+    return resp
 
 
 @manager_required

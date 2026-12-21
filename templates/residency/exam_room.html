@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Экзамен ординатора" %}{% endblock %}
+{% block content %}<div class="card" style="max-width:720px"><span class="kind">IMCA{% if c %} · {{ c.title }}{% endif %}</span>
+<h1>{% translate "Вход на экзамен по списку" %}</h1>
+{% if not c %}
+<p>{% translate "Введите код аудитории — его пишет наблюдатель на доске." %}</p>
+{% if error %}<div class="msg error">{% translate "Код аудитории неверный или экзамен сейчас не идёт." %}</div>{% endif %}
+<form method="post" class="f">{% csrf_token %}<div><label for="room">{% translate "Код аудитории" %}</label><input type="text" id="room" name="room" autocomplete="off" autocapitalize="characters" required></div>
+<div><button class="btn">{% translate "Дальше" %}</button></div></form>
+<p class="small"><a href="{% url 'exam:entry' %}">{% translate "У меня карточка с кодом" %}</a></p>
+{% else %}
+<form method="get" class="f"><div><label for="dept">{% translate "Кафедра" %}</label><select id="dept" name="dept" required><option value="">—</option>{% for d in depts %}<option value="{{ d.pk }}"{% if d.pk|stringformat:"s" == dept %} selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></div>
+<div><label for="year">{% translate "Год обучения" %}</label><select id="year" name="year"><option value="">{% translate "все" %}</option><option value="1"{% if year == "1" %} selected{% endif %}>{% translate "1-й год" %}</option><option value="2"{% if year == "2" %} selected{% endif %}>{% translate "2-й год" %}</option></select></div>
+<div><button class="btn ghost">{% translate "Показать список" %}</button></div></form>
+{% if chosen %}<h2>{% translate "Выберите себя" %}</h2>
+<div class="msg">{% translate "Выбирайте только своё имя: вход под чужим именем — нарушение. Наблюдатель видит, кто и когда открыл билет." %}</div>
+<form method="post">{% csrf_token %}<ul style="list-style:none;padding:0">{% for r in names %}<li style="margin:.4rem 0"><button class="btn ghost" name="resident" value="{{ r.pk }}" style="width:100%;text-align:left">{{ r.full_name }} <span class="small muted">· {{ r.specialty }}, {{ r.year }}</span></button></li>
+{% empty %}<li class="muted">{% translate "В списке никого нет. Проверьте кафедру и год или обратитесь к наблюдателю." %}</li>{% endfor %}</ul></form>{% endif %}
+{% endif %}</div>{% endblock %}

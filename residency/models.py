@@ -68,6 +68,9 @@ class Cycle(models.Model):
                                      help_text=_("После этого времени ответы не принимаются."))
     duration = models.PositiveSmallIntegerField(_("время на билет, минут"), null=True, blank=True,
                                                 help_text=_("Отсчёт — с момента, когда ординатор нажал «Начать»."))
+    entry_code = models.CharField(_("код аудитории"), max_length=12, blank=True,
+                                  help_text=_("Вход по списку без карточек: ординатор вводит этот код на странице экзамена, "
+                                              "выбирает кафедру, год и себя. Пусто — только личные коды с карточек."))
     note = models.TextField(_("примечание"), blank=True)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
     created_at = models.DateTimeField(auto_now_add=True)

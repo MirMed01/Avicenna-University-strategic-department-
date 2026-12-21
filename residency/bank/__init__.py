@@ -278,3 +278,16 @@ def export(direction, folder):
     keys = f"{folder}/IMCA_{direction}_ключи.docx"
     k.save(keys)
     return tickets, keys
+
+
+def load(cycle, direction):
+    """Все билеты направления из банка Центра в цикл: ключи, тексты заданий и эталоны. Возвращает номера билетов."""
+    from ..models import TicketKey
+
+    nums = numbers(direction)
+    for number in nums:
+        t = ticket(direction, number)
+        TicketKey.objects.update_or_create(cycle=cycle, direction=direction, number=number, defaults={
+            "items": t["items"], "maxima": t["maxima"], "codes": t["codes"], "source": "банк заданий Центра",
+            "refs": t["refs"], "questions": t["questions"], "tasks": t["tasks"]})
+    return nums
