@@ -42,7 +42,11 @@ def build(scope, s, other_units, year_title):
     min_n = int(s["imca_min_group"])
     threshold = float(s["imca_program_min"]) or None
     cycles = []
-    for c in Cycle.objects.order_by("exam_date", "id"):
+    qs = Cycle.objects.order_by("exam_date", "id")
+    # Учебные циклы с вымышленными баллами — только пока настоящих результатов нет, чтобы не смешивать с настоящими.
+    if Result.objects.filter(cycle__is_demo=False).exists():
+        qs = qs.filter(is_demo=False)
+    for c in qs:
         results = Result.objects.filter(cycle=c, resident__in=scope).select_related("resident__org_unit")
         if results.exists():
             rows, _ = report.evaluate(c, results, s)

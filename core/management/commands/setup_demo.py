@@ -13,12 +13,12 @@ from accounts.models import Role, RoleAssignment, User
 from org.models import OrgUnit
 
 DEMO = [
-    ("director@demo.local", "Директор Центра (демо)", Role.DIRECTOR, "university"),
-    ("rector@demo.local", "Ректор (демо)", Role.RECTOR, "university"),
-    ("dean@demo.local", "Декан медицинского факультета (демо)", Role.DEAN, "faculty"),
-    ("head@demo.local", "Заведующий кафедрой (демо)", Role.HEAD, "department"),
-    ("teacher@demo.local", "Преподаватель (демо)", Role.TEACHER, "department"),
-    ("expert@demo.local", "Экзаменатор (демо)", Role.EXPERT, "university"),
+    ("director@demo.local", "Директор Центра", Role.DIRECTOR, "university"),
+    ("rector@demo.local", "Ректор", Role.RECTOR, "university"),
+    ("dean@demo.local", "Декан медицинского факультета", Role.DEAN, "faculty"),
+    ("head@demo.local", "Заведующий кафедрой", Role.HEAD, "department"),
+    ("teacher@demo.local", "Преподаватель", Role.TEACHER, "department"),
+    ("expert@demo.local", "Экзаменатор", Role.EXPERT, "university"),
 ]
 
 
@@ -38,6 +38,7 @@ class Command(BaseCommand):
         uni = OrgUnit.objects.filter(kind=OrgUnit.Kind.UNIVERSITY).first()
         if not uni:
             raise CommandError("Сначала выполните load_initial_data.")
+        self.strip_labels()
         faculty = uni.children.filter(kind=OrgUnit.Kind.FACULTY).order_by("order", "name").first()
         department = faculty.children.filter(kind=OrgUnit.Kind.DEPARTMENT).order_by("order", "name").first()
         units = {"university": uni, "faculty": faculty, "department": department}
@@ -60,6 +61,30 @@ class Command(BaseCommand):
         self.demo_residency(faculty, department)
         self.stdout.write(text)
 
+    def strip_labels(self):
+        """Владелец 21.12.2026: надпись «демо» в программе не нужна — убрать её из уже созданных записей примера.
+        Учебные циклы отличаются флагом is_demo, вымышленные ординаторы — кодом DEMO-…"""
+        from feedback.models import Campaign
+        from inspections.models import Inspection
+        from norms.models import Indicator
+        from residency.models import Cycle, Resident, TicketKey
+
+        def clean(text):
+            return text.replace(" (демо, открыт)", "").replace(" (демо)", "")
+
+        for c in Cycle.objects.filter(title__contains="(демо"):
+            c.title, c.is_demo = clean(c.title), True
+            c.note = c.note.replace("Демо: ", "Учебный пример: ").replace("— демо.", "— учебный пример.")
+            c.save(update_fields=["title", "is_demo", "note"])
+        for model, field in ((User, "full_name"), (Resident, "full_name"), (Resident, "curator"), (Inspection, "title"),
+                             (Campaign, "title")):
+            for obj in model.objects.filter(**{f"{field}__contains": "(демо"}):
+                setattr(obj, field, clean(getattr(obj, field)))
+                obj.save(update_fields=[field])
+        Indicator.objects.filter(note="Демо-порог для показа — не утверждён Центром.").update(
+            note="Порог для показа — не утверждён Центром.")
+        TicketKey.objects.filter(source="демо").update(source="учебный пример")
+
     def demo_residency(self, faculty, department):
         """Ординатура (IMCA): вымышленные ординаторы трёх кафедр и пилотный цикл с результатами — чтобы были видны
         профиль, групповой отчёт и скрытие малых групп. Повторный запуск ничего не дублирует."""
@@ -76,15 +101,15 @@ class Command(BaseCommand):
         plan = [(find("внутренних болезней №1"), "therapy", "Кардиология", 8), (find("общей хирургии №1"), "surgery", "Общая хирургия", 6),
                 (find("детских болезней №1"), "pediatrics", "Неонатология", 4),
                 (find("акушерства и гинекологии №1"), "obgyn", "Акушерство и гинекология", 4)]
-        cycle, _ = Cycle.objects.get_or_create(title="Пилотный цикл IMCA (демо)", defaults={
-            "exam_date": date(2027, 3, 15), "note": "Демо: баллы вымышленные, стандарты — предварительные ориентиры."})
+        cycle, _ = Cycle.objects.get_or_create(title="Пилотный цикл IMCA", defaults={"is_demo": True, 
+            "exam_date": date(2027, 3, 15), "note": "Учебный пример: баллы вымышленные, стандарты — предварительные ориентиры."})
         rnd, n = random.Random(7), 0
         for unit, direction, specialty, count in plan:
             for i in range(count):
                 n += 1
                 r, _ = Resident.objects.get_or_create(code=f"DEMO-R{n:02d}", defaults={
-                    "full_name": f"Ординатор {n:02d} (демо)", "org_unit": unit, "specialty": specialty,
-                    "year": 1 + n % 2, "direction": direction, "curator": "Куратор (демо)"})
+                    "full_name": f"Ординатор {n:02d}", "org_unit": unit, "specialty": specialty,
+                    "year": 1 + n % 2, "direction": direction, "curator": "Куратор"})
                 skill = rnd.uniform(0.45, 0.92)
 
                 def got(mx, k=skill):
@@ -125,15 +150,15 @@ class Command(BaseCommand):
         Cycle.objects.filter(title="Экзамен в системе (демо)").delete()  # прежний цикл с вымышленными текстами
         # В банке появились новые параллельные билеты — демо-цикл собирается заново, чтобы коды разошлись по всем билетам.
         want = {(d, n) for d in bank.DIRECTIONS for n in bank.numbers(d)}
-        old = Cycle.objects.filter(title="Пробный экзамен IMCA (демо)").first()
+        old = Cycle.objects.filter(title="Пробный экзамен IMCA").first()
         if old and set(old.keys.values_list("direction", "number")) != want:
             old.delete()
         tz = timezone.get_current_timezone()
-        cycle, created = Cycle.objects.get_or_create(title="Пробный экзамен IMCA (демо)", defaults={
+        cycle, created = Cycle.objects.get_or_create(title="Пробный экзамен IMCA", defaults={"is_demo": True,
             "kind": Cycle.Kind.TICKET, "exam_date": datetime(2027, 5, 20).date(),
             "opens_at": datetime(2026, 12, 1, 8, 0, tzinfo=tz), "closes_at": datetime(2027, 12, 31, 18, 0, tzinfo=tz),
             "duration": 150, "note": "Банк заданий Центра IMCA: параллельные билеты с источниками (docs/БАНК_ЗАДАНИЙ.md). "
-                                     "Ординаторы и их ответы — демо. Код с карточки можно пройти."})
+                                     "Ординаторы и их ответы — учебный пример. Код с карточки можно пройти."})
         for d in bank.DIRECTIONS:
             bank.load(cycle, d)
         if not cycle.entry_code:  # вход по списку в демо: код аудитории известен всем, кому показывают демо
@@ -153,7 +178,7 @@ class Command(BaseCommand):
             skill = rnd.uniform(0.45, 0.92)
             p.answers = {"sba": {str(j): (it["key"] if rnd.random() < skill else rnd.choice("ABCD"))
                                  for j, it in enumerate(k.items)},
-                         "open": {str(t["n"]): ["Ответ демо-ординатора (условный)." for _ in t["questions"]]
+                         "open": {str(t["n"]): ["Ответ ординатора (условный)." for _ in t["questions"]]
                                   for t in k.tasks}}
             p.started_at = start + timedelta(minutes=i)
             p.save(update_fields=["answers", "started_at"])
@@ -171,9 +196,9 @@ class Command(BaseCommand):
 
         from residency.models import Cycle, Resident, Result, TicketKey
 
-        cycle, created = Cycle.objects.get_or_create(title="Билеты IMCA, пилот (демо)", defaults={
+        cycle, created = Cycle.objects.get_or_create(title="Билеты IMCA, пилот", defaults={"is_demo": True, 
             "kind": Cycle.Kind.TICKET, "exam_date": date(2027, 5, 20),
-            "note": "Демо: ключи и ответы вымышленные; разделы спецификации — условные."})
+            "note": "Учебный пример: ключи и ответы вымышленные; разделы спецификации — условные."})
         if not created:
             return
         specs = {"therapy": ({"КАР": "Сердечно-сосудистые заболевания", "ДЫХ": "Органы дыхания", "ГАС": "Органы пищеварения",
@@ -191,7 +216,7 @@ class Command(BaseCommand):
                           "key": rnd.choice("ABCD")} for j in range(30)]
                 keys[(direction, number)] = TicketKey.objects.create(
                     cycle=cycle, direction=direction, number=number, items=items, maxima=maxima, codes=codes,
-                    source="демо")
+                    source="учебный пример")
         for i, r in enumerate(Resident.objects.filter(code__startswith="DEMO-R", direction__in=specs).order_by("code")):
             k = keys[(r.direction, 1)]
             skill = rnd.uniform(0.45, 0.92)
@@ -237,11 +262,11 @@ class Command(BaseCommand):
         for code, (w, m, h) in self.DEMO_THRESHOLDS.items():
             Indicator.objects.filter(code=code, threshold_medium__isnull=True).update(
                 threshold_weak=w, threshold_medium=m, threshold_high=h,
-                note="Демо-порог для показа — не утверждён Центром.")
-        if Inspection.objects.filter(title__endswith="(демо)").exists():
+                note="Порог для показа — не утверждён Центром.")
+        if Inspection.objects.filter(title="Плановая проверка кафедры").exists():
             return
         expert = User.objects.get(email="director@demo.local")
-        insp = Inspection.objects.create(title="Плановая проверка кафедры (демо)", org_unit=department,
+        insp = Inspection.objects.create(title="Плановая проверка кафедры", org_unit=department,
                                          lead_expert=expert, state=Inspection.State.COLLECTING, created_by=expert,
                                          note="Пример для показа: данные вымышлены.")
         for code, fillings in self.DEMO_ANSWERS.items():
@@ -277,10 +302,10 @@ class Command(BaseCommand):
         from feedback.voting import submit, validate
         from instruments.models import Instrument
 
-        if Campaign.objects.filter(title__endswith="(демо)").exists():
+        if Campaign.objects.filter(title="Опрос студентов 3 курса").exists():
             return
         version = Instrument.objects.get(code="student-teaching").current_version()
-        c = Campaign.objects.create(title="Опрос студентов 3 курса (демо)", version=version, org_unit=department,
+        c = Campaign.objects.create(title="Опрос студентов 3 курса", version=version, org_unit=department,
                                     label="3 курс, лечебный факультет", closes_on=timezone.localdate() + timedelta(days=30),
                                     created_by=User.objects.get(email="director@demo.local"))
         c.add_codes(25)
@@ -291,7 +316,7 @@ class Command(BaseCommand):
         TextAnswer.objects.filter(campaign=c).exclude(text="Всё понравилось").update(decision=TextAnswer.Decision.PUBLIC)
         # Итоги видны только после закрытия приёма — демо-опрос закрыт; для пробы студента — второй, открытый опрос.
         Campaign.objects.filter(pk=c.pk).update(is_open=False)
-        trial = Campaign.objects.create(title="Опрос студентов 1 курса — попробуйте ответить (демо, открыт)", version=version,
+        trial = Campaign.objects.create(title="Опрос студентов 1 курса — попробуйте ответить", version=version,
                                         org_unit=department, closes_on=timezone.localdate() + timedelta(days=30),
                                         created_by=c.created_by)
         trial.add_codes(25)

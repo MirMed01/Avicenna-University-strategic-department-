@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 10:19+0500\n"
+"POT-Creation-Date: 2026-12-21 12:30+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -308,7 +308,7 @@ msgstr "Барои баҳоҳои «беҳбудиро талаб мекунад
 msgid "название документа"
 msgstr "номи ҳуҷҷат"
 
-#: accreditation/models.py:82 residency/models.py:125
+#: accreditation/models.py:82 residency/models.py:127
 msgid "файл"
 msgstr "файл"
 
@@ -2285,7 +2285,7 @@ msgstr "Ҳар қадар кам, ҳамон қадар беҳтар"
 msgid "единица"
 msgstr "воҳид"
 
-#: norms/models.py:93 residency/models.py:117
+#: norms/models.py:93 residency/models.py:119
 msgid "направление"
 msgstr "самт"
 
@@ -3696,56 +3696,56 @@ msgstr ""
 "ворид мекунад, кафедра, сол ва худро интихоб мекунад. Холӣ — танҳо рамзҳои "
 "шахсӣ аз кортҳо."
 
-#: residency/models.py:80
+#: residency/models.py:82
 msgid "цикл IMCA"
 msgstr "давраи IMCA"
 
-#: residency/models.py:81
+#: residency/models.py:83
 msgid "циклы IMCA"
 msgstr "давраҳои IMCA"
 
-#: residency/models.py:100
+#: residency/models.py:102
 msgid "рекомендации и план развития (куратор)"
 msgstr "тавсияҳо ва нақшаи рушд (куратор)"
 
-#: residency/models.py:101
+#: residency/models.py:103
 msgid "Темы, источники, формы обучения, срок повторной оценки (форма Ф-10)."
 msgstr ""
 "Мавзӯъҳо, манбаъҳо, шаклҳои таълим, мӯҳлати арзёбии такрорӣ (шакли Ф-10)."
 
-#: residency/models.py:105
+#: residency/models.py:107
 msgid "результат IMCA"
 msgstr "натиҷаи IMCA"
 
-#: residency/models.py:106
+#: residency/models.py:108
 msgid "результаты IMCA"
 msgstr "натиҷаҳои IMCA"
 
-#: residency/models.py:118 residency/models.py:144 residency/views.py:263
+#: residency/models.py:120 residency/models.py:146 residency/views.py:263
 msgid "номер билета"
 msgstr "рақами билет"
 
-#: residency/models.py:131
+#: residency/models.py:133
 msgid "ключ билета"
 msgstr "калиди билет"
 
-#: residency/models.py:132
+#: residency/models.py:134
 msgid "ключи билетов"
 msgstr "калидҳои билетҳо"
 
-#: residency/models.py:146
+#: residency/models.py:148
 msgid "номер работы для экзаменаторов"
 msgstr "рақами кор барои имтиҳонгирандагон"
 
-#: residency/models.py:157
+#: residency/models.py:159
 msgid "допуск к экзамену"
 msgstr "иҷозат ба имтиҳон"
 
-#: residency/models.py:158
+#: residency/models.py:160
 msgid "допуски к экзамену"
 msgstr "иҷозатҳо ба имтиҳон"
 
-#: residency/models.py:171
+#: residency/models.py:173
 msgid "критическая ошибка"
 msgstr "хатои ҷиддӣ"
 
@@ -7665,13 +7665,13 @@ msgstr "Калидҳо нестанд — онҳоро дар саҳифаи д�
 #: templates/residency/online.html:21
 msgid ""
 "Коды выдаются обучающимся ординаторам тех направлений, по которым загружены "
-"тексты билетов (вымышленным демо-ординаторам — только в демо-циклах). Без "
-"эталонов открытые задания нельзя проверить в системе."
+"тексты билетов (вымышленным ординаторам учебного примера — только в учебных "
+"циклах). Без эталонов открытые задания нельзя проверить в системе."
 msgstr ""
-"Рамзҳо ба ординаторҳои таҳсилкунандаи он самтҳое дода мешаванд, ки матнҳои "
-"билетҳояшон бор карда шудаанд (ба ординаторҳои намоишии сохта — танҳо дар "
-"давраҳои намоишӣ). Бе намунаҳо супоришҳои кушодаро дар система санҷидан "
-"мумкин нест."
+"Рамзҳо ба ординаторони таҳсилкунандаи он самтҳое дода мешаванд, ки матнҳои "
+"билетҳояшон бор карда шудаанд (ба ординаторони хаёлии намунаи таълимӣ — "
+"танҳо дар давраҳои таълимӣ). Бе намунаҳо супоришҳои кушодаро дар система "
+"санҷидан мумкин нест."
 
 #: templates/residency/online.html:24
 msgid "Выдать коды ординаторам"

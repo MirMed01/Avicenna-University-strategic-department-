@@ -22,7 +22,7 @@ class DemoSetupTests(TestCase):
         # Пробный экзамен — по учебному банку заданий (4 направления, с источниками), без вымышленных текстов.
         from residency.models import Cycle
 
-        trial = Cycle.objects.get(title="Пробный экзамен IMCA (демо)")
+        trial = Cycle.objects.get(title="Пробный экзамен IMCA", is_demo=True)
         # Банк Центра: по 3 параллельных билета на направление, коды распределены по разным билетам.
         self.assertEqual(sorted(set(trial.keys.values_list("direction", flat=True))), ["obgyn", "pediatrics", "surgery", "therapy"])
         self.assertEqual(sorted(set(trial.keys.values_list("number", flat=True))), [1, 2, 3])
@@ -30,6 +30,33 @@ class DemoSetupTests(TestCase):
         self.assertTrue(all(it["source"] for k in trial.keys.all() for it in k.items))
         self.assertFalse(Cycle.objects.filter(title="Экзамен в системе (демо)").exists())
         self.assertTrue(trial.passes.filter(resident__direction="obgyn").exists())
+        # Владелец 21.12.2026: надписи «демо» в программе нет — ни в названиях, ни в именах.
+        from feedback.models import Campaign
+        from residency.models import Resident
+
+        self.assertFalse(Cycle.objects.filter(title__icontains="демо").exists())
+        self.assertFalse(Resident.objects.filter(full_name__icontains="демо").exists())
+        self.assertFalse(User.objects.filter(full_name__icontains="демо").exists())
+        self.assertFalse(Campaign.objects.filter(title__icontains="демо").exists())
+        self.assertEqual(Cycle.objects.filter(is_demo=True).count(), 3)
+
+    @override_settings(DEBUG=True)
+    def test_old_demo_labels_removed_on_rerun(self):
+        # Сайт, собранный раньше: записи с «(демо)» переименовываются, а не дублируются.
+        call_command("load_initial_data", stdout=StringIO())
+        with self.settings(BASE_DIR=self._tmp()):
+            call_command("setup_demo", stdout=StringIO())
+        from residency.models import Cycle, Resident
+
+        Cycle.objects.filter(title="Пилотный цикл IMCA").update(title="Пилотный цикл IMCA (демо)", is_demo=False)
+        Resident.objects.filter(code="DEMO-R01").update(full_name="Ординатор 01 (демо)")
+        User.objects.filter(email="rector@demo.local").update(full_name="Ректор (демо)")
+        with self.settings(BASE_DIR=self._tmp()):
+            call_command("setup_demo", stdout=StringIO())
+        self.assertEqual(Cycle.objects.filter(title__startswith="Пилотный цикл IMCA").count(), 1)
+        self.assertTrue(Cycle.objects.get(title="Пилотный цикл IMCA").is_demo)
+        self.assertEqual(Resident.objects.get(code="DEMO-R01").full_name, "Ординатор 01")
+        self.assertEqual(User.objects.get(email="rector@demo.local").full_name, "Ректор")
 
     @override_settings(DEBUG=False)
     def test_demo_refused_outside_debug(self):

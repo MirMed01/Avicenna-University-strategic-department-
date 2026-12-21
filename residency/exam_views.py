@@ -89,7 +89,7 @@ def _room_people(c):
     dirs = {k.direction for k in online.ready_keys(c)}
     qs = Resident.objects.filter(direction__in=dirs, is_active=True).exclude(
         passes__cycle=c, passes__finished_at__isnull=False)
-    if "(демо)" not in c.title:
+    if not c.is_demo:
         qs = qs.exclude(code__startswith=online.DEMO_PREFIX)
     return qs
 

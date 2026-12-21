@@ -34,7 +34,7 @@ DEMO_PREFIX = "DEMO-"  # коды вымышленных ординаторов 
 def issue(cycle, year=None):
     """Выдать коды обучающимся ординаторам направлений, по которым готовы билеты (year — только этот год обучения).
     Билеты распределяются поровну и случайно (соседи получают разные билеты). Уже выданные коды не меняются.
-    Вымышленные демо-ординаторы на одном сервере с настоящими получают коды только в демо-цикле. Возвращает число новых."""
+    Вымышленные ординаторы учебного примера на одном сервере с настоящими получают коды только в учебном цикле. Возвращает число новых."""
     by_dir = {}
     for k in ready_keys(cycle):
         by_dir.setdefault(k.direction, []).append(k.number)
@@ -47,7 +47,7 @@ def issue(cycle, year=None):
             people = Resident.objects.filter(direction=direction, is_active=True).exclude(pk__in=have)
             if year:
                 people = people.filter(year=year)
-            if "(демо)" not in cycle.title:
+            if not cycle.is_demo:
                 people = people.exclude(code__startswith=DEMO_PREFIX)
             people = list(people)
             rnd.shuffle(people)

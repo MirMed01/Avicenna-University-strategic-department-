@@ -72,6 +72,8 @@ class Cycle(models.Model):
                                   help_text=_("Вход по списку без карточек: ординатор вводит этот код на странице экзамена, "
                                               "выбирает кафедру, год и себя. Пусто — только личные коды с карточек."))
     note = models.TextField(_("примечание"), blank=True)
+    # Учебный цикл с вымышленными ординаторами (setup_demo): надписи «демо» владелец убрал (21.12.2026), отличаем флагом.
+    is_demo = models.BooleanField(default=False, editable=False)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
     created_at = models.DateTimeField(auto_now_add=True)
 

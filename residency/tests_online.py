@@ -348,7 +348,7 @@ class IssueFilterTests(OnlineBase):
         self.assertEqual(online.issue(self.tc, year=2), 1)  # только T1
         self.assertEqual(online.issue(self.tc), 4)  # остальные, кроме демо-ординатора
         self.assertFalse(Pass.objects.filter(resident__code="DEMO-R99").exists())
-        demo = Cycle.objects.create(title="Билеты (демо)", kind=Cycle.Kind.TICKET, exam_date=self.tc.exam_date)
+        demo = Cycle.objects.create(title="Билеты", kind=Cycle.Kind.TICKET, exam_date=self.tc.exam_date, is_demo=True)
         for k in TicketKey.objects.filter(cycle=self.tc):
             k.pk, k.cycle = None, demo
             k.save()

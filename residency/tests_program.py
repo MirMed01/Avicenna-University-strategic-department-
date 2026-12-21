@@ -77,6 +77,11 @@ class ProgramReportTests(ResidencyBase):
         self.assertEqual(page.status_code, 200)
         self.assertEqual(len(self.therapy(page)["columns"]), 2)
 
+    def test_training_cycle_hidden_once_real_results_exist(self):
+        Cycle.objects.filter(pk=self.cycle.pk).update(is_demo=True)
+        t = self.therapy(self.page())
+        self.assertEqual([c["cycle"].title for c in t["columns"]], ["Второй цикл"])  # учебный пример не смешан с настоящим
+
     def test_excel_export(self):
         r = self.page(query="?format=xlsx")
         self.assertEqual(r.status_code, 200)

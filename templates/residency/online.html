@@ -18,7 +18,7 @@
 <td>{% if k.refs %}<span class="pill ok">{{ k.refs|length }}</span>{% else %}<span class="pill warn">{% translate "нет" %}</span>{% endif %}</td></tr>
 {% empty %}<tr><td colspan="5" class="muted">{% translate "Ключей нет — загрузите их на странице цикла." %}</td></tr>{% endfor %}
 </tbody></table></div>
-<p class="small muted">{% translate "Коды выдаются обучающимся ординаторам тех направлений, по которым загружены тексты билетов (вымышленным демо-ординаторам — только в демо-циклах). Без эталонов открытые задания нельзя проверить в системе." %}</p>
+<p class="small muted">{% translate "Коды выдаются обучающимся ординаторам тех направлений, по которым загружены тексты билетов (вымышленным ординаторам учебного примера — только в учебных циклах). Без эталонов открытые задания нельзя проверить в системе." %}</p>
 {% if ready %}<form method="post" class="row">{% csrf_token %}<label>{% translate "Год обучения" %}
 <select name="year"><option value="">{% translate "все" %}</option><option value="1">{% translate "1-й год" %}</option><option value="2">{% translate "2-й год" %}</option></select></label>
 <button class="btn" name="action" value="issue">{% translate "Выдать коды ординаторам" %}</button>
