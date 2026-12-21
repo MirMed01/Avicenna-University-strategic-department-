@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 12:40+0500\n"
+"POT-Creation-Date: 2026-12-21 13:41+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2838,38 +2838,38 @@ msgstr ""
 "Равандҳои калидӣ ё нишондиҳандаҳои Стратегия 4.2/4.3 нестанд — чизе барои "
 "сабт нест."
 
-#: residency/exam_views.py:53 residency/exam_views.py:239
+#: residency/exam_views.py:54 residency/exam_views.py:240
 msgid "Ответы приняты"
 msgstr "Ҷавобҳо қабул шуданд"
 
-#: residency/exam_views.py:53 residency/exam_views.py:239
+#: residency/exam_views.py:54 residency/exam_views.py:240
 msgid "Экзамен завершён, ответы сохранены. Результаты сообщит Центр."
 msgstr ""
 "Имтиҳон анҷом ёфт, ҷавобҳо нигоҳ дошта шуданд. Натиҷаҳоро Марказ хабар "
 "медиҳад."
 
-#: residency/exam_views.py:56
+#: residency/exam_views.py:57
 msgid "Экзамен ещё не начался"
 msgstr "Имтиҳон ҳанӯз оғоз нашудааст"
 
-#: residency/exam_views.py:56
+#: residency/exam_views.py:57
 #, python-format
 msgid "Билет откроется %(t)s. Обновите страницу в это время."
 msgstr "Билет %(t)s кушода мешавад. Дар ҳамин вақт саҳифаро нав кунед."
 
-#: residency/exam_views.py:58
+#: residency/exam_views.py:59
 msgid "Экзамен закрыт"
 msgstr "Имтиҳон пӯшида шуд"
 
-#: residency/exam_views.py:58
+#: residency/exam_views.py:59
 msgid "Время экзамена истекло. Обратитесь к наблюдателю."
 msgstr "Вақти имтиҳон ба охир расид. Ба нозир муроҷиат кунед."
 
-#: residency/exam_views.py:60
+#: residency/exam_views.py:61
 msgid "Код уже используется"
 msgstr "Рамз аллакай истифода мешавад"
 
-#: residency/exam_views.py:61
+#: residency/exam_views.py:62
 msgid ""
 "Билет открыт на другом устройстве. Если телефон разрядился или сломался, "
 "обратитесь к наблюдателю: Центр разрешит продолжить на этом устройстве с "
@@ -2879,67 +2879,67 @@ msgstr ""
 "бошад, ба нозир муроҷиат кунед: Марказ иҷозат медиҳад, ки дар ҳамин дастгоҳ "
 "бо ҷавобҳои нигоҳдошта идома диҳед."
 
-#: residency/exam_views.py:105
+#: residency/exam_views.py:106
 msgid "Слишком много попыток"
 msgstr "Кӯшишҳо аз ҳад зиёданд"
 
-#: residency/exam_views.py:105 residency/exam_views.py:119
+#: residency/exam_views.py:106 residency/exam_views.py:120
 msgid "Обратитесь к наблюдателю."
 msgstr "Ба нозир муроҷиат кунед."
 
-#: residency/exam_views.py:119 residency/exam_views.py:153
+#: residency/exam_views.py:120 residency/exam_views.py:154
 msgid "Нельзя открыть билет"
 msgstr "Билетро кушодан мумкин нест"
 
-#: residency/exam_views.py:135
+#: residency/exam_views.py:136
 msgid "Напишите Фамилию и имя полностью (и отчество, если есть)."
 msgstr "Насаб ва номро пурра нависед (ва номи падарро, агар бошад)."
 
-#: residency/exam_views.py:137
+#: residency/exam_views.py:138
 msgid "Выберите кафедру."
 msgstr "Кафедраро интихоб кунед."
 
-#: residency/exam_views.py:139
+#: residency/exam_views.py:140
 msgid "Выберите год обучения."
 msgstr "Соли таҳсилро интихоб кунед."
 
-#: residency/exam_views.py:141
+#: residency/exam_views.py:142
 msgid "Выберите направление."
 msgstr "Самтро интихоб кунед."
 
-#: residency/exam_views.py:153
+#: residency/exam_views.py:154
 msgid ""
 "Для вашего направления в этом потоке билетов нет. Обратитесь к наблюдателю."
 msgstr "Барои самти шумо дар ин ҷараён билет нест. Ба нозир муроҷиат кунед."
 
-#: residency/exam_views.py:163
+#: residency/exam_views.py:164
 msgid "Билет не готов"
 msgstr "Билет омода нест"
 
-#: residency/exam_views.py:163
+#: residency/exam_views.py:164
 msgid "Тексты этого билета ещё не загружены. Обратитесь к наблюдателю."
 msgstr "Матнҳои ин билет ҳанӯз бор карда нашудаанд. Ба нозир муроҷиат кунед."
 
-#: residency/exam_views.py:252
+#: residency/exam_views.py:253
 msgid "Файл билетов (.docx)"
 msgstr "Файли билетҳо (.docx)"
 
-#: residency/exam_views.py:264
+#: residency/exam_views.py:265
 #, python-format
 msgid "Билет № %(t)s: сначала загрузите ключ этого билета."
 msgstr "Билети № %(t)s: аввал калиди ин билетро бор кунед."
 
-#: residency/exam_views.py:267 residency/exam_views.py:270
+#: residency/exam_views.py:268 residency/exam_views.py:271
 #, python-format
 msgid "Билет № %(t)s: %(p)s"
 msgstr "Билети № %(t)s: %(p)s"
 
-#: residency/exam_views.py:284
+#: residency/exam_views.py:285
 #, python-format
 msgid "Загрузить тексты билетов: %(c)s"
 msgstr "Бор кардани матнҳои билетҳо: %(c)s"
 
-#: residency/exam_views.py:286
+#: residency/exam_views.py:287
 msgid ""
 "Файл «Экзаменационные билеты» (экземпляр ординатора) по одному направлению. "
 "Сначала загрузите ключи. Программа сверит каждый билет с ключом: число "
@@ -2950,6 +2950,22 @@ msgstr ""
 " бор кунед. Барнома ҳар билетро бо калид муқоиса мекунад: шумораи супоришҳо,"
 " матни варианти дуруст, намунаи ҷавоб ба ҳар саволи супоришҳои кушода ва "
 "ҷамъи холҳо. Ҳангоми ҳар гуна номувофиқатӣ файл қабул намешавад."
+
+#: residency/exam_views.py:304
+#, python-format
+msgid "Выдано новых кодов: %(n)s. Распечатайте карточки с QR."
+msgstr "Рамзҳои нав дода шуд: %(n)s. Кортҳоро бо QR чоп кунед."
+
+#: residency/exam_views.py:307
+msgid ""
+"Новых кодов нет: в системе нет ординаторов этого направления без кода. Чтобы"
+" ординаторы сами вписали ФИО, кафедру и год, откройте «Время экзамена» и "
+"отметьте «Вход без карточек (код аудитории)» — здесь появится код для доски."
+msgstr ""
+"Рамзи нав нест: дар система ординаторони ин самт бе рамз нестанд. Барои он "
+"ки ординаторон худашон Н.Н.Ф., кафедра ва солро нависанд, «Вақти имтиҳон»-ро"
+" кушоед ва «Воридшавӣ бе корт (рамзи аудитория)»-ро қайд кунед — дар ин ҷо "
+"рамз барои тахта пайдо мешавад."
 
 #: residency/forms.py:32
 msgid "Вход без карточек (код аудитории)"

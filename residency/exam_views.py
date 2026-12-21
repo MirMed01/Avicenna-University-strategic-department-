@@ -2,6 +2,7 @@
 экзамена, тексты билетов, слепая проверка открытых заданий)."""
 
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
@@ -298,6 +299,14 @@ def online_page(request, pk):
             year = request.POST.get("year")
             n = online.issue(cycle, int(year) if year in ("1", "2") else None)
             log(request.user, "update", cycle, f"Цикл IMCA «{cycle}»: выданы коды экзамена ({n}{', год ' + year if year in ('1', '2') else ''})")
+            # Кнопка молчала, когда в системе не было ординаторов направления: теперь говорим, сколько выдано и что делать.
+            if n:
+                messages.success(request, _("Выдано новых кодов: %(n)s. Распечатайте карточки с QR.") % {"n": n})
+            else:
+                messages.warning(request, _(
+                    "Новых кодов нет: в системе нет ординаторов этого направления без кода. Чтобы ординаторы сами вписали "
+                    "ФИО, кафедру и год, откройте «Время экзамена» и отметьте «Вход без карточек (код аудитории)» — "
+                    "здесь появится код для доски."))
         elif action in ("reset", "finish"):
             p = get_object_or_404(Pass, pk=request.POST.get("pass"), cycle=cycle)
             if action == "reset":

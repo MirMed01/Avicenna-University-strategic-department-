@@ -145,6 +145,13 @@ class TextsAndCodesTests(OnlineBase):
         self.client.post(f"/residency/cycles/{self.tc.pk}/online/", {"action": "issue"})
         self.assertEqual(Pass.objects.filter(cycle=self.tc).count(), 6)
 
+    def test_issue_without_new_people_explains_room_code(self):
+        # Живой случай: нажали «Выдать коды», а ординаторов в системе нет — кнопка молчала.
+        self.client.force_login(self.director)
+        r = self.client.post(f"/residency/cycles/{self.tc.pk}/online/", {"action": "issue"}, follow=True)
+        self.assertContains(r, "Новых кодов нет")
+        self.assertContains(r, "Вход без карточек")
+
     def test_cards_with_qr(self):
         self.client.force_login(self.director)
         page = self.client.get(f"/residency/cycles/{self.tc.pk}/cards/")
